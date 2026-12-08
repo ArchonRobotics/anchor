@@ -1,0 +1,24 @@
+# Optional headless MuJoCo/DDS simulation on Jetson Orin, CPython 3.10.
+# Install alongside requirements-onboard.lock. CycloneDDS and Unitree bindings
+# are built from bundled sources against the same ARM libddsc as native C++.
+# Reference 8b610e3 S0/gear_sonic/pyproject.toml does not pin MuJoCo. Keep the
+# release's validated 3.14.0; historical baseline runtime 3.10.0 is a different
+# environment. This optional lock is not required for real-robot PICO operation.
+absl-py==2.5.1
+click==8.5.0
+docstring-parser==0.18.0
+etils==1.13.0
+glfw==2.11.0
+importlib-resources==7.1.0
+markdown-it-py==4.2.0
+mdurl==0.1.2
+msgpack==1.2.2
+mujoco==3.14.0
+pygments==2.21.0
+pyopengl==3.1.10
+rich==15.0.0
+rich-click==1.9.9
+typeguard==4.6.0
+tyro==1.0.16
+websockets==16.1.1
+zipp==4.1.2

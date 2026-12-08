@@ -1,0 +1,78 @@
+# This CITATION.cff file was generated with cffinit.
+# Visit https://bit.ly/cffinit to generate yours today!
+
+cff-version: 1.2.0
+title: Anchor
+message: >-
+  If you use this software, please cite it using the
+  metadata from this file.
+type: software
+authors:
+  - name: Anchor Robotics
+repository-code: 'https://github.com/ArchonRobotics/anchor'
+url: 'https://www.archon.tech/research/anchor1'
+keywords:
+  - humanoid-robotics
+  - whole-body-control
+  - motion-tracking
+  - teleoperation
+  - robotics
+license: Apache-2.0
+preferred-citation:
+  type: article
+  title: 'Anchor 1: Precise and Stable Humanoid Control for Whole-Body Manipulation'
+  authors:
+    - family-names: Robotics
+      given-names: Archon
+    - family-names: Wang
+      given-names: Caojun
+    - family-names: Yu
+      given-names: Checheng
+    - family-names: Jiang
+      given-names: Gangcheng
+    - family-names: Zeng
+      given-names: Guangjun
+    - family-names: Jiang
+      given-names: Haoran
+    - family-names: Li
+      given-names: Hongyang
+    - family-names: Yan
+      given-names: Huibin
+    - family-names: Wang
+      given-names: Huijie
+    - family-names: Zeng
+      given-names: Jialong
+    - family-names: Yang
+      given-names: Jin
+    - family-names: Cheng
+      given-names: Kai
+    - family-names: Chen
+      given-names: Li
+    - family-names: Chen
+      given-names: Liang
+    - family-names: Zhao
+      given-names: Lirui
+    - family-names: Shi
+      given-names: Modi
+    - family-names: Fu
+      given-names: Penglin
+    - family-names: Peng
+      given-names: Shijia
+    - family-names: Li
+      given-names: Tianyu
+    - family-names: Zhang
+      given-names: Wencong
+    - family-names: Lv
+      given-names: Xuechong
+    - family-names: Pan
+      given-names: Yixuan
+    - family-names: Zhang
+      given-names: Yong
+    - family-names: Qiao
+      given-names: Yu
+    - family-names: Zhang
+      given-names: Yu
+    - family-names: Li
+      given-names: Ziyan
+  journal: arXiv preprint arXiv:2611.00193
+  year: 2026

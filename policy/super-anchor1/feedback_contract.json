@@ -1,0 +1,393 @@
+{
+  "schema": "anchor_feedback_v1",
+  "deployment_contract": "anchor_feedback_v1",
+  "dtype": "float32",
+  "error_source": {
+    "reconstructed": 0,
+    "reference": 1
+  },
+  "encoder": {
+    "input_name": "obs_dict",
+    "input_dim": 327,
+    "output_name": "encoded_tokens",
+    "output_dim": 64,
+    "layout": [
+      "selector_padding3",
+      "term_major_sparse324"
+    ],
+    "encoder_error_mask": true
+  },
+  "decoder": {
+    "input_name": "obs_dict",
+    "input_dim": 1319,
+    "output_name": "action",
+    "output_dim": 29,
+    "layout": [
+      "token64",
+      "term_major_sparse324",
+      "raw_proprio930",
+      "error_source1"
+    ],
+    "offsets": {
+      "token": [
+        0,
+        64
+      ],
+      "sparse": [
+        64,
+        388
+      ],
+      "proprio": [
+        388,
+        1318
+      ],
+      "error_source": [
+        1318,
+        1319
+      ]
+    },
+    "internal_input_dim": 1138,
+    "error_dim": 144
+  },
+  "sparse": {
+    "shape": [
+      4,
+      81
+    ],
+    "order": "term_major",
+    "near_shape": [
+      4,
+      45
+    ],
+    "fields": [
+      {
+        "name": "sparse_target_pos_b_mf_nonflat",
+        "frames": 4,
+        "width": 15
+      },
+      {
+        "name": "sparse_target_pos_err_b_mf_nonflat",
+        "frames": 4,
+        "width": 12
+      },
+      {
+        "name": "sparse_pelvis_ori_b_mf_nonflat",
+        "frames": 4,
+        "width": 6
+      },
+      {
+        "name": "sparse_target_ori_b_mf_nonflat",
+        "frames": 4,
+        "width": 24
+      },
+      {
+        "name": "sparse_target_ori_err_mf_nonflat",
+        "frames": 4,
+        "width": 24
+      }
+    ]
+  },
+  "coordinate_frame": "full_pelvis_body",
+  "rotation": "first_two_rows",
+  "selection": "entire_near_block_tensor_where",
+  "feedback_diagnostics": {
+    "schema": "anchor_feedback_diagnostics_v1",
+    "dtype": "float32",
+    "outputs": {
+      "feedback_reconstructed_near": 180,
+      "feedback_selected_near": 180,
+      "feedback_error": 144
+    },
+    "near_shape": [
+      4,
+      45
+    ],
+    "near_order": "frame_major",
+    "coordinate_frame": "full_pelvis_body",
+    "rotation": "first_two_rows",
+    "error_shape": [
+      4,
+      36
+    ],
+    "error_fields": [
+      {
+        "name": "position_error",
+        "width": 12
+      },
+      {
+        "name": "orientation_error",
+        "width": 24
+      }
+    ],
+    "same_inference": true
+  },
+  "fk": {
+    "urdf_sha256": "bd009a59d0ac5f6afd283920e75d19400a68816e20253c2309f603432fb7c8fc",
+    "joint_names": [
+      "left_hip_pitch_joint",
+      "right_hip_pitch_joint",
+      "waist_yaw_joint",
+      "left_hip_roll_joint",
+      "right_hip_roll_joint",
+      "waist_roll_joint",
+      "left_hip_yaw_joint",
+      "right_hip_yaw_joint",
+      "waist_pitch_joint",
+      "left_knee_joint",
+      "right_knee_joint",
+      "left_shoulder_pitch_joint",
+      "right_shoulder_pitch_joint",
+      "left_ankle_pitch_joint",
+      "right_ankle_pitch_joint",
+      "left_shoulder_roll_joint",
+      "right_shoulder_roll_joint",
+      "left_ankle_roll_joint",
+      "right_ankle_roll_joint",
+      "left_shoulder_yaw_joint",
+      "right_shoulder_yaw_joint",
+      "left_elbow_joint",
+      "right_elbow_joint",
+      "left_wrist_roll_joint",
+      "right_wrist_roll_joint",
+      "left_wrist_pitch_joint",
+      "right_wrist_pitch_joint",
+      "left_wrist_yaw_joint",
+      "right_wrist_yaw_joint"
+    ],
+    "actor_joint_pos_indices": [
+      291,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299,
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319
+    ],
+    "default_joint_pos": [
+      -0.31200000643730164,
+      -0.31200000643730164,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.6690000295639038,
+      0.6690000295639038,
+      0.20000000298023224,
+      0.20000000298023224,
+      -0.3630000054836273,
+      -0.3630000054836273,
+      0.20000000298023224,
+      -0.20000000298023224,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.6000000238418579,
+      0.6000000238418579,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "endpoint_offsets": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "parent_indices": [
+      0,
+      0,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      19,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "joint_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      10,
+      12,
+      13,
+      15,
+      14,
+      16,
+      17,
+      19,
+      18,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "endpoint_indices": [
+      28,
+      29,
+      18,
+      20
+    ],
+    "history_chronology": "oldest_to_newest"
+  },
+  "action_clip_value": 20.0,
+  "action_processing": {
+    "graph_output": "raw_network_action",
+    "clipping_location": "controller_before_target_and_history",
+    "history": "clamped_policy_action",
+    "target": "scale_and_offset_clamped_policy_action"
+  },
+  "checkpoint_sha256": "26daf1dd4b04703302982407b6370806fa4344fbf8e0db15e1ef5d7b5b452492",
+  "global_step": 20000,
+  "checkpoint_kind": "wm_actor_only",
+  "step_unit": "wm_joint_updates",
+  "joint_updates": 20000,
+  "PPO_global_step": null,
+  "parent": {
+    "checkpoint_sha256": "37b97fb23220335fa45792c7edeb67a62076169d675600c9087f2b488a049453",
+    "parent_step": 77000,
+    "artifact_sha256": {
+      "normalization.json": "eaf2713d270098628d971c8bf557449e3a13e28416f2b47a3727c7300f301973",
+      "proprio_fk.json": "82fd6a8a536ef18b07e02f5dc8acc6b7bba0456c6732f2ff2c697495d0780e4b",
+      "coefficients.json": "f8961d65247015da5e9a58802c04de193d31563657e7c75099c2da4f5c2d1ec7"
+    }
+  },
+  "compatibility_global_step_semantics": "Package identity alias of WM joint_updates; not PPO steps and not parent77000+joint",
+  "artifacts": {
+    "normalization.json": {
+      "path": "normalization.json",
+      "sha256": "eaf2713d270098628d971c8bf557449e3a13e28416f2b47a3727c7300f301973"
+    },
+    "proprio_fk.json": {
+      "path": "proprio_fk.json",
+      "sha256": "82fd6a8a536ef18b07e02f5dc8acc6b7bba0456c6732f2ff2c697495d0780e4b"
+    }
+  },
+  "native_math": {
+    "policy": "original_torch_cuda_fp32_v2",
+    "receipt_sha256": "b098207e9a4a13280d4337f2c534ece9cf52ae5de70637b138ba8785fa73a45b",
+    "arrays_sha256": "a823de2c6e5b95f623c88e19d6b65ce18e416c07c97c12f8bbeff923cdedd92c",
+    "actual_CUDA_device": "NVIDIA RTX PRO 5000 72GB Blackwell",
+    "representation": {
+      "SiLU": "x/(1+exp(-x))",
+      "linear6": "TransposeW_MatMul_Add",
+      "FSQ_shift": "actual_native_CUDA_bound_buffer_bytes"
+    }
+  },
+  "normalization_SHA256": "eaf2713d270098628d971c8bf557449e3a13e28416f2b47a3727c7300f301973",
+  "FK_SHA256": "82fd6a8a536ef18b07e02f5dc8acc6b7bba0456c6732f2ff2c697495d0780e4b",
+  "models": {
+    "encoder": {
+      "path": "encoder.onnx",
+      "sha256": "88da4eb2fddea0a9b273141a552fa8adb3acfe28e757419ad245a070b0b8ee95"
+    },
+    "decoder": {
+      "path": "decoder.onnx",
+      "sha256": "92909db81f0320dad31fa2b8359ca9267462745be5ed4de15fe6de4da568830c"
+    }
+  },
+  "numerical_acceptance": {
+    "schema": "anchor_feedback_numeric_fixture_v1",
+    "fixture": "numeric_fixture.npz",
+    "manifest": "numeric_manifest.json",
+    "target_engine_acceptance_required": true
+  },
+  "public_metadata_schema": "anchor_model_metadata_v1",
+  "provenance": {
+    "original_file_sha256": "b202f94c1abf3a4000ff74ecfa06aab87ddef1ce5083f73eb2002640c73f012f",
+    "transformation": "public_interface_rename",
+    "inference_artifacts_unchanged": false,
+    "computation_graph_unchanged": true,
+    "numeric_fixture_unchanged": true,
+    "models_before_sha256": {
+      "encoder": "86278dce244449c510c0f0f65936c02ca63ddfcaf6e358a9c4049678913e1e4f",
+      "decoder": "99920fd617af9714b84d0f21fa70bd03cf3a6f8a7d217039e24498f26830dd7b"
+    },
+    "models_after_sha256": {
+      "encoder": "88da4eb2fddea0a9b273141a552fa8adb3acfe28e757419ad245a070b0b8ee95",
+      "decoder": "92909db81f0320dad31fa2b8359ca9267462745be5ed4de15fe6de4da568830c"
+    },
+    "computation_graph_sha256": {
+      "encoder": "c2cce29e6af792523fc1c22ca6515615365317cfdbc4771df56c30522c3caa4b",
+      "decoder": "dbc0de0fa8be3ea0f3e678943e6faa59e8f1f726397dfeb2b504dbd8920608f8"
+    }
+  }
+}

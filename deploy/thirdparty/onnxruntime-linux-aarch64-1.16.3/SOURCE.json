@@ -1,0 +1,12 @@
+{
+  "source": "https://github.com/microsoft/onnxruntime/releases/download/v1.16.3/onnxruntime-linux-aarch64-1.16.3.tgz",
+  "official_asset_api": "https://api.github.com/repos/microsoft/onnxruntime/releases/assets/136583131",
+  "archive_sha256": "784dbef93b40196aa668d29d78294a81c0d21361d36530b817bb24d87e8730e8",
+  "archive_bytes": 6251265,
+  "packaging": "Inference files and license notices copied without byte changes; unused training API headers omitted.",
+  "omitted": [
+    "onnxruntime-linux-aarch64-1.16.3/include/onnxruntime_training_cxx_inline.h",
+    "onnxruntime-linux-aarch64-1.16.3/include/onnxruntime_training_cxx_api.h",
+    "onnxruntime-linux-aarch64-1.16.3/include/onnxruntime_training_c_api.h"
+  ]
+}

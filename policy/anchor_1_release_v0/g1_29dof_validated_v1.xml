@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="s0_v2_feedback_reference_fk">
+  <compiler angle="radian" />
+  <worldbody>
+    <body name="pelvis">
+      <joint name="floating_base_joint" type="free" />
+      <body name="left_hip_pitch_link" pos="0 0.064451999999999995 -0.1027" quat="1 0 0 0">
+        <joint name="left_hip_pitch_joint" type="hinge" limited="false" axis="0 1 0" />
+        <body name="left_hip_roll_link" pos="0 0.051999999999999998 -0.030464999999999999" quat="0.99617868497449569 0 -0.087338580263732452 0">
+          <joint name="left_hip_roll_joint" type="hinge" limited="false" axis="1 0 0" />
+          <body name="left_hip_yaw_link" pos="0.025000999999999999 0 -0.12411999999999999" quat="1 0 0 0">
+            <joint name="left_hip_yaw_joint" type="hinge" limited="false" axis="0 0 1" />
+            <body name="left_knee_link" pos="-0.078272999999999995 0.0021489 -0.17734" quat="0.99617868497449569 0 0.087338580263732452 0">
+              <joint name="left_knee_joint" type="hinge" limited="false" axis="0 1 0" />
+              <body name="left_ankle_pitch_link" pos="0 -9.4444999999999994e-05 -0.30001" quat="1 0 0 0">
+                <joint name="left_ankle_pitch_joint" type="hinge" limited="false" axis="0 1 0" />
+                <body name="left_ankle_roll_link" pos="0 0 -0.017558000000000001" quat="1 0 0 0">
+                  <joint name="left_ankle_roll_joint" type="hinge" limited="false" axis="1 0 0" />
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="right_hip_pitch_link" pos="0 -0.064451999999999995 -0.1027" quat="1 0 0 0">
+        <joint name="right_hip_pitch_joint" type="hinge" limited="false" axis="0 1 0" />
+        <body name="right_hip_roll_link" pos="0 -0.051999999999999998 -0.030464999999999999" quat="0.99617868497449569 0 -0.087338580263732452 0">
+          <joint name="right_hip_roll_joint" type="hinge" limited="false" axis="1 0 0" />
+          <body name="right_hip_yaw_link" pos="0.025000999999999999 0 -0.12411999999999999" quat="1 0 0 0">
+            <joint name="right_hip_yaw_joint" type="hinge" limited="false" axis="0 0 1" />
+            <body name="right_knee_link" pos="-0.078272999999999995 -0.0021489 -0.17734" quat="0.99617868497449569 0 0.087338580263732452 0">
+              <joint name="right_knee_joint" type="hinge" limited="false" axis="0 1 0" />
+              <body name="right_ankle_pitch_link" pos="0 9.4444999999999994e-05 -0.30001" quat="1 0 0 0">
+                <joint name="right_ankle_pitch_joint" type="hinge" limited="false" axis="0 1 0" />
+                <body name="right_ankle_roll_link" pos="0 0 -0.017558000000000001" quat="1 0 0 0">
+                  <joint name="right_ankle_roll_joint" type="hinge" limited="false" axis="1 0 0" />
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="waist_yaw_link" pos="0 0 0" quat="1 0 0 0">
+        <joint name="waist_yaw_joint" type="hinge" limited="false" axis="0 0 1" />
+        <body name="waist_roll_link" pos="-0.0039635 0 0.043999999999999997" quat="1 0 0 0">
+          <joint name="waist_roll_joint" type="hinge" limited="false" axis="1 0 0" />
+          <body name="torso_link" pos="0 0 0" quat="1 0 0 0">
+            <joint name="waist_pitch_joint" type="hinge" limited="false" axis="0 1 0" />
+            <body name="left_shoulder_pitch_link" pos="0.0039563000000000003 0.10022 0.24778" quat="0.99026407437221964 0.13920148374281427 1.3872204401988455e-05 -9.8686838424204368e-05">
+              <joint name="left_shoulder_pitch_joint" type="hinge" limited="false" axis="0 1 0" />
+              <body name="left_shoulder_roll_link" pos="0 0.037999999999999999 -0.013831" quat="0.99026825525484097 -0.13917177384273466 0 0">
+                <joint name="left_shoulder_roll_joint" type="hinge" limited="false" axis="1 0 0" />
+                <body name="left_shoulder_yaw_link" pos="0 0.0062399999999999999 -0.1032" quat="1 0 0 0">
+                  <joint name="left_shoulder_yaw_joint" type="hinge" limited="false" axis="0 0 1" />
+                  <body name="left_elbow_link" pos="0.015782999999999998 0 -0.080518000000000006" quat="1 0 0 0">
+                    <joint name="left_elbow_joint" type="hinge" limited="false" axis="0 1 0" />
+                    <body name="left_wrist_roll_link" pos="0.10000000000000001 0.00188791 -0.01" quat="1 0 0 0">
+                      <joint name="left_wrist_roll_joint" type="hinge" limited="false" axis="1 0 0" />
+                      <body name="left_wrist_pitch_link" pos="0.037999999999999999 0 0" quat="1 0 0 0">
+                        <joint name="left_wrist_pitch_joint" type="hinge" limited="false" axis="0 1 0" />
+                        <body name="left_wrist_yaw_link" pos="0.045999999999999999 0 0" quat="1 0 0 0">
+                          <joint name="left_wrist_yaw_joint" type="hinge" limited="false" axis="0 0 1" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="right_shoulder_pitch_link" pos="0.0039563000000000003 -0.10020999999999999 0.24778" quat="0.99026407437221964 -0.13920148374281427 1.3872204401988455e-05 9.8686838424204368e-05">
+              <joint name="right_shoulder_pitch_joint" type="hinge" limited="false" axis="0 1 0" />
+              <body name="right_shoulder_roll_link" pos="0 -0.037999999999999999 -0.013831" quat="0.99026825525484097 0.13917177384273466 0 0">
+                <joint name="right_shoulder_roll_joint" type="hinge" limited="false" axis="1 0 0" />
+                <body name="right_shoulder_yaw_link" pos="0 -0.0062399999999999999 -0.1032" quat="1 0 0 0">
+                  <joint name="right_shoulder_yaw_joint" type="hinge" limited="false" axis="0 0 1" />
+                  <body name="right_elbow_link" pos="0.015782999999999998 0 -0.080518000000000006" quat="1 0 0 0">
+                    <joint name="right_elbow_joint" type="hinge" limited="false" axis="0 1 0" />
+                    <body name="right_wrist_roll_link" pos="0.10000000000000001 -0.00188791 -0.01" quat="1 0 0 0">
+                      <joint name="right_wrist_roll_joint" type="hinge" limited="false" axis="1 0 0" />
+                      <body name="right_wrist_pitch_link" pos="0.037999999999999999 0 0" quat="1 0 0 0">
+                        <joint name="right_wrist_pitch_joint" type="hinge" limited="false" axis="0 1 0" />
+                        <body name="right_wrist_yaw_link" pos="0.045999999999999999 0 0" quat="1 0 0 0">
+                          <joint name="right_wrist_yaw_joint" type="hinge" limited="false" axis="0 0 1" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

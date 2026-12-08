@@ -1,0 +1,41 @@
+name: Bug report / 内测问题
+description: Report an installation, validation or runtime issue with versioned evidence.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: "请勿提交密码、令牌、个人标定原件或无关录制。报告问题不要求启动电机。"
+  - type: textarea
+    id: versions
+    attributes:
+      label: Code and model identity / 版本
+      description: Code commit or tag, model ID and SHA256, resource version.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment / 环境
+      description: CPU architecture, OS, Python, CUDA and TensorRT versions; input device if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and reproduction / 命令与复现步骤
+      description: Include input, frame and feedback mode. State whether this was validation-only or physical control.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior / 预期与实际
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs or acceptance receipt / 日志与回执
+      description: Review attached content first. Include the first failure and relevant phase timings.
+    validations:
+      required: false

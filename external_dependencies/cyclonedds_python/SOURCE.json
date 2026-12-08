@@ -1,0 +1,5 @@
+{
+  "source": "PyPI cyclonedds 0.10.2 source distribution",
+  "original_setup_sha256": "2b4c529395a7cbef78b434bbc12e0a54d4af62bc6e3e2ddcba1e996b96c96661",
+  "modifications": "setup.py bundles the supplied Unitree libddsc.so.0, uses a relative loader, and links _clayer with $ORIGIN RPATH. Runtime Python and C++ use byte-identical CycloneDDS 0.10.2 no-SHM libraries."
+}

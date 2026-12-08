@@ -1,0 +1,11 @@
+{
+  "schema": "anchor_planner_profile_v1",
+  "profile": "20261125_v52_compact_inplace_turn",
+  "source_commit": "ed82b991f227556614f8248e1a6217e20d3e6ad9",
+  "files": {
+    "mmm_v6_g1_fp32_trt103.onnx": "9fa863534fb3d84bec8ac67f9e016d6d71cbbff9398a8d48f7d82c1bc98c9204",
+    "mmm_v6_g1_fp32_trt103.onnx.locomotion.json": "b7cba047992e38620ca804c3113ecd6928467f9dd241960a108d5c642155d3a6",
+    "mmm_v6_g1_fp32_trt103.onnx.targets.npy": "ea9820cbe27d04f5280af6799d2d5d976b748a347f9d02041244f52059ba43ff",
+    "mmm_v6_g1_fp32_trt103.onnx.tuning.json": "91959523e076817aa58a68a3ac7cc3896a895270d8f366c508ac03374a414614"
+  }
+}

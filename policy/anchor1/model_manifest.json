@@ -1,0 +1,127 @@
+{
+  "schema": "anchor_release_model_v1",
+  "release_version": "v0",
+  "release_stage": "internal-preview",
+  "model": "anchor1",
+  "step": 77000,
+  "model_observation_version": "v6",
+  "architecture": "feedback",
+  "checkpoint_prefix": "model_step_077000",
+  "files": {
+    "model_step_077000_encoder.onnx": {
+      "sha256": "2bd83da8d1effd3e22406572cf76bdaa14ae49218c36b3450b0b89f616e4357e",
+      "bytes": 14357121
+    },
+    "model_step_077000_decoder.onnx": {
+      "sha256": "732f255433c1f623c9b17c95e328407711b5db0dd51ce916e72d27c6fd65105f",
+      "bytes": 45666682
+    },
+    "observation_config.yaml": {
+      "sha256": "d7f33b7af3164cb4fa69626e4844ce7d40b4d76b698359debe042b58d2757192",
+      "bytes": 1766
+    },
+    "model_step_077000_feedback_contract.json": {
+      "sha256": "92fb66212ed2e3cb5e77987053efe5ab1724c854fc758a234412936c8a7e597a",
+      "bytes": 8284
+    },
+    "model_step_077000_numeric_manifest.json": {
+      "sha256": "8e83f51b96281d92f92b2a1fe3d8981340d3e1bb75559710b8ff592f77719f32",
+      "bytes": 11258
+    },
+    "model_step_077000_numeric_fixture.npz": {
+      "sha256": "4cae59b8ee4a9629605b88af97b39124ffa01fff8836ffbf20677b1c9f8f5780",
+      "bytes": 176880
+    }
+  },
+  "encoder": {
+    "input_dim": 327,
+    "output_dim": 64
+  },
+  "decoder": {
+    "input_dim": 1319,
+    "output_dim": 29
+  },
+  "supported_reference_frames": [
+    "global",
+    "relocate"
+  ],
+  "default_reference_frame": {
+    "simulator": "global",
+    "real": "relocate"
+  },
+  "input_sources": [
+    "planner",
+    "offline",
+    "teleop"
+  ],
+  "control_hz": 50,
+  "physics_hz": 200,
+  "license": {
+    "archon_contributions": "Apache-2.0",
+    "notice_file": "LICENSE",
+    "third_party_rights": "Retained under their applicable terms; independent training provenance is not established by this deployment manifest."
+  },
+  "checkpoint_sha256": "37b97fb23220335fa45792c7edeb67a62076169d675600c9087f2b488a049453",
+  "deployment_contract": "anchor_feedback_v1",
+  "error_source": {
+    "reconstructed": 0,
+    "reference": 1
+  },
+  "default_error_source": "reconstructed",
+  "feedback_diagnostics": {
+    "schema": "anchor_feedback_diagnostics_v1",
+    "dtype": "float32",
+    "outputs": {
+      "feedback_reconstructed_near": 180,
+      "feedback_selected_near": 180,
+      "feedback_error": 144
+    },
+    "near_shape": [
+      4,
+      45
+    ],
+    "near_order": "frame_major",
+    "coordinate_frame": "full_pelvis_body",
+    "rotation": "first_two_rows",
+    "error_shape": [
+      4,
+      36
+    ],
+    "error_fields": [
+      {
+        "name": "position_error",
+        "width": 12
+      },
+      {
+        "name": "orientation_error",
+        "width": 24
+      }
+    ],
+    "same_inference": true
+  },
+  "provenance": {
+    "original_file_sha256": "97f4d2e81f6ab773a231a811f7ae28e286922b66d099e72f55ca60d9a56f96a7",
+    "transformation": "public_interface_rename",
+    "inference_artifacts_unchanged": false,
+    "computation_graph_unchanged": true,
+    "numeric_fixture_unchanged": true,
+    "models_before_sha256": {
+      "encoder": "f0864fb4848a9b3c35f2f7eb12203bf65788ccf2a7410b63549a6a823922d741",
+      "decoder": "28d4f020868559306d8d62374c2d3d7c7d14f54e8cd23e03882753737a1db2a6"
+    },
+    "models_after_sha256": {
+      "encoder": "2bd83da8d1effd3e22406572cf76bdaa14ae49218c36b3450b0b89f616e4357e",
+      "decoder": "732f255433c1f623c9b17c95e328407711b5db0dd51ce916e72d27c6fd65105f"
+    },
+    "computation_graph_sha256": {
+      "encoder": "d29ca92ebb1f4a339803f629f2fdf66361c5954f572cb1266f2bf9defb9fcf0b",
+      "decoder": "c07c5691a82633c1e827470371164bb26f0135f2751faa64ad24ca2de6b58647"
+    },
+    "previous_public_file_sha256": "417c018ca92447ab4614a116bbea9bc0b06c547bb32b9a67a258071a0a1dc84a"
+  },
+  "metadata_revision": {
+    "revision": 1,
+    "previous_model_manifest_sha256": "a29e410c2f33ab6726a5a6033ad714efb33e3391f5fa35b78ad5873d4a6a3ef9",
+    "scope": "License metadata only: Archon-owned contributions use Apache-2.0. Model files and runtime identities are unchanged."
+  }
+}

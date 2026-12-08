@@ -1,0 +1,15 @@
+{
+  "source": "soma-retargeter",
+  "source_commit": "75c3cfebf236b65b82d79b1ddbbaa0c070cb04f6",
+  "files_sha256": {
+    "soma_retargeter/robotics/human_to_robot_scaler.py": "4d34cc829e836b06d03125d6b211b15966a3bff18cd4fa5e984377ef5f6e296b",
+    "soma_retargeter/animation/skeleton.py": "2c44e63ad11d3f2a2273f02e3e5c971c83e663ad7bf30dc3a1a2e4105043c60e",
+    "soma_retargeter/animation/animation_buffer.py": "52b28290638c347bd126f4d715eaeae57e8f8e2b638d38e531e536dff6013378",
+    "soma_retargeter/utils/io_utils.py": "645c01a9a73c2f93175eed1b0f6e0d8697a35c8764c56332ee002c3e0cf9c836",
+    "soma_retargeter/utils/pose_utils.py": "671ef08972acc2ddae8f61aa71308787cf446f1c55e1ebe8b7003e7a6a84483d",
+    "soma_retargeter/utils/math_utils.py": "bff8da2c26e6c14778b9155176b16f5b1d139a867cb1c9540a2caa358a1f330a",
+    "soma_retargeter/utils/time_utils.py": "5c3b1d455cc335ee1d7a1c4ce5b53641c9ef8f3fb072c5a8d8831f7fe4a89187"
+  },
+  "modifications": "Source modules copied verbatim; empty package initializers isolate scaler from viewer and Newton.",
+  "scope": "HumanToRobotScaler only; no robot IK solver, rendering, or Newton runtime."
+}

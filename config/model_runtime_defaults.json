@@ -1,0 +1,14 @@
+{
+  "schema": "anchor_model_runtime_defaults_v1",
+  "profiles": [
+    {
+      "model": "anchor_1_release_v0",
+      "sha256": {
+        "encoder.onnx": "b9bf0192d1f3b13dc05373390e87b7ab7704b8a5662b9a965411805941818bf2",
+        "decoder.onnx": "6cd6a12ff51c581a6d41f85da822b8adf70e1bb2e316a2307dc156a8bbc1d1b3",
+        "feedback_contract.json": "057abe819508cf56d656ae31843ec355bc9ff596856d0920742e07e28de9bf55"
+      },
+      "decoder_recipe": "feedback_copy178_batch1_opt1_r1"
+    }
+  ]
+}

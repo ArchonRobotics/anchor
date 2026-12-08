@@ -1,0 +1,95 @@
+{
+  "schema": "anchor_offline_library_v1",
+  "model": "anchor_1_release_v0",
+  "updated": "2026-12-04",
+  "variant": "curated_supplement_20261204_without_touch_ankle",
+  "motions": [
+    {
+      "id": "01",
+      "name": "Side Steps",
+      "slug": "side_steps",
+      "file": "01_side_steps/hprime.npz",
+      "frames": 454,
+      "fps": 50,
+      "sha256": "4cd23c6514f859ba4419ac0e11e75a7e1441eed1dd6989ff6fbfc271bc84b392"
+    },
+    {
+      "id": "02",
+      "name": "Repeated Single-Knee Kneeling",
+      "slug": "repeated_kneel",
+      "file": "02_repeated_kneel/hprime.npz",
+      "frames": 548,
+      "fps": 50,
+      "sha256": "c4afced7b8371ac3ebcdeecb9102510d63763702cb505c38f5020100f9ba3818"
+    },
+    {
+      "id": "03",
+      "name": "Bend and Reach",
+      "slug": "bend_reach",
+      "file": "03_bend_reach/hprime.npz",
+      "frames": 533,
+      "fps": 50,
+      "sha256": "8647c12de0d1c505a3752a1616e410911b135097ca51b6b89e3cacaed2ea5091"
+    },
+    {
+      "id": "04",
+      "name": "Squat",
+      "slug": "squat",
+      "file": "04_squat/hprime.npz",
+      "frames": 502,
+      "fps": 50,
+      "sha256": "7f0eb5aff058127ffd0707acd81c82ec37dc1a38afae1b7315247201fce1e7b6"
+    },
+    {
+      "id": "05",
+      "name": "Squat Walk",
+      "slug": "squat_walk",
+      "file": "05_squat_walk/hprime.npz",
+      "frames": 551,
+      "fps": 50,
+      "sha256": "d8738b9794b15c63829cfd531f641c8b5744e036b604444ec88c81cdd7287fb2"
+    },
+    {
+      "id": "06",
+      "name": "One-Hand Floor Touch",
+      "slug": "one_hand_floor_touch",
+      "file": "06_one_hand_floor_touch/hprime.npz",
+      "frames": 646,
+      "fps": 50,
+      "sha256": "49dbb1bdc61016ac2040995c6c4ad7c0c0209438391a41e867ba23163d3adcec"
+    },
+    {
+      "id": "07",
+      "name": "Single-Knee Kneel",
+      "slug": "single_knee_kneel",
+      "file": "07_single_knee_kneel/hprime.npz",
+      "frames": 308,
+      "fps": 50,
+      "sha256": "57d1075bbc9b2a3da09b86b49137785b78679e1ef0d4b3b695398360f4adbf54"
+    },
+    {
+      "id": "08",
+      "name": "Arms-Out Ankle Touch",
+      "slug": "arms_out_ankle_touch",
+      "file": "08_arms_out_ankle_touch/hprime.npz",
+      "frames": 626,
+      "fps": 50,
+      "sha256": "e07a2959573bf666110cc2f5fd291f4154dfd4e4135e03bce140f36855ba3827"
+    },
+    {
+      "id": "09",
+      "name": "Toe Tap",
+      "slug": "toe_tap",
+      "file": "09_toe_tap/hprime.npz",
+      "frames": 469,
+      "fps": 50,
+      "sha256": "820bf8c4bc547dca1cbf44a620c14e4d15d93e287ace789f275ed4108fe21bf2"
+    }
+  ],
+  "license": "Apache-2.0",
+  "provenance": {
+    "owner": "Archon Robotics",
+    "source": "Archon-created motion examples",
+    "publication_authorization": "Maintainer confirmed ownership and permission to publish under Apache-2.0 on 2026-12-08."
+  }
+}

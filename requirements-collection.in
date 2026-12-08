@@ -1,0 +1,18 @@
+# Dataset-only runtime for the vendored official LeRobot v2.1 source.
+# Python 3.10.19 / Linux x86_64. This environment does not run robot inference.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.6.0+cpu
+torchvision==0.21.0+cpu
+numpy==2.2.6
+datasets==3.6.0
+pyarrow==20.0.0
+huggingface-hub==0.33.4
+av==14.2.0
+Pillow==11.2.1
+draccus==0.10.0
+jsonlines==4.0.0
+packaging==25.0
+pyzmq==27.2.0
+msgpack==1.2.2
+msgpack-numpy==0.4.8
+PyYAML==6.0.3

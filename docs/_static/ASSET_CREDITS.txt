@@ -1,0 +1,26 @@
+# Documentation asset credits
+
+The following files were copied from `Gloriabhsfer/Anchor1-Blog` commit
+`770fd3ea49bbddb775db1506a66b54599d639d0f`, without importing its Git history:
+
+| File here | Original file |
+| --- | --- |
+| `anchor.css` (adapted palette and typography) | `css/style.css` |
+
+These are existing Anchor branding assets, not newly licensed third-party
+materials. This transfer does not change their ownership or grant additional
+rights. Refer to the code repository's LICENSE and NOTICE. The Blog's differing
+blanket documentation-license statements are not copied here.
+
+The sidebar uses the Unicode anchor emoji (U+2693 with U+FE0F).
+`anchor-emoji.svg` uses the same text for the browser icon. Both are rendered
+with the viewer's emoji font; no third-party emoji artwork is bundled.
+
+`anchor1_release_benchmark.svg` is the complete Anchor 1 release benchmark
+figure supplied by the project maintainer on 2026-12-08. It is included without
+modifying its labels or values. It compares release-model MuJoCo results with
+paper results; the README links to the paper for protocols and real-world results.
+
+NVIDIA device-flashing photographs, PICO screenshots, historical Blog result charts,
+and the old architecture illustration have not been imported in this stage.
+Their documentation context and provenance must be checked before future use.

@@ -1,0 +1,27 @@
+# Python deployment source requirements. Reference: hotfix/anchor_realworld_eval
+# 8b610e3591e53098175c50493e95b72042f82372, S0/gear_sonic/pyproject.toml.
+# The three core teleop constraints below match that branch. Exact accepted
+# PC versions remain in requirements.lock; onboard PICO uses its own lock.
+# This file is not the separate baseline_deploy/.runtime Python environment.
+numpy>=2.0,<2.5
+scipy==1.15.3
+torch>=2.4.0
+mujoco==3.14.0
+pin==4.1.0
+onnxruntime==1.23.2
+onnx==1.23.0
+pyzmq==27.2.0
+msgpack==1.2.2
+msgpack-numpy==0.4.8
+PyYAML==6.0.3
+tyro==1.0.16
+joblib==1.6.0
+tqdm==4.70.1
+easydict==1.13
+loguru==0.7.3
+dex-retargeting==0.4.5
+opencv-python==5.0.0.93
+cyclonedds==0.10.2
+packaging==26.3
+cmake==3.31.10
+pybind11==3.1.0

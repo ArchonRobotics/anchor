@@ -1,0 +1,438 @@
+{
+  "schema": "anchor_source_provenance_v1",
+  "upstream_repository": "https://github.com/NVlabs/GR00T-WholeBodyControl",
+  "review_reference": "1e1ec4f5f27e6c3e03048f693bd7c60cce04afda",
+  "scope": "Header attribution inventory; reference is for audit, not a claim of an unmodified upstream checkout. See NOTICE and per-file third-party terms.",
+  "files": {
+    "deploy/__init__.py": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic/__init__.py",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/deploy.sh": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/deploy.sh",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/CMakeLists.txt": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/CMakeLists.txt",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/scripts/run_sim_loop.py": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic/scripts/run_sim_loop.py",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/CMakeLists.txt": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/CMakeLists.txt",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/audio_thread/audio_thread.cpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/audio_thread/audio_thread.cpp",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/audio_thread/CMakeLists.txt": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/audio_thread/CMakeLists.txt",
+      "license": "Apache-2.0",
+      "archon_modifications": false
+    },
+    "deploy/src/audio_thread/audio_thread.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/audio_thread/audio_thread.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/TRTInference/Log.h": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/TRTInference/Log.h",
+      "license": "Apache-2.0",
+      "archon_modifications": false
+    },
+    "deploy/src/TRTInference/InferenceEngine.h": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/TRTInference/InferenceEngine.h",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/TRTInference/CMakeLists.txt": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/TRTInference/CMakeLists.txt",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/TRTInference/Utility.h": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/TRTInference/Utility.h",
+      "license": "Apache-2.0",
+      "archon_modifications": false
+    },
+    "deploy/src/TRTInference/InferenceEngine.cpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/TRTInference/InferenceEngine.cpp",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/TRTInference/picosha2.h": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/TRTInference/picosha2.h",
+      "license": "MIT",
+      "archon_modifications": false
+    },
+    "deploy/src/g1/CMakeLists.txt": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/CMakeLists.txt",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/CMakeLists.txt": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/CMakeLists.txt",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/src/cnpy.cpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/src/cnpy.cpp",
+      "license": "MIT",
+      "archon_modifications": false
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/src/file_sink.cpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/src/file_sink.cpp",
+      "license": "Apache-2.0",
+      "archon_modifications": false
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/src/g1_deploy_onnx_ref.cpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/src/g1_deploy_onnx_ref.cpp",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/src/state_logger.cpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/src/state_logger.cpp",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/src/fk.cpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/src/fk.cpp",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/unit_tests/test_main.cpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/unit_tests/test_main.cpp",
+      "license": "Apache-2.0",
+      "archon_modifications": false
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/cnpy.h": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/cnpy.h",
+      "license": "MIT",
+      "archon_modifications": false
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/state_logger.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/state_logger.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/motion_data_reader.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/motion_data_reader.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": false
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/file_sink.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/file_sink.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": false
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/locomotion_planner.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/localmotion_kplanner.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": false
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/math_utils.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/math_utils.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/xml.h": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/xml.h",
+      "license": "MIT",
+      "archon_modifications": false
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/dex3_hands.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/dex3_hands.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": false
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/encoder.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/encoder.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/error_monitor.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/error_monitor.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": false
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/control_policy.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/control_policy.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/locomotion_planner_tensorrt.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/localmotion_kplanner_tensorrt.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": false
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/fk.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/fk.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/policy_parameters.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/policy_parameters.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/observation_config.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/observation_config.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/utils.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/utils.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": false
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/robot_parameters.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/robot_parameters.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/output_interface/output_interface.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/output_interface/output_interface.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": false
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/output_interface/ros2_output_handler.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/output_interface/ros2_output_handler.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": false
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/output_interface/zmq_output_handler.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/output_interface/zmq_output_handler.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/streamed_motion_merger.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/streamed_motion_merger.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/zmq_packed_message_subscriber.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/zmq_packed_message_subscriber.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": false
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/ros2_input_handler.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/ros2_input_handler.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": false
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/interface_manager.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/interface_manager.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/keyboard_handler.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/keyboard_handler.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/input_interface.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/input_interface.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/gamepad.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/gamepad.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": false
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/zmq_endpoint_interface.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/zmq_endpoint_interface.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/gamepad_manager.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/gamepad_manager.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/zmq_manager.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/zmq_manager.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/input_command.hpp": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/input_command.hpp",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/utils/__init__.py": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic/utils/__init__.py",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/utils/interpolation.py": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic/trl/utils/math.py",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/utils/geometry.py": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic/trl/utils/kornia_transform.py",
+      "license": "Apache-2.0 AND BSD-3-Clause",
+      "archon_modifications": true,
+      "third_party_notices": [
+        "LICENSES/Kornia.txt",
+        "LICENSES/Ceres-Solver.txt"
+      ]
+    },
+    "deploy/utils/motion_lib/__init__.py": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic/utils/motion_lib/__init__.py",
+      "license": "Apache-2.0",
+      "archon_modifications": false
+    },
+    "deploy/utils/network/network_utils.py": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic/utils/network/network_utils.py",
+      "license": "Apache-2.0",
+      "archon_modifications": false
+    },
+    "deploy/utils/teleop/zmq/zmq_planner_sender.py": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic/utils/teleop/zmq/zmq_planner_sender.py",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/utils/data_collection/zmq_state_subscriber.py": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic/utils/data_collection/zmq_state_subscriber.py",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/utils/data_collection/__init__.py": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic/utils/data_collection/__init__.py",
+      "license": "Apache-2.0",
+      "archon_modifications": false
+    },
+    "deploy/utils/mujoco_sim/__init__.py": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic/utils/mujoco_sim/__init__.py",
+      "license": "Apache-2.0",
+      "archon_modifications": false
+    },
+    "deploy/utils/mujoco_sim/image_publish_utils.py": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic/utils/mujoco_sim/image_publish_utils.py",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/utils/mujoco_sim/simulator_factory.py": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic/utils/mujoco_sim/simulator_factory.py",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/utils/mujoco_sim/configs.py": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic/utils/mujoco_sim/configs.py",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/utils/mujoco_sim/unitree_sdk2py_bridge.py": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic/utils/mujoco_sim/unitree_sdk2py_bridge.py",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/utils/mujoco_sim/sim_utils.py": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic/utils/mujoco_sim/sim_utils.py",
+      "license": "Apache-2.0",
+      "archon_modifications": false
+    },
+    "deploy/utils/mujoco_sim/metric_utils.py": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic/utils/mujoco_sim/metric_utils.py",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/utils/mujoco_sim/base_sim.py": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic/utils/mujoco_sim/base_sim.py",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/utils/mujoco_sim/robot.py": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic/utils/mujoco_sim/robot.py",
+      "license": "Apache-2.0",
+      "archon_modifications": true
+    },
+    "deploy/utils/mujoco_sim/sensor_server.py": {
+      "upstream": "NVIDIA GEAR-SONIC",
+      "upstream_path": "gear_sonic/utils/mujoco_sim/sensor_server.py",
+      "license": "Apache-2.0",
+      "archon_modifications": false
+    }
+  }
+}

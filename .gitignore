@@ -1,0 +1,114 @@
+# Runtime resources are distributed separately; reviewed offline examples are tracked.
+.venv*/
+/.deps/
+/.cache/
+.agents/
+.aws/
+.codex/
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+**/*.egg-info/
+/build/
+deploy/build*/
+deploy/target/
+/_assets/
+/artifacts/
+/reports/
+/data/*
+/validation/
+/deploy/data/
+/deploy/g1/
+/deploy/reference/
+/config/pico.json
+/config/pnl.json
+/deploy/logs/
+# Full vendor SDKs stay in the resource package; tracked adapters/licenses remain.
+/deploy/thirdparty/
+/external_dependencies/
+# Noitom SDK (including its Python wrapper) is never redistributed.
+/external_dependencies/MocapApi/
+# Model weights, native libraries, compiled caches and archives.
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.trt
+*.trt.*
+*.engine
+*.engine.*
+*.so
+*.so.*
+*.a
+*.o
+*.dll
+*.dylib
+*.bin
+*.whl
+*.deb
+*.tar
+*.gz
+*.zip
+# Recordings and robot meshes/scenes.
+*.npz
+*.npy
+*.pkl
+*.pickle
+*.stl
+*.obj
+*.dae
+*.glb
+*.gltf
+*.mesh
+*.usd
+*.usda
+*.usdc
+*.urdf
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.wav
+*.mp4
+
+# Historical/private experiment exports: distribute only the reviewed model package.
+/policy/test*/
+
+# Per-operator PNL calibration is local runtime state.
+/config/pnl.json
+
+# Internal conversion tools stay local; never publish their development tree.
+/develop/
+# Documentation build/cache and reviewed site assets.
+/docs/build/
+/docs/_build/
+!docs/_static/
+!docs/_static/**
+
+# Only the reviewed offline examples and their index are public.
+!/data/offline/
+/data/offline/*
+!/data/offline/anchor_1_release_v0/
+/data/offline/anchor_1_release_v0/**
+!/data/offline/anchor_1_release_v0/manifest.json
+!/data/offline/anchor_1_release_v0/README.md
+!/data/offline/anchor_1_release_v0/README.zh.md
+!/data/offline/anchor_1_release_v0/01_side_steps/
+!/data/offline/anchor_1_release_v0/01_side_steps/hprime.npz
+!/data/offline/anchor_1_release_v0/02_repeated_kneel/
+!/data/offline/anchor_1_release_v0/02_repeated_kneel/hprime.npz
+!/data/offline/anchor_1_release_v0/03_bend_reach/
+!/data/offline/anchor_1_release_v0/03_bend_reach/hprime.npz
+!/data/offline/anchor_1_release_v0/04_squat/
+!/data/offline/anchor_1_release_v0/04_squat/hprime.npz
+!/data/offline/anchor_1_release_v0/05_squat_walk/
+!/data/offline/anchor_1_release_v0/05_squat_walk/hprime.npz
+!/data/offline/anchor_1_release_v0/06_one_hand_floor_touch/
+!/data/offline/anchor_1_release_v0/06_one_hand_floor_touch/hprime.npz
+!/data/offline/anchor_1_release_v0/07_single_knee_kneel/
+!/data/offline/anchor_1_release_v0/07_single_knee_kneel/hprime.npz
+!/data/offline/anchor_1_release_v0/08_arms_out_ankle_touch/
+!/data/offline/anchor_1_release_v0/08_arms_out_ankle_touch/hprime.npz
+!/data/offline/anchor_1_release_v0/09_toe_tap/
+!/data/offline/anchor_1_release_v0/09_toe_tap/hprime.npz

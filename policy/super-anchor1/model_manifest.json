@@ -1,0 +1,142 @@
+{
+  "schema": "anchor_release_model_v1",
+  "release_version": "v0",
+  "release_stage": "internal-preview",
+  "model": "super-anchor1",
+  "step": 20000,
+  "model_observation_version": "v6",
+  "architecture": "feedback",
+  "files": {
+    "encoder.onnx": {
+      "sha256": "88da4eb2fddea0a9b273141a552fa8adb3acfe28e757419ad245a070b0b8ee95",
+      "bytes": 14357152
+    },
+    "decoder.onnx": {
+      "sha256": "92909db81f0320dad31fa2b8359ca9267462745be5ed4de15fe6de4da568830c",
+      "bytes": 45666713
+    },
+    "feedback_contract.json": {
+      "sha256": "30168ab0112d0fbaf71556beb8c5726b771a04bb1d5aa8f80c2285a8f7b920e7",
+      "bytes": 8826
+    },
+    "numeric_manifest.json": {
+      "sha256": "5f648d5afe03310a18feca8a3bfaa75b925fdd5f71d0d8c41b2b4aea5193343e",
+      "bytes": 11668
+    },
+    "numeric_fixture.npz": {
+      "sha256": "64bdd8c645c8dd6b8b63e587759e7009bcca36f0fa06645dce19732a63345c80",
+      "bytes": 176743
+    },
+    "observation_config.yaml": {
+      "sha256": "0d5c4573ceea2a879cf6eacb6fedc3357858b9491769d6077725c7c192aff638",
+      "bytes": 1780
+    },
+    "reference.xml": {
+      "sha256": "13b94775f97639f1e3056b70b44bb934077e7dec0c58164a8871cd8dee5a23c1",
+      "bytes": 7053
+    }
+  },
+  "encoder": {
+    "input_dim": 327,
+    "output_dim": 64
+  },
+  "decoder": {
+    "input_dim": 1319,
+    "output_dim": 29
+  },
+  "supported_reference_frames": [
+    "global",
+    "relocate"
+  ],
+  "default_reference_frame": {
+    "simulator": "global",
+    "real": "relocate"
+  },
+  "input_sources": [
+    "planner",
+    "offline",
+    "teleop"
+  ],
+  "control_hz": 50,
+  "physics_hz": 200,
+  "license": {
+    "archon_contributions": "Apache-2.0",
+    "notice_file": "LICENSE",
+    "third_party_rights": "Retained under their applicable terms; independent training provenance is not established by this deployment manifest."
+  },
+  "checkpoint_sha256": "26daf1dd4b04703302982407b6370806fa4344fbf8e0db15e1ef5d7b5b452492",
+  "deployment_contract": "anchor_feedback_v1",
+  "error_source": {
+    "reconstructed": 0,
+    "reference": 1
+  },
+  "default_error_source": "reconstructed",
+  "feedback_diagnostics": {
+    "schema": "anchor_feedback_diagnostics_v1",
+    "dtype": "float32",
+    "outputs": {
+      "feedback_reconstructed_near": 180,
+      "feedback_selected_near": 180,
+      "feedback_error": 144
+    },
+    "near_shape": [
+      4,
+      45
+    ],
+    "near_order": "frame_major",
+    "coordinate_frame": "full_pelvis_body",
+    "rotation": "first_two_rows",
+    "error_shape": [
+      4,
+      36
+    ],
+    "error_fields": [
+      {
+        "name": "position_error",
+        "width": 12
+      },
+      {
+        "name": "orientation_error",
+        "width": 24
+      }
+    ],
+    "same_inference": true
+  },
+  "provenance": {
+    "original_file_sha256": "b202f94c1abf3a4000ff74ecfa06aab87ddef1ce5083f73eb2002640c73f012f",
+    "transformation": "public_interface_rename",
+    "inference_artifacts_unchanged": false,
+    "computation_graph_unchanged": true,
+    "numeric_fixture_unchanged": true,
+    "models_before_sha256": {
+      "encoder": "86278dce244449c510c0f0f65936c02ca63ddfcaf6e358a9c4049678913e1e4f",
+      "decoder": "99920fd617af9714b84d0f21fa70bd03cf3a6f8a7d217039e24498f26830dd7b"
+    },
+    "models_after_sha256": {
+      "encoder": "88da4eb2fddea0a9b273141a552fa8adb3acfe28e757419ad245a070b0b8ee95",
+      "decoder": "92909db81f0320dad31fa2b8359ca9267462745be5ed4de15fe6de4da568830c"
+    },
+    "computation_graph_sha256": {
+      "encoder": "c2cce29e6af792523fc1c22ca6515615365317cfdbc4771df56c30522c3caa4b",
+      "decoder": "dbc0de0fa8be3ea0f3e678943e6faa59e8f1f726397dfeb2b504dbd8920608f8"
+    }
+  },
+  "global_step": 20000,
+  "step_unit": "wm_joint_updates",
+  "checkpoint_directory": ".",
+  "parent": {
+    "checkpoint_sha256": "37b97fb23220335fa45792c7edeb67a62076169d675600c9087f2b488a049453",
+    "parent_step": 77000,
+    "artifact_sha256": {
+      "normalization.json": "eaf2713d270098628d971c8bf557449e3a13e28416f2b47a3727c7300f301973",
+      "proprio_fk.json": "82fd6a8a536ef18b07e02f5dc8acc6b7bba0456c6732f2ff2c697495d0780e4b",
+      "coefficients.json": "f8961d65247015da5e9a58802c04de193d31563657e7c75099c2da4f5c2d1ec7"
+    }
+  },
+  "decoder_recipe": "feedback_diagnostics_batch1_opt1_r1",
+  "metadata_revision": {
+    "revision": 1,
+    "previous_model_manifest_sha256": "ee113939c020f23c768f28251bbba2970a1902ca9653c1b037981d8dca12d729",
+    "scope": "License metadata only: Archon-owned contributions use Apache-2.0. Model files and runtime identities are unchanged."
+  }
+}

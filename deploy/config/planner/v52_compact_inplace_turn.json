@@ -1,0 +1,14 @@
+{
+  "replan_interval_s": 1.0,
+  "blend_frames": 8,
+  "look_ahead_frames": 2,
+  "blend_curve": "linear",
+  "interpolation": "linear",
+  "command_acceleration_mps2": 0.0,
+  "noncross_sole_margin_m": 0.1,
+  "keyboard_latched": false,
+  "command_yaw_rate_rad_s": 0.25,
+  "command_yaw_acceleration_rad_s2": 0.5,
+  "noncross_pairwise": true,
+  "command_inplace_yaw_rate_rad_s": 0.4
+}

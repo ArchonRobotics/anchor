@@ -1,0 +1,378 @@
+{
+  "schema": "anchor_feedback_v1",
+  "deployment_contract": "anchor_feedback_v1",
+  "dtype": "float32",
+  "error_source": {
+    "reconstructed": 0,
+    "reference": 1
+  },
+  "encoder": {
+    "input_name": "obs_dict",
+    "input_dim": 327,
+    "output_name": "encoded_tokens",
+    "output_dim": 64,
+    "layout": [
+      "selector_padding3",
+      "term_major_sparse324"
+    ],
+    "encoder_error_mask": true
+  },
+  "decoder": {
+    "input_name": "obs_dict",
+    "input_dim": 1319,
+    "output_name": "action",
+    "output_dim": 29,
+    "layout": [
+      "token64",
+      "term_major_sparse324",
+      "raw_proprio930",
+      "error_source1"
+    ],
+    "offsets": {
+      "token": [
+        0,
+        64
+      ],
+      "sparse": [
+        64,
+        388
+      ],
+      "proprio": [
+        388,
+        1318
+      ],
+      "error_source": [
+        1318,
+        1319
+      ]
+    },
+    "internal_input_dim": 1138,
+    "error_dim": 144
+  },
+  "sparse": {
+    "shape": [
+      4,
+      81
+    ],
+    "order": "term_major",
+    "near_shape": [
+      4,
+      45
+    ],
+    "fields": [
+      {
+        "name": "sparse_target_pos_b_mf_nonflat",
+        "frames": 4,
+        "width": 15
+      },
+      {
+        "name": "sparse_target_pos_err_b_mf_nonflat",
+        "frames": 4,
+        "width": 12
+      },
+      {
+        "name": "sparse_pelvis_ori_b_mf_nonflat",
+        "frames": 4,
+        "width": 6
+      },
+      {
+        "name": "sparse_target_ori_b_mf_nonflat",
+        "frames": 4,
+        "width": 24
+      },
+      {
+        "name": "sparse_target_ori_err_mf_nonflat",
+        "frames": 4,
+        "width": 24
+      }
+    ]
+  },
+  "coordinate_frame": "full_pelvis_body",
+  "rotation": "first_two_rows",
+  "selection": "entire_near_block_tensor_where",
+  "feedback_diagnostics": {
+    "schema": "anchor_feedback_diagnostics_v1",
+    "dtype": "float32",
+    "outputs": {
+      "feedback_reconstructed_near": 180,
+      "feedback_selected_near": 180,
+      "feedback_error": 144
+    },
+    "near_shape": [
+      4,
+      45
+    ],
+    "near_order": "frame_major",
+    "coordinate_frame": "full_pelvis_body",
+    "rotation": "first_two_rows",
+    "error_shape": [
+      4,
+      36
+    ],
+    "error_fields": [
+      {
+        "name": "position_error",
+        "width": 12
+      },
+      {
+        "name": "orientation_error",
+        "width": 24
+      }
+    ],
+    "same_inference": true
+  },
+  "fk": {
+    "urdf_sha256": "bd009a59d0ac5f6afd283920e75d19400a68816e20253c2309f603432fb7c8fc",
+    "joint_names": [
+      "left_hip_pitch_joint",
+      "right_hip_pitch_joint",
+      "waist_yaw_joint",
+      "left_hip_roll_joint",
+      "right_hip_roll_joint",
+      "waist_roll_joint",
+      "left_hip_yaw_joint",
+      "right_hip_yaw_joint",
+      "waist_pitch_joint",
+      "left_knee_joint",
+      "right_knee_joint",
+      "left_shoulder_pitch_joint",
+      "right_shoulder_pitch_joint",
+      "left_ankle_pitch_joint",
+      "right_ankle_pitch_joint",
+      "left_shoulder_roll_joint",
+      "right_shoulder_roll_joint",
+      "left_ankle_roll_joint",
+      "right_ankle_roll_joint",
+      "left_shoulder_yaw_joint",
+      "right_shoulder_yaw_joint",
+      "left_elbow_joint",
+      "right_elbow_joint",
+      "left_wrist_roll_joint",
+      "right_wrist_roll_joint",
+      "left_wrist_pitch_joint",
+      "right_wrist_pitch_joint",
+      "left_wrist_yaw_joint",
+      "right_wrist_yaw_joint"
+    ],
+    "actor_joint_pos_indices": [
+      291,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299,
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319
+    ],
+    "default_joint_pos": [
+      -0.31200000643730164,
+      -0.31200000643730164,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.6690000295639038,
+      0.6690000295639038,
+      0.20000000298023224,
+      0.20000000298023224,
+      -0.3630000054836273,
+      -0.3630000054836273,
+      0.20000000298023224,
+      -0.20000000298023224,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.6000000238418579,
+      0.6000000238418579,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "endpoint_offsets": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "parent_indices": [
+      0,
+      0,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      19,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "joint_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      10,
+      12,
+      13,
+      15,
+      14,
+      16,
+      17,
+      19,
+      18,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "endpoint_indices": [
+      28,
+      29,
+      18,
+      20
+    ],
+    "history_chronology": "oldest_to_newest"
+  },
+  "action_clip_value": 20.0,
+  "action_processing": {
+    "graph_output": "raw_network_action",
+    "clipping_location": "controller_before_target_and_history",
+    "history": "clamped_policy_action",
+    "target": "scale_and_offset_clamped_policy_action"
+  },
+  "checkpoint_sha256": "cc3e1879dd8ddb84953304db412cb15f332c1f6cdacc29021d7cde945aea4116",
+  "global_step": 59000,
+  "artifacts": {
+    "normalization.json": {
+      "sha256": "eaf2713d270098628d971c8bf557449e3a13e28416f2b47a3727c7300f301973"
+    },
+    "proprio_fk.json": {
+      "sha256": "82fd6a8a536ef18b07e02f5dc8acc6b7bba0456c6732f2ff2c697495d0780e4b"
+    }
+  },
+  "native_math": {
+    "policy": "original_torch_cuda_fp32_v2",
+    "receipt_sha256": "51ed0c8c98139e888102a2ab039275eb7a773a4fe3f76db6abecb00f0b75b7ad",
+    "arrays_sha256": "a823de2c6e5b95f623c88e19d6b65ce18e416c07c97c12f8bbeff923cdedd92c",
+    "actual_CUDA_device": "NVIDIA GeForce RTX 4090",
+    "representation": {
+      "SiLU": "x/(1+exp(-x))",
+      "linear6": "TransposeW_MatMul_Add",
+      "FSQ_shift": "actual_native_CUDA_bound_buffer_bytes"
+    }
+  },
+  "normalization_SHA256": "eaf2713d270098628d971c8bf557449e3a13e28416f2b47a3727c7300f301973",
+  "FK_SHA256": "82fd6a8a536ef18b07e02f5dc8acc6b7bba0456c6732f2ff2c697495d0780e4b",
+  "models": {
+    "encoder": {
+      "path": "model_step_059000_encoder.onnx",
+      "sha256": "06248d217c78f6b82a361a443a405c2a23c8e44de2c1bc4ce08834c687f79e4e"
+    },
+    "decoder": {
+      "path": "model_step_059000_decoder.onnx",
+      "sha256": "7ff928ec423f36567ee177fc45f37d1c755a6496b3960ee385303c61f70e5c97"
+    }
+  },
+  "numerical_acceptance": {
+    "schema": "anchor_feedback_numeric_fixture_v1",
+    "fixture": "model_step_059000_numeric_fixture.npz",
+    "manifest": "model_step_059000_numeric_manifest.json",
+    "target_engine_acceptance_required": true
+  },
+  "public_metadata_schema": "anchor_model_metadata_v1",
+  "provenance": {
+    "original_file_sha256": "cf080cb32adb5144eb514e196739c7e386a43ecdd3ea7e1a3d3454a53c561826",
+    "transformation": "public_interface_rename",
+    "inference_artifacts_unchanged": false,
+    "computation_graph_unchanged": true,
+    "numeric_fixture_unchanged": true,
+    "models_before_sha256": {
+      "encoder": "e11893d0710ccc8f45b853ff4bd6f524fd2807124e42c209c91e3d3050c71307",
+      "decoder": "8b46c06d8bbd76c1c8f5386b8105a868c204e62a462087d82af9fd83927ef450"
+    },
+    "models_after_sha256": {
+      "encoder": "06248d217c78f6b82a361a443a405c2a23c8e44de2c1bc4ce08834c687f79e4e",
+      "decoder": "7ff928ec423f36567ee177fc45f37d1c755a6496b3960ee385303c61f70e5c97"
+    },
+    "computation_graph_sha256": {
+      "encoder": "7d2be750951ea21d2d651fceab09b0aa07913d0ffac25481b26b14a3e82b3a6e",
+      "decoder": "a5a841f03e0fc5b5c78562354fd87cac536ac6ed591262da56c3f885b0e60cac"
+    },
+    "previous_public_file_sha256": "7afe0d990734b9e9ab545a222250065554cf274165171c3014dac936bfbf22c1"
+  }
+}

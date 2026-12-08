@@ -1,0 +1,176 @@
+{
+  "schema": "anchor_release_model_v1",
+  "model": "anchor1_g1",
+  "step": 59000,
+  "architecture": "feedback",
+  "source": "59k deployment export; public interfaces renamed without changing the computation graph or native fixture",
+  "checkpoint_sha256": "cc3e1879dd8ddb84953304db412cb15f332c1f6cdacc29021d7cde945aea4116",
+  "normalization_sha256": "eaf2713d270098628d971c8bf557449e3a13e28416f2b47a3727c7300f301973",
+  "proprio_fk_sha256": "82fd6a8a536ef18b07e02f5dc8acc6b7bba0456c6732f2ff2c697495d0780e4b",
+  "reference_fk_sha256": "13b94775f97639f1e3056b70b44bb934077e7dec0c58164a8871cd8dee5a23c1",
+  "files": {
+    "model_step_059000_encoder.onnx": {
+      "sha256": "06248d217c78f6b82a361a443a405c2a23c8e44de2c1bc4ce08834c687f79e4e",
+      "bytes": 14357121
+    },
+    "model_step_059000_decoder.onnx": {
+      "sha256": "7ff928ec423f36567ee177fc45f37d1c755a6496b3960ee385303c61f70e5c97",
+      "bytes": 45666682
+    },
+    "model_step_059000_feedback_contract.json": {
+      "sha256": "c25b5673ff3f04630f3ff4a529e23cf14592753e6bdbbbe0c36128c6bf1f269d",
+      "bytes": 8215
+    },
+    "model_step_059000_numeric_fixture.npz": {
+      "sha256": "575dc3696f5568879614035d6f3e47012e3b2767e2be703d0c8b37d2be36725a",
+      "bytes": 176794
+    },
+    "model_step_059000_numeric_manifest.json": {
+      "sha256": "ab3700c1f2edb613a28502ff47d55cb3aefcda6218dc616fbcc8351cec34d0a5",
+      "bytes": 10484
+    },
+    "observation_config.yaml": {
+      "sha256": "cef985b8828ad639c19a59426300286a5127a2aa5d5934fad1103a93cb833b69",
+      "bytes": 1769
+    }
+  },
+  "encoder": {
+    "input_name": "obs_dict",
+    "input_dim": 327,
+    "output_name": "encoded_tokens",
+    "output_dim": 64,
+    "layout": [
+      "selector_padding3",
+      "term_major_sparse324"
+    ],
+    "encoder_error_mask": true
+  },
+  "decoder": {
+    "input_name": "obs_dict",
+    "input_dim": 1319,
+    "output_name": "action",
+    "output_dim": 29,
+    "layout": [
+      "token64",
+      "term_major_sparse324",
+      "raw_proprio930",
+      "error_source1"
+    ],
+    "offsets": {
+      "token": [
+        0,
+        64
+      ],
+      "sparse": [
+        64,
+        388
+      ],
+      "proprio": [
+        388,
+        1318
+      ],
+      "error_source": [
+        1318,
+        1319
+      ]
+    },
+    "internal_input_dim": 1138,
+    "error_dim": 144
+  },
+  "feedback_diagnostics": {
+    "schema": "anchor_feedback_diagnostics_v1",
+    "dtype": "float32",
+    "outputs": {
+      "feedback_reconstructed_near": 180,
+      "feedback_selected_near": 180,
+      "feedback_error": 144
+    },
+    "near_shape": [
+      4,
+      45
+    ],
+    "near_order": "frame_major",
+    "coordinate_frame": "full_pelvis_body",
+    "rotation": "first_two_rows",
+    "error_shape": [
+      4,
+      36
+    ],
+    "error_fields": [
+      {
+        "name": "position_error",
+        "width": 12
+      },
+      {
+        "name": "orientation_error",
+        "width": 24
+      }
+    ],
+    "same_inference": true
+  },
+  "error_source": {
+    "reconstructed": 0,
+    "reference": 1
+  },
+  "default_error_source": "reconstructed",
+  "supported_reference_frames": [
+    "global",
+    "relocate"
+  ],
+  "default_reference_frame": {
+    "simulator": "global",
+    "real": "relocate"
+  },
+  "native_condition_source": "human_scaled",
+  "control_hz": 50,
+  "physics_hz": 200,
+  "action_clip": 20.0,
+  "native_oracle": "public_native_methods_v1",
+  "native_math_receipt_sha256": "51ed0c8c98139e888102a2ab039275eb7a773a4fe3f76db6abecb00f0b75b7ad",
+  "source_package_modified": true,
+  "checkpoint_identity_verified_from": "Original model and native fixture SHA256 identities; weights and numerical arrays are unchanged",
+  "checkpoint_file_downloaded": false,
+  "public_metadata_schema": "anchor_model_metadata_v1",
+  "provenance": {
+    "original_file_sha256": "74e27a80767440e34555bab5a3a7678ef691d90f5133ba878848931a046465ed",
+    "transformation": "public_interface_rename",
+    "inference_artifacts_unchanged": false,
+    "original_artifacts_sha256": {
+      "model_step_059000_encoder.onnx": "e11893d0710ccc8f45b853ff4bd6f524fd2807124e42c209c91e3d3050c71307",
+      "model_step_059000_decoder.onnx": "8b46c06d8bbd76c1c8f5386b8105a868c204e62a462087d82af9fd83927ef450",
+      "model_step_059000_feedback_contract.json": "cf080cb32adb5144eb514e196739c7e386a43ecdd3ea7e1a3d3454a53c561826",
+      "model_step_059000_numeric_fixture.npz": "575dc3696f5568879614035d6f3e47012e3b2767e2be703d0c8b37d2be36725a",
+      "model_step_059000_numeric_manifest.json": "43b708ad90ecd4e96b31f6f2c63f6821db521908b4c44bc7121d2ad1e495d7df",
+      "observation_config.yaml": "86d46ffb32fc13d7b2d0db1b47f25353f0805b0eb34a3dee63a1484cd4b52b18"
+    },
+    "computation_graph_unchanged": true,
+    "numeric_fixture_unchanged": true,
+    "models_before_sha256": {
+      "encoder": "e11893d0710ccc8f45b853ff4bd6f524fd2807124e42c209c91e3d3050c71307",
+      "decoder": "8b46c06d8bbd76c1c8f5386b8105a868c204e62a462087d82af9fd83927ef450"
+    },
+    "models_after_sha256": {
+      "encoder": "06248d217c78f6b82a361a443a405c2a23c8e44de2c1bc4ce08834c687f79e4e",
+      "decoder": "7ff928ec423f36567ee177fc45f37d1c755a6496b3960ee385303c61f70e5c97"
+    },
+    "computation_graph_sha256": {
+      "encoder": "7d2be750951ea21d2d651fceab09b0aa07913d0ffac25481b26b14a3e82b3a6e",
+      "decoder": "a5a841f03e0fc5b5c78562354fd87cac536ac6ed591262da56c3f885b0e60cac"
+    },
+    "previous_public_file_sha256": "5cb067caddfe612b3b10a12dc0e5ccc862bdfde29189e6c02b4aa43cc8f86262"
+  },
+  "release_version": "v0",
+  "release_stage": "internal-preview",
+  "license": {
+    "archon_contributions": "Apache-2.0",
+    "notice_file": "LICENSE",
+    "third_party_terms": "Applicable upstream licenses remain in force; see LICENSE.",
+    "third_party_rights": "Retained under their applicable terms; independent training provenance is not established by this deployment manifest."
+  },
+  "paper_checkpoint_equivalence": "not_verified",
+  "metadata_revision": {
+    "revision": 1,
+    "previous_model_manifest_sha256": "da1edb7513882a78137ad872c879067730b84ada598a4810e8f1ec62f1a1b786",
+    "scope": "License metadata only: Archon-owned contributions use Apache-2.0. Model files and runtime identities are unchanged."
+  }
+}

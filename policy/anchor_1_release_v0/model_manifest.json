@@ -1,0 +1,122 @@
+{
+  "schema": "anchor_release_model_v1",
+  "release_version": "v0",
+  "release_stage": "internal-preview",
+  "model": "anchor_1_release_v0",
+  "step": 12000,
+  "global_step": 12000,
+  "step_unit": "ppo_steps",
+  "checkpoint_directory": ".",
+  "model_observation_version": "v6",
+  "architecture": "feedback",
+  "checkpoint_sha256": "b322300c894679a9e5eda16f447048b4783d2ec6a944d478f9ee66524ae0a7d7",
+  "deployment_contract": "anchor_feedback_v1",
+  "default_error_source": "reference",
+  "error_source": {
+    "reconstructed": 0,
+    "reference": 1
+  },
+  "encoder": {
+    "input_dim": 327,
+    "output_dim": 64
+  },
+  "decoder": {
+    "input_dim": 1319,
+    "output_dim": 29
+  },
+  "feedback_diagnostics": {
+    "schema": "anchor_feedback_diagnostics_v1",
+    "dtype": "float32",
+    "outputs": {
+      "feedback_reconstructed_near": 180,
+      "feedback_selected_near": 180,
+      "feedback_error": 144
+    },
+    "near_shape": [
+      4,
+      45
+    ],
+    "near_order": "frame_major",
+    "coordinate_frame": "full_pelvis_body",
+    "rotation": "first_two_rows",
+    "error_shape": [
+      4,
+      36
+    ],
+    "error_fields": [
+      {
+        "name": "position_error",
+        "width": 12
+      },
+      {
+        "name": "orientation_error",
+        "width": 24
+      }
+    ],
+    "same_inference": true
+  },
+  "decoder_recipe": "feedback_copy178_batch1_opt1_r1",
+  "supported_reference_frames": [
+    "global",
+    "relocate"
+  ],
+  "default_reference_frame": {
+    "simulator": "global",
+    "real": "relocate"
+  },
+  "input_sources": [
+    "planner",
+    "offline",
+    "teleop"
+  ],
+  "control_hz": 50,
+  "physics_hz": 200,
+  "validation": {
+    "canonical_CPU": "passed; fresh native decoder plus inherited accepted CUDA encoder goldens",
+    "public_interface": "Public model interface and numerical fixture verified; platform-specific acceptance is recorded separately.",
+    "fresh_CUDA_run": false,
+    "TensorRT": "passed V7 exact-target numerics, cache, required CUDA Graph and fault recovery on RTX4090 with TensorRT10.13.3.9/CUDA12.8.90; receipts recorded in docs/anchor_1_release_v0_validation.md",
+    "sim2sim": "passed V7 required CUDA Graph reference global and relocate, 1268 ticks each on one Chingmu motion; not a beta benchmark",
+    "physical_robot": "User-reported PNL preparation/standing/tracking smoke test succeeded on 2026-11-30; not a comprehensive hardware acceptance."
+  },
+  "license": {
+    "archon_contributions": "Apache-2.0",
+    "notice_file": "LICENSE",
+    "third_party_rights": "Retained under their applicable terms; independent training provenance is not established by this deployment manifest."
+  },
+  "files": {
+    "decoder.onnx": {
+      "sha256": "6cd6a12ff51c581a6d41f85da822b8adf70e1bb2e316a2307dc156a8bbc1d1b3",
+      "bytes": 45666682
+    },
+    "encoder.onnx": {
+      "sha256": "b9bf0192d1f3b13dc05373390e87b7ab7704b8a5662b9a965411805941818bf2",
+      "bytes": 14357291
+    },
+    "feedback_contract.json": {
+      "sha256": "057abe819508cf56d656ae31843ec355bc9ff596856d0920742e07e28de9bf55",
+      "bytes": 9494
+    },
+    "g1_29dof_validated_v1.xml": {
+      "sha256": "13b94775f97639f1e3056b70b44bb934077e7dec0c58164a8871cd8dee5a23c1",
+      "bytes": 7053
+    },
+    "numeric_fixture.npz": {
+      "sha256": "95412d8f9507a456a549e7f499eb9406de82c828ab9a3b09874593da678ec114",
+      "bytes": 191030
+    },
+    "numeric_manifest.json": {
+      "sha256": "fa6a0d836bd5e76d97cd751f854e4d243583e9a6b630941a03db152c9f771077",
+      "bytes": 11493
+    },
+    "observation_config.yaml": {
+      "sha256": "4c6ea220cd12f7875149d324f2074a569aa738e77ce73c78ea4640bce678b229",
+      "bytes": 1788
+    }
+  },
+  "metadata_revision": {
+    "revision": 4,
+    "previous_model_manifest_sha256": "d81c8bfa7dc476127c9d372d7f062f66e06727661eb553d97b19cbd81f4da666",
+    "scope": "License metadata only: Archon-owned contributions use Apache-2.0. Model files and runtime identities are unchanged."
+  }
+}

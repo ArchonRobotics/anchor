@@ -1,0 +1,30 @@
+# Jetson Orin, CPython 3.10, aarch64. Install from the supplied CPU wheelhouse.
+# PICO uses CPU tensor helpers; policy inference runs in native TensorRT CUDA.
+# Reference: hotfix/anchor_realworld_eval @ 8b610e3591e53098175c50493e95b72042f82372,
+# S0/gear_sonic/pyproject.toml: numpy>=2.0,<2.5; scipy==1.15.3; torch>=2.4.0.
+# The exact pins below satisfy those teleop constraints; the reference has no
+# exact installed Torch pin, so this does not establish byte-identical environments.
+# Do not install into the separate baseline_deploy/.runtime venv (NumPy 1.26.4
+# in its historical machine record) or the existing .venv_data_collection.
+# CUDA/TensorRT are native SDK requirements, not pip packages in this file.
+# Orin accepts system TRT 10.3 or JetPack TRT 10.7. Headers and loaded libraries
+# must match exactly; rebuild and run numerical acceptance on the target.
+numpy==2.2.6
+scipy==1.15.3
+pyzmq==27.2.0
+joblib==1.6.0
+cloudpickle==3.1.2
+PyYAML==6.0.3
+torch==2.14.0+cpu
+pybind11==3.1.0
+setuptools==84.2.1
+wheel==0.45.1
+packaging==26.3
+filelock==4.1.0
+typing-extensions==4.16.0
+sympy==1.14.0
+networkx==3.4.2
+jinja2==3.1.6
+fsspec==2026.9.0
+mpmath==1.3.0
+markupsafe==3.0.3

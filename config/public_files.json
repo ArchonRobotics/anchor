@@ -1,0 +1,2001 @@
+{
+  "schema": "anchor_public_files_v1",
+  "scope": "Reviewed deployment source, notices and 9 offline motion examples. Weights, native SDKs and robot assets are supplied separately using config/runtime_resources.json.",
+  "excluded_runtime_data": [
+    "develop (internal conversion tools and tests)",
+    ".deps",
+    "artifacts",
+    "data (except data/offline/anchor_1_release_v0)",
+    "reports",
+    "validation",
+    "virtual environments and build outputs",
+    "config/pico.json",
+    "config/pnl.json",
+    "local TensorRT engine caches"
+  ],
+  "entries": {
+    ".github": {
+      "type": "directory"
+    },
+    ".github/ISSUE_TEMPLATE": {
+      "type": "directory"
+    },
+    ".github/ISSUE_TEMPLATE/bug_report.yml": {
+      "type": "file"
+    },
+    ".github/workflows": {
+      "type": "directory"
+    },
+    ".github/workflows/docs.yml": {
+      "type": "file"
+    },
+    ".github/workflows/source.yml": {
+      "type": "file"
+    },
+    ".gitignore": {
+      "type": "file"
+    },
+    "AGENTS.md": {
+      "type": "file"
+    },
+    "BUNDLE_README.md": {
+      "type": "file"
+    },
+    "CHANGELOG.md": {
+      "type": "file"
+    },
+    "CITATION.cff": {
+      "type": "file"
+    },
+    "CONTRIBUTING.md": {
+      "type": "file"
+    },
+    "LICENSE": {
+      "type": "file"
+    },
+    "LICENSE.txt": {
+      "type": "file"
+    },
+    "LICENSES": {
+      "type": "directory"
+    },
+    "LICENSES/Apache-2.0.txt": {
+      "type": "file"
+    },
+    "LICENSES/Ceres-Solver.txt": {
+      "type": "file"
+    },
+    "LICENSES/GEAR-SONIC-THIRD-PARTY-ASSETS.txt": {
+      "type": "file"
+    },
+    "LICENSES/GEAR-SONIC-THIRD-PARTY-NOTICES.txt": {
+      "type": "file"
+    },
+    "LICENSES/GEAR-SONIC.txt": {
+      "type": "file"
+    },
+    "LICENSES/Kornia.txt": {
+      "type": "file"
+    },
+    "LICENSES/cnpy-MIT.txt": {
+      "type": "file"
+    },
+    "NOTICE": {
+      "type": "file"
+    },
+    "README.en.md": {
+      "type": "file"
+    },
+    "README.md": {
+      "type": "file"
+    },
+    "VERSION": {
+      "type": "file"
+    },
+    "config": {
+      "type": "directory"
+    },
+    "config/assets_manifest.json": {
+      "type": "file"
+    },
+    "config/model_runtime_defaults.json": {
+      "type": "file"
+    },
+    "config/observation_sparse_994.yaml": {
+      "type": "file"
+    },
+    "config/pico_smpl_fk.json": {
+      "type": "file"
+    },
+    "config/planner_v52.json": {
+      "type": "file"
+    },
+    "config/public_files.json": {
+      "type": "file"
+    },
+    "config/resource_downloads.json": {
+      "type": "file"
+    },
+    "config/runtime_resources.json": {
+      "type": "file"
+    },
+    "config/source_provenance.json": {
+      "type": "file"
+    },
+    "data": {
+      "type": "directory"
+    },
+    "data/offline": {
+      "type": "directory"
+    },
+    "data/offline/anchor_1_release_v0": {
+      "type": "directory"
+    },
+    "data/offline/anchor_1_release_v0/01_side_steps": {
+      "type": "directory"
+    },
+    "data/offline/anchor_1_release_v0/01_side_steps/hprime.npz": {
+      "type": "file"
+    },
+    "data/offline/anchor_1_release_v0/02_repeated_kneel": {
+      "type": "directory"
+    },
+    "data/offline/anchor_1_release_v0/02_repeated_kneel/hprime.npz": {
+      "type": "file"
+    },
+    "data/offline/anchor_1_release_v0/03_bend_reach": {
+      "type": "directory"
+    },
+    "data/offline/anchor_1_release_v0/03_bend_reach/hprime.npz": {
+      "type": "file"
+    },
+    "data/offline/anchor_1_release_v0/04_squat": {
+      "type": "directory"
+    },
+    "data/offline/anchor_1_release_v0/04_squat/hprime.npz": {
+      "type": "file"
+    },
+    "data/offline/anchor_1_release_v0/05_squat_walk": {
+      "type": "directory"
+    },
+    "data/offline/anchor_1_release_v0/05_squat_walk/hprime.npz": {
+      "type": "file"
+    },
+    "data/offline/anchor_1_release_v0/06_one_hand_floor_touch": {
+      "type": "directory"
+    },
+    "data/offline/anchor_1_release_v0/06_one_hand_floor_touch/hprime.npz": {
+      "type": "file"
+    },
+    "data/offline/anchor_1_release_v0/07_single_knee_kneel": {
+      "type": "directory"
+    },
+    "data/offline/anchor_1_release_v0/07_single_knee_kneel/hprime.npz": {
+      "type": "file"
+    },
+    "data/offline/anchor_1_release_v0/08_arms_out_ankle_touch": {
+      "type": "directory"
+    },
+    "data/offline/anchor_1_release_v0/08_arms_out_ankle_touch/hprime.npz": {
+      "type": "file"
+    },
+    "data/offline/anchor_1_release_v0/09_toe_tap": {
+      "type": "directory"
+    },
+    "data/offline/anchor_1_release_v0/09_toe_tap/hprime.npz": {
+      "type": "file"
+    },
+    "data/offline/anchor_1_release_v0/README.md": {
+      "type": "file"
+    },
+    "data/offline/anchor_1_release_v0/README.zh.md": {
+      "type": "file"
+    },
+    "data/offline/anchor_1_release_v0/manifest.json": {
+      "type": "file"
+    },
+    "deploy": {
+      "type": "directory"
+    },
+    "deploy/CMakeLists.txt": {
+      "type": "file"
+    },
+    "deploy/__init__.py": {
+      "type": "file"
+    },
+    "deploy/cmake": {
+      "type": "directory"
+    },
+    "deploy/cmake/FindTensorRT.cmake": {
+      "type": "file"
+    },
+    "deploy/cmake/Findonnxruntime.cmake": {
+      "type": "file"
+    },
+    "deploy/config": {
+      "type": "directory"
+    },
+    "deploy/config/planner": {
+      "type": "directory"
+    },
+    "deploy/config/planner/motionbricks_slow_strafe_052000.json": {
+      "type": "file"
+    },
+    "deploy/config/planner/v52_compact_inplace_turn.json": {
+      "type": "file"
+    },
+    "deploy/deploy.sh": {
+      "type": "file"
+    },
+    "deploy/head": {
+      "type": "directory"
+    },
+    "deploy/head/__init__.py": {
+      "type": "file"
+    },
+    "deploy/head/bvh.py": {
+      "type": "file"
+    },
+    "deploy/head/can_over_zmq.py": {
+      "type": "file"
+    },
+    "deploy/head/dm3507.py": {
+      "type": "file"
+    },
+    "deploy/head/gimbal.py": {
+      "type": "file"
+    },
+    "deploy/head/retarget.py": {
+      "type": "file"
+    },
+    "deploy/head/sim.py": {
+      "type": "file"
+    },
+    "deploy/head/wire.py": {
+      "type": "file"
+    },
+    "deploy/offline": {
+      "type": "directory"
+    },
+    "deploy/offline/CMakeLists.txt": {
+      "type": "file"
+    },
+    "deploy/offline/README.md": {
+      "type": "file"
+    },
+    "deploy/offline/offline_policy.cpp": {
+      "type": "file"
+    },
+    "deploy/offline/test_policy_protocol.py": {
+      "type": "file"
+    },
+    "deploy/scripts": {
+      "type": "directory"
+    },
+    "deploy/scripts/__init__.py": {
+      "type": "file"
+    },
+    "deploy/scripts/bind_feedback_runtime.py": {
+      "type": "file"
+    },
+    "deploy/scripts/export_motionbricks_g1.py": {
+      "type": "file"
+    },
+    "deploy/scripts/generate_mocap_scaler_config.py": {
+      "type": "file"
+    },
+    "deploy/scripts/generate_pico_scaler_config.py": {
+      "type": "file"
+    },
+    "deploy/scripts/human_scaled_zmq_replay.py": {
+      "type": "file"
+    },
+    "deploy/scripts/human_scaled_zmq_replay_pico.py": {
+      "type": "file"
+    },
+    "deploy/scripts/human_scaled_zmq_streamer.py": {
+      "type": "file"
+    },
+    "deploy/scripts/initialize_machine_identity.py": {
+      "type": "file"
+    },
+    "deploy/scripts/mocap_zmq_streamer.py": {
+      "type": "file"
+    },
+    "deploy/scripts/model_runtime_defaults.py": {
+      "type": "file"
+    },
+    "deploy/scripts/offline_decoder_recipe.py": {
+      "type": "file"
+    },
+    "deploy/scripts/prepare_motionbricks_slow_strafe.py": {
+      "type": "file"
+    },
+    "deploy/scripts/prepare_motionbricks_tensorrt.py": {
+      "type": "file"
+    },
+    "deploy/scripts/prepare_motionbricks_trt103.py": {
+      "type": "file"
+    },
+    "deploy/scripts/run_sim_loop.py": {
+      "type": "file"
+    },
+    "deploy/scripts/select_policy.py": {
+      "type": "file"
+    },
+    "deploy/scripts/test_public_metadata.py": {
+      "type": "file"
+    },
+    "deploy/scripts/validate_feedback_engine.py": {
+      "type": "file"
+    },
+    "deploy/src": {
+      "type": "directory"
+    },
+    "deploy/src/CMakeLists.txt": {
+      "type": "file"
+    },
+    "deploy/src/FeedbackDecoderRecipeCLI.h": {
+      "type": "file"
+    },
+    "deploy/src/TRTInference": {
+      "type": "directory"
+    },
+    "deploy/src/TRTInference/CMakeLists.txt": {
+      "type": "file"
+    },
+    "deploy/src/TRTInference/CanonicalEncoderPolicy.cpp": {
+      "type": "file"
+    },
+    "deploy/src/TRTInference/CanonicalEncoderPolicy.h": {
+      "type": "file"
+    },
+    "deploy/src/TRTInference/CanonicalMLPPlugin.cu": {
+      "type": "file"
+    },
+    "deploy/src/TRTInference/FeedbackCopyBarrierPlugin.cpp": {
+      "type": "file"
+    },
+    "deploy/src/TRTInference/FeedbackCopyBarrierPlugin.h": {
+      "type": "file"
+    },
+    "deploy/src/TRTInference/FeedbackCopyRouting.h": {
+      "type": "file"
+    },
+    "deploy/src/TRTInference/FeedbackDecoderPolicy.h": {
+      "type": "file"
+    },
+    "deploy/src/TRTInference/FeedbackFKBoundaries.h": {
+      "type": "file"
+    },
+    "deploy/src/TRTInference/InferenceEngine.cpp": {
+      "type": "file"
+    },
+    "deploy/src/TRTInference/InferenceEngine.h": {
+      "type": "file"
+    },
+    "deploy/src/TRTInference/InferenceEngine.inl": {
+      "type": "file"
+    },
+    "deploy/src/TRTInference/Log.h": {
+      "type": "file"
+    },
+    "deploy/src/TRTInference/Utility.h": {
+      "type": "file"
+    },
+    "deploy/src/TRTInference/picosha2.h": {
+      "type": "file"
+    },
+    "deploy/src/TRTInference/test_copy178_cpu.py": {
+      "type": "file"
+    },
+    "deploy/src/audio_thread": {
+      "type": "directory"
+    },
+    "deploy/src/audio_thread/CMakeLists.txt": {
+      "type": "file"
+    },
+    "deploy/src/audio_thread/alarm_gate.hpp": {
+      "type": "file"
+    },
+    "deploy/src/audio_thread/alarm_gate_check.cpp": {
+      "type": "file"
+    },
+    "deploy/src/audio_thread/audio_command.hpp": {
+      "type": "file"
+    },
+    "deploy/src/audio_thread/audio_thread.cpp": {
+      "type": "file"
+    },
+    "deploy/src/audio_thread/audio_thread.hpp": {
+      "type": "file"
+    },
+    "deploy/src/feedback_graph_lifecycle_acceptance.cpp": {
+      "type": "file"
+    },
+    "deploy/src/feedback_host_copy_guard_acceptance.cpp": {
+      "type": "file"
+    },
+    "deploy/src/feedback_numeric_acceptance.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1": {
+      "type": "directory"
+    },
+    "deploy/src/g1/CMakeLists.txt": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref": {
+      "type": "directory"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/CMakeLists.txt": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/acceptance_tests": {
+      "type": "directory"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/acceptance_tests/motionbricks_backends.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/acceptance_tests/motionbricks_planner.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/acceptance_tests/planner_noncross.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/cmake": {
+      "type": "directory"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/cmake/ROS2.cmake": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/config": {
+      "type": "directory"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/config/fastrtps_profile.xml": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include": {
+      "type": "directory"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/cnpy.h": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/control_policy.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/control_server.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/deployment_control.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/deployment_runtime.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/dex3_hands.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/encoder.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/error_monitor.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/feedback_deployment.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/feedback_diagnostics.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/feedback_model_contract.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/file_sink.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/fk.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface": {
+      "type": "directory"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/gamepad.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/gamepad_manager.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/input_command.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/input_interface.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/interface_manager.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/keyboard_handler.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/managed_planner.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/planner_keys.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/ros2_input_handler.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/streamed_motion_merger.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/teleop_latency_logger.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/zmq_endpoint_interface.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/zmq_manager.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/zmq_packed_message_subscriber.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/locomotion_planner.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/locomotion_planner_motionbricks.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/locomotion_planner_tensorrt.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/math_utils.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/motion_data_reader.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/motor_command_safety.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/observation_config.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/output_interface": {
+      "type": "directory"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/output_interface/output_interface.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/output_interface/ros2_output_handler.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/output_interface/zmq_output_handler.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/planner_foot_separation.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/planner_progress_retiming.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/planner_reference_cycle.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/planner_sonic_root_spring.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/planner_speed_scurve.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/planner_translation_cycle.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/planner_tuning.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/planner_turn_arms.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/planner_turn_reference.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/policy_parameters.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/robot_parameters.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/runtime_version.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/sparse_observation.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/sparse_timing.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/state_logger.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/token_source_blender.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/utils.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/xml.h": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/src": {
+      "type": "directory"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/src/cnpy.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/src/file_sink.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/src/fk.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/src/g1_deploy_onnx_ref.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/src/sparse_motion.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/src/sparse_observation.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/src/state_logger.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/tests": {
+      "type": "directory"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/tests/CMakeLists.txt": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/tests/sparse_timing_endpoint_test.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/tests/sparse_timing_test.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/tests/test_control_policy_diagnostics_cpu.py": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/tests/test_deployment_control.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/tests/test_feedback_diagnostics_portable.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/tests/test_feedback_inventory_cpu.py": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/tests/test_managed_planner.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/tests/test_managed_zmq_endpoint.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/tests/test_motor_command_safety.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/tests/test_planner_keys.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/tests/test_planner_progress_retiming.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/tests/test_planner_reference_cycle.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/tests/test_planner_translation_cycle.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/tests/test_planner_tuning.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/tests/test_planner_turn_reference.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/tests/test_policy_state_zmq.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/tests/test_state_logger_history.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/unit_tests": {
+      "type": "directory"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/unit_tests/fixtures": {
+      "type": "directory"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/unit_tests/fixtures/sparse_v6_golden.json": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/unit_tests/test_feedback_deployment.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/unit_tests/test_main.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/unit_tests/test_sparse_observation.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/unit_tests/test_sparse_observation_v6.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/unit_tests/token_source_blender_test.cpp": {
+      "type": "file"
+    },
+    "deploy/tests": {
+      "type": "directory"
+    },
+    "deploy/tests/__init__.py": {
+      "type": "file"
+    },
+    "deploy/tests/test_deployment_math.py": {
+      "type": "file"
+    },
+    "deploy/tests/test_runtime.py": {
+      "type": "file"
+    },
+    "deploy/thirdparty": {
+      "type": "directory"
+    },
+    "deploy/thirdparty/native": {
+      "type": "directory"
+    },
+    "deploy/thirdparty/native/licenses": {
+      "type": "directory"
+    },
+    "deploy/thirdparty/native/licenses/gflags": {
+      "type": "directory"
+    },
+    "deploy/thirdparty/native/licenses/gflags/COPYING.txt": {
+      "type": "file"
+    },
+    "deploy/thirdparty/native/licenses/glog": {
+      "type": "directory"
+    },
+    "deploy/thirdparty/native/licenses/glog/COPYING": {
+      "type": "file"
+    },
+    "deploy/thirdparty/onnxruntime-linux-aarch64-1.16.3": {
+      "type": "directory"
+    },
+    "deploy/thirdparty/onnxruntime-linux-aarch64-1.16.3/LICENSE": {
+      "type": "file"
+    },
+    "deploy/thirdparty/onnxruntime-linux-aarch64-1.16.3/README.md": {
+      "type": "file"
+    },
+    "deploy/thirdparty/onnxruntime-linux-aarch64-1.16.3/SOURCE.json": {
+      "type": "file"
+    },
+    "deploy/thirdparty/onnxruntime-linux-x64-1.16.3": {
+      "type": "directory"
+    },
+    "deploy/thirdparty/onnxruntime-linux-x64-1.16.3/LICENSE": {
+      "type": "file"
+    },
+    "deploy/thirdparty/onnxruntime-linux-x64-1.16.3/README.md": {
+      "type": "file"
+    },
+    "deploy/thirdparty/unitree_sdk2": {
+      "type": "directory"
+    },
+    "deploy/thirdparty/unitree_sdk2/LICENSE": {
+      "type": "file"
+    },
+    "deploy/thirdparty/unitree_sdk2/README.md": {
+      "type": "file"
+    },
+    "deploy/thirdparty/unitree_sdk2/licenses": {
+      "type": "directory"
+    },
+    "deploy/thirdparty/unitree_sdk2/licenses/Tencent": {
+      "type": "directory"
+    },
+    "deploy/thirdparty/unitree_sdk2/licenses/Tencent/rapidjson": {
+      "type": "directory"
+    },
+    "deploy/thirdparty/unitree_sdk2/licenses/Tencent/rapidjson/LICENSE": {
+      "type": "file"
+    },
+    "deploy/thirdparty/unitree_sdk2/licenses/eclipse-cyclonedds": {
+      "type": "directory"
+    },
+    "deploy/thirdparty/unitree_sdk2/licenses/eclipse-cyclonedds/cyclonedds": {
+      "type": "directory"
+    },
+    "deploy/thirdparty/unitree_sdk2/licenses/eclipse-cyclonedds/cyclonedds-cxx": {
+      "type": "directory"
+    },
+    "deploy/thirdparty/unitree_sdk2/licenses/eclipse-cyclonedds/cyclonedds-cxx/LICENSE": {
+      "type": "file"
+    },
+    "deploy/thirdparty/unitree_sdk2/licenses/eclipse-cyclonedds/cyclonedds/LICENSE": {
+      "type": "file"
+    },
+    "deploy/thirdparty/unitree_sdk2/licenses/eclipse-iceoryx": {
+      "type": "directory"
+    },
+    "deploy/thirdparty/unitree_sdk2/licenses/eclipse-iceoryx/iceoryx": {
+      "type": "directory"
+    },
+    "deploy/thirdparty/unitree_sdk2/licenses/eclipse-iceoryx/iceoryx/LICENSE": {
+      "type": "file"
+    },
+    "deploy/thirdparty/unitree_sdk2/thirdparty": {
+      "type": "directory"
+    },
+    "deploy/thirdparty/unitree_sdk2/thirdparty/include": {
+      "type": "directory"
+    },
+    "deploy/thirdparty/unitree_sdk2/thirdparty/include/ddscxx": {
+      "type": "directory"
+    },
+    "deploy/thirdparty/unitree_sdk2/thirdparty/include/ddscxx/dds": {
+      "type": "directory"
+    },
+    "deploy/thirdparty/unitree_sdk2/thirdparty/include/ddscxx/dds/LICENSE": {
+      "type": "file"
+    },
+    "deploy/utils": {
+      "type": "directory"
+    },
+    "deploy/utils/__init__.py": {
+      "type": "file"
+    },
+    "deploy/utils/data_collection": {
+      "type": "directory"
+    },
+    "deploy/utils/data_collection/__init__.py": {
+      "type": "file"
+    },
+    "deploy/utils/data_collection/feedback_diagnostics.py": {
+      "type": "file"
+    },
+    "deploy/utils/data_collection/lerobot_writer.py": {
+      "type": "file"
+    },
+    "deploy/utils/data_collection/pico_collection.py": {
+      "type": "file"
+    },
+    "deploy/utils/data_collection/sim_collection.py": {
+      "type": "file"
+    },
+    "deploy/utils/data_collection/sim_dataset.py": {
+      "type": "file"
+    },
+    "deploy/utils/data_collection/zmq_state_subscriber.py": {
+      "type": "file"
+    },
+    "deploy/utils/feedback_diagnostics_schema.py": {
+      "type": "file"
+    },
+    "deploy/utils/geometry.py": {
+      "type": "file"
+    },
+    "deploy/utils/interpolation.py": {
+      "type": "file"
+    },
+    "deploy/utils/motion_lib": {
+      "type": "directory"
+    },
+    "deploy/utils/motion_lib/__init__.py": {
+      "type": "file"
+    },
+    "deploy/utils/motion_lib/human_scaled.py": {
+      "type": "file"
+    },
+    "deploy/utils/motion_lib/offline_calibration.py": {
+      "type": "file"
+    },
+    "deploy/utils/mujoco_sim": {
+      "type": "directory"
+    },
+    "deploy/utils/mujoco_sim/__init__.py": {
+      "type": "file"
+    },
+    "deploy/utils/mujoco_sim/base_sim.py": {
+      "type": "file"
+    },
+    "deploy/utils/mujoco_sim/configs.py": {
+      "type": "file"
+    },
+    "deploy/utils/mujoco_sim/deployment_model.py": {
+      "type": "file"
+    },
+    "deploy/utils/mujoco_sim/hands.py": {
+      "type": "file"
+    },
+    "deploy/utils/mujoco_sim/heads.py": {
+      "type": "file"
+    },
+    "deploy/utils/mujoco_sim/image_publish_utils.py": {
+      "type": "file"
+    },
+    "deploy/utils/mujoco_sim/metric_utils.py": {
+      "type": "file"
+    },
+    "deploy/utils/mujoco_sim/remote_view.py": {
+      "type": "file"
+    },
+    "deploy/utils/mujoco_sim/robot.py": {
+      "type": "file"
+    },
+    "deploy/utils/mujoco_sim/sensor_server.py": {
+      "type": "file"
+    },
+    "deploy/utils/mujoco_sim/sim_utils.py": {
+      "type": "file"
+    },
+    "deploy/utils/mujoco_sim/simulator_factory.py": {
+      "type": "file"
+    },
+    "deploy/utils/mujoco_sim/sparse_marker_visualizer.py": {
+      "type": "file"
+    },
+    "deploy/utils/mujoco_sim/unitree_sdk2py_bridge.py": {
+      "type": "file"
+    },
+    "deploy/utils/mujoco_sim/wbc_configs": {
+      "type": "directory"
+    },
+    "deploy/utils/mujoco_sim/wbc_configs/g1_29dof_default.yaml": {
+      "type": "file"
+    },
+    "deploy/utils/mujoco_sim/wireless_input.py": {
+      "type": "file"
+    },
+    "deploy/utils/network": {
+      "type": "directory"
+    },
+    "deploy/utils/network/__init__.py": {
+      "type": "file"
+    },
+    "deploy/utils/network/network_utils.py": {
+      "type": "file"
+    },
+    "deploy/utils/teleop": {
+      "type": "directory"
+    },
+    "deploy/utils/teleop/__init__.py": {
+      "type": "file"
+    },
+    "deploy/utils/teleop/constants.py": {
+      "type": "file"
+    },
+    "deploy/utils/teleop/control_client.py": {
+      "type": "file"
+    },
+    "deploy/utils/teleop/h_prime_viz.py": {
+      "type": "file"
+    },
+    "deploy/utils/teleop/hand_retargeter.py": {
+      "type": "file"
+    },
+    "deploy/utils/teleop/kinematic_global.py": {
+      "type": "file"
+    },
+    "deploy/utils/teleop/pico_body.py": {
+      "type": "file"
+    },
+    "deploy/utils/teleop/pico_body_source.py": {
+      "type": "file"
+    },
+    "deploy/utils/teleop/pico_hand.py": {
+      "type": "file"
+    },
+    "deploy/utils/teleop/pico_smpl_fk.py": {
+      "type": "file"
+    },
+    "deploy/utils/teleop/sparse_human.py": {
+      "type": "file"
+    },
+    "deploy/utils/teleop/sparse_human_calibration.py": {
+      "type": "file"
+    },
+    "deploy/utils/teleop/sparse_timing.py": {
+      "type": "file"
+    },
+    "deploy/utils/teleop/viz_geometry.py": {
+      "type": "file"
+    },
+    "deploy/utils/teleop/zmq": {
+      "type": "directory"
+    },
+    "deploy/utils/teleop/zmq/__init__.py": {
+      "type": "file"
+    },
+    "deploy/utils/teleop/zmq/zmq_planner_sender.py": {
+      "type": "file"
+    },
+    "docs": {
+      "type": "directory"
+    },
+    "docs/Makefile": {
+      "type": "file"
+    },
+    "docs/README.md": {
+      "type": "file"
+    },
+    "docs/README.zh.md": {
+      "type": "file"
+    },
+    "docs/_static": {
+      "type": "directory"
+    },
+    "docs/_static/ASSET_CREDITS.txt": {
+      "type": "file"
+    },
+    "docs/_static/anchor-emoji.svg": {
+      "type": "file"
+    },
+    "docs/_static/anchor.css": {
+      "type": "file"
+    },
+    "docs/_static/anchor1-banner-v2.png": {
+      "type": "file"
+    },
+    "docs/_static/anchor1-banner.jpg": {
+      "type": "file"
+    },
+    "docs/_static/anchor1_release_benchmark.svg": {
+      "type": "file"
+    },
+    "docs/_templates": {
+      "type": "directory"
+    },
+    "docs/_templates/anchor-brand.html": {
+      "type": "file"
+    },
+    "docs/_templates/anchor-sidebar.html": {
+      "type": "file"
+    },
+    "docs/anchor_1_release_v0_validation.md": {
+      "type": "file"
+    },
+    "docs/anchor_1_release_v0_validation.zh.md": {
+      "type": "file"
+    },
+    "docs/beta_delivery_checklist.md": {
+      "type": "file"
+    },
+    "docs/beta_delivery_checklist.zh.md": {
+      "type": "file"
+    },
+    "docs/beta_testing.md": {
+      "type": "file"
+    },
+    "docs/beta_testing.zh.md": {
+      "type": "file"
+    },
+    "docs/conf.py": {
+      "type": "file"
+    },
+    "docs/configuration.md": {
+      "type": "file"
+    },
+    "docs/configuration.zh.md": {
+      "type": "file"
+    },
+    "docs/contributing.md": {
+      "type": "file"
+    },
+    "docs/contributing.zh.md": {
+      "type": "file"
+    },
+    "docs/control_flow.en.md": {
+      "type": "file"
+    },
+    "docs/control_flow.md": {
+      "type": "file"
+    },
+    "docs/control_flow.zh.md": {
+      "type": "file"
+    },
+    "docs/coordinates.md": {
+      "type": "file"
+    },
+    "docs/coordinates.zh.md": {
+      "type": "file"
+    },
+    "docs/data_collection.en.md": {
+      "type": "file"
+    },
+    "docs/data_collection.md": {
+      "type": "file"
+    },
+    "docs/data_collection.zh.md": {
+      "type": "file"
+    },
+    "docs/dependencies.en.md": {
+      "type": "file"
+    },
+    "docs/dependencies.md": {
+      "type": "file"
+    },
+    "docs/dependencies.zh.md": {
+      "type": "file"
+    },
+    "docs/deploy_models.md": {
+      "type": "file"
+    },
+    "docs/deploy_models.zh.md": {
+      "type": "file"
+    },
+    "docs/hardware.md": {
+      "type": "file"
+    },
+    "docs/hardware.zh.md": {
+      "type": "file"
+    },
+    "docs/index.md": {
+      "type": "file"
+    },
+    "docs/index.zh.md": {
+      "type": "file"
+    },
+    "docs/installation.md": {
+      "type": "file"
+    },
+    "docs/installation.zh.md": {
+      "type": "file"
+    },
+    "docs/integration.en.md": {
+      "type": "file"
+    },
+    "docs/integration.md": {
+      "type": "file"
+    },
+    "docs/integration.zh.md": {
+      "type": "file"
+    },
+    "docs/isaac_sim2sim.md": {
+      "type": "file"
+    },
+    "docs/isaac_sim2sim.zh.md": {
+      "type": "file"
+    },
+    "docs/mode_switching.md": {
+      "type": "file"
+    },
+    "docs/mode_switching.zh.md": {
+      "type": "file"
+    },
+    "docs/motion_library.md": {
+      "type": "file"
+    },
+    "docs/motion_library.zh.md": {
+      "type": "file"
+    },
+    "docs/noitom_sdk.md": {
+      "type": "file"
+    },
+    "docs/noitom_sdk.zh.md": {
+      "type": "file"
+    },
+    "docs/offline_replay.md": {
+      "type": "file"
+    },
+    "docs/offline_replay.zh.md": {
+      "type": "file"
+    },
+    "docs/overview.md": {
+      "type": "file"
+    },
+    "docs/overview.zh.md": {
+      "type": "file"
+    },
+    "docs/pico.md": {
+      "type": "file"
+    },
+    "docs/pico.zh.md": {
+      "type": "file"
+    },
+    "docs/pico_test.en.md": {
+      "type": "file"
+    },
+    "docs/pico_test.md": {
+      "type": "file"
+    },
+    "docs/pico_test.zh.md": {
+      "type": "file"
+    },
+    "docs/planner.md": {
+      "type": "file"
+    },
+    "docs/planner.zh.md": {
+      "type": "file"
+    },
+    "docs/planner_pnl_release.md": {
+      "type": "file"
+    },
+    "docs/planner_pnl_release.zh.md": {
+      "type": "file"
+    },
+    "docs/pnl.md": {
+      "type": "file"
+    },
+    "docs/pnl.zh.md": {
+      "type": "file"
+    },
+    "docs/quickstart.en.md": {
+      "type": "file"
+    },
+    "docs/quickstart.md": {
+      "type": "file"
+    },
+    "docs/quickstart.zh.md": {
+      "type": "file"
+    },
+    "docs/releasing.md": {
+      "type": "file"
+    },
+    "docs/releasing.zh.md": {
+      "type": "file"
+    },
+    "docs/requirements.txt": {
+      "type": "file"
+    },
+    "docs/resources.md": {
+      "type": "file"
+    },
+    "docs/resources.zh.md": {
+      "type": "file"
+    },
+    "docs/site-maintenance.md": {
+      "type": "file"
+    },
+    "docs/site-maintenance.zh.md": {
+      "type": "file"
+    },
+    "docs/troubleshooting.md": {
+      "type": "file"
+    },
+    "docs/troubleshooting.zh.md": {
+      "type": "file"
+    },
+    "docs/validation.md": {
+      "type": "file"
+    },
+    "docs/validation.zh.md": {
+      "type": "file"
+    },
+    "examples": {
+      "type": "directory"
+    },
+    "examples/collection_extension.py": {
+      "type": "file"
+    },
+    "examples/lerobot_body_example.py": {
+      "type": "file"
+    },
+    "examples/offline_inference.py": {
+      "type": "file"
+    },
+    "examples/replay_lerobot.py": {
+      "type": "file"
+    },
+    "external_dependencies": {
+      "type": "directory"
+    },
+    "external_dependencies/SDK_SOURCES.json": {
+      "type": "file"
+    },
+    "external_dependencies/XRoboToolkit-PC-Service-Pybind_X86_and_ARM64": {
+      "type": "directory"
+    },
+    "external_dependencies/XRoboToolkit-PC-Service-Pybind_X86_and_ARM64/CMakeLists.txt": {
+      "type": "file"
+    },
+    "external_dependencies/XRoboToolkit-PC-Service-Pybind_X86_and_ARM64/LICENSE": {
+      "type": "file"
+    },
+    "external_dependencies/XRoboToolkit-PC-Service-Pybind_X86_and_ARM64/README.md": {
+      "type": "file"
+    },
+    "external_dependencies/XRoboToolkit-PC-Service-Pybind_X86_and_ARM64/bindings": {
+      "type": "directory"
+    },
+    "external_dependencies/XRoboToolkit-PC-Service-Pybind_X86_and_ARM64/bindings/py_bindings.cpp": {
+      "type": "file"
+    },
+    "external_dependencies/XRoboToolkit-PC-Service-Pybind_X86_and_ARM64/setup.py": {
+      "type": "file"
+    },
+    "external_dependencies/XRoboToolkit-PC-Service-Pybind_X86_and_ARM64/xrobotoolkit_sdk_native": {
+      "type": "directory"
+    },
+    "external_dependencies/XRoboToolkit-PC-Service-Pybind_X86_and_ARM64/xrobotoolkit_sdk_native/__init__.py": {
+      "type": "file"
+    },
+    "external_dependencies/cyclonedds_python": {
+      "type": "directory"
+    },
+    "external_dependencies/cyclonedds_python/LICENSE": {
+      "type": "file"
+    },
+    "external_dependencies/cyclonedds_python/MANIFEST.in": {
+      "type": "file"
+    },
+    "external_dependencies/cyclonedds_python/SOURCE.json": {
+      "type": "file"
+    },
+    "external_dependencies/cyclonedds_python/cyclonedds": {
+      "type": "directory"
+    },
+    "external_dependencies/cyclonedds_python/cyclonedds/__library__.py": {
+      "type": "file"
+    },
+    "external_dependencies/cyclonedds_python/pyproject.toml": {
+      "type": "file"
+    },
+    "external_dependencies/cyclonedds_python/setup.cfg": {
+      "type": "file"
+    },
+    "external_dependencies/cyclonedds_python/setup.py": {
+      "type": "file"
+    },
+    "external_dependencies/soma_scaler": {
+      "type": "directory"
+    },
+    "external_dependencies/soma_scaler/LICENSE": {
+      "type": "file"
+    },
+    "external_dependencies/soma_scaler/SOURCE.json": {
+      "type": "file"
+    },
+    "external_dependencies/soma_scaler/pyproject.toml": {
+      "type": "file"
+    },
+    "external_dependencies/soma_scaler/requirements.txt": {
+      "type": "file"
+    },
+    "external_dependencies/soma_scaler/soma_retargeter": {
+      "type": "directory"
+    },
+    "external_dependencies/soma_scaler/soma_retargeter/__init__.py": {
+      "type": "file"
+    },
+    "external_dependencies/soma_scaler/soma_retargeter/animation": {
+      "type": "directory"
+    },
+    "external_dependencies/soma_scaler/soma_retargeter/animation/__init__.py": {
+      "type": "file"
+    },
+    "external_dependencies/soma_scaler/soma_retargeter/animation/animation_buffer.py": {
+      "type": "file"
+    },
+    "external_dependencies/soma_scaler/soma_retargeter/animation/skeleton.py": {
+      "type": "file"
+    },
+    "external_dependencies/soma_scaler/soma_retargeter/robotics": {
+      "type": "directory"
+    },
+    "external_dependencies/soma_scaler/soma_retargeter/robotics/__init__.py": {
+      "type": "file"
+    },
+    "external_dependencies/soma_scaler/soma_retargeter/robotics/human_to_robot_scaler.py": {
+      "type": "file"
+    },
+    "external_dependencies/soma_scaler/soma_retargeter/utils": {
+      "type": "directory"
+    },
+    "external_dependencies/soma_scaler/soma_retargeter/utils/__init__.py": {
+      "type": "file"
+    },
+    "external_dependencies/soma_scaler/soma_retargeter/utils/io_utils.py": {
+      "type": "file"
+    },
+    "external_dependencies/soma_scaler/soma_retargeter/utils/math_utils.py": {
+      "type": "file"
+    },
+    "external_dependencies/soma_scaler/soma_retargeter/utils/pose_utils.py": {
+      "type": "file"
+    },
+    "external_dependencies/soma_scaler/soma_retargeter/utils/time_utils.py": {
+      "type": "file"
+    },
+    "external_dependencies/unitree_sdk2_python": {
+      "type": "directory"
+    },
+    "external_dependencies/unitree_sdk2_python/LICENSE": {
+      "type": "file"
+    },
+    "external_dependencies/unitree_sdk2_python/pyproject.toml": {
+      "type": "file"
+    },
+    "external_dependencies/unitree_sdk2_python/setup.py": {
+      "type": "file"
+    },
+    "policy": {
+      "type": "directory"
+    },
+    "policy/anchor0_g1": {
+      "type": "directory"
+    },
+    "policy/anchor0_g1/LICENSE": {
+      "type": "file"
+    },
+    "policy/anchor0_g1/README.md": {
+      "type": "file"
+    },
+    "policy/anchor0_g1/model_manifest.json": {
+      "type": "file"
+    },
+    "policy/anchor0_g1/observation_config.yaml": {
+      "type": "file"
+    },
+    "policy/anchor1": {
+      "type": "directory"
+    },
+    "policy/anchor1/LICENSE": {
+      "type": "file"
+    },
+    "policy/anchor1/README.md": {
+      "type": "file"
+    },
+    "policy/anchor1/model_manifest.json": {
+      "type": "file"
+    },
+    "policy/anchor1/model_step_077000_feedback_contract.json": {
+      "type": "file"
+    },
+    "policy/anchor1/model_step_077000_numeric_manifest.json": {
+      "type": "file"
+    },
+    "policy/anchor1/observation_config.yaml": {
+      "type": "file"
+    },
+    "policy/anchor1_g1": {
+      "type": "directory"
+    },
+    "policy/anchor1_g1/LICENSE": {
+      "type": "file"
+    },
+    "policy/anchor1_g1/README.md": {
+      "type": "file"
+    },
+    "policy/anchor1_g1/model_manifest.json": {
+      "type": "file"
+    },
+    "policy/anchor1_g1/model_step_059000_feedback_contract.json": {
+      "type": "file"
+    },
+    "policy/anchor1_g1/model_step_059000_numeric_manifest.json": {
+      "type": "file"
+    },
+    "policy/anchor1_g1/observation_config.yaml": {
+      "type": "file"
+    },
+    "policy/anchor_1_release_v0": {
+      "type": "directory"
+    },
+    "policy/anchor_1_release_v0/LICENSE": {
+      "type": "file"
+    },
+    "policy/anchor_1_release_v0/README.md": {
+      "type": "file"
+    },
+    "policy/anchor_1_release_v0/feedback_contract.json": {
+      "type": "file"
+    },
+    "policy/anchor_1_release_v0/g1_29dof_validated_v1.xml": {
+      "type": "file"
+    },
+    "policy/anchor_1_release_v0/model_manifest.json": {
+      "type": "file"
+    },
+    "policy/anchor_1_release_v0/numeric_manifest.json": {
+      "type": "file"
+    },
+    "policy/anchor_1_release_v0/observation_config.yaml": {
+      "type": "file"
+    },
+    "policy/super-anchor1": {
+      "type": "directory"
+    },
+    "policy/super-anchor1/LICENSE": {
+      "type": "file"
+    },
+    "policy/super-anchor1/README.md": {
+      "type": "file"
+    },
+    "policy/super-anchor1/feedback_contract.json": {
+      "type": "file"
+    },
+    "policy/super-anchor1/model_manifest.json": {
+      "type": "file"
+    },
+    "policy/super-anchor1/numeric_manifest.json": {
+      "type": "file"
+    },
+    "policy/super-anchor1/observation_config.yaml": {
+      "type": "file"
+    },
+    "policy/super-anchor1/reference.xml": {
+      "type": "file"
+    },
+    "requirements-collection.in": {
+      "type": "file"
+    },
+    "requirements-collection.lock": {
+      "type": "file"
+    },
+    "requirements-collection.md": {
+      "type": "file"
+    },
+    "requirements-onboard-sim.lock": {
+      "type": "file"
+    },
+    "requirements-onboard.lock": {
+      "type": "file"
+    },
+    "requirements-source.txt": {
+      "type": "file"
+    },
+    "requirements.in": {
+      "type": "file"
+    },
+    "requirements.lock": {
+      "type": "file"
+    },
+    "run.sh": {
+      "type": "file"
+    },
+    "run_collection.sh": {
+      "type": "file"
+    },
+    "scripts": {
+      "type": "directory"
+    },
+    "scripts/assemble_release.py": {
+      "type": "file"
+    },
+    "scripts/build_cpp.sh": {
+      "type": "file"
+    },
+    "scripts/check_docs_site.py": {
+      "type": "file"
+    },
+    "scripts/check_sim_timing.py": {
+      "type": "file"
+    },
+    "scripts/check_source.py": {
+      "type": "file"
+    },
+    "scripts/compare_deploy_inference.py": {
+      "type": "file"
+    },
+    "scripts/control.py": {
+      "type": "file"
+    },
+    "scripts/download_resources.py": {
+      "type": "file"
+    },
+    "scripts/export_sim2sim.py": {
+      "type": "file"
+    },
+    "scripts/fetch_resources.py": {
+      "type": "file"
+    },
+    "scripts/install_tensorrt_sdk.py": {
+      "type": "file"
+    },
+    "scripts/isaac_bridge.py": {
+      "type": "file"
+    },
+    "scripts/isaac_sim": {
+      "type": "directory"
+    },
+    "scripts/isaac_sim/anchor0_offline.sh": {
+      "type": "file"
+    },
+    "scripts/isaac_sim/anchor0_planner.sh": {
+      "type": "file"
+    },
+    "scripts/isaac_sim/anchor0_teleop.sh": {
+      "type": "file"
+    },
+    "scripts/isaac_sim/anchor1_planner_ref.sh": {
+      "type": "file"
+    },
+    "scripts/isaac_sim/anchor1_reconstruct_offline.sh": {
+      "type": "file"
+    },
+    "scripts/isaac_sim/anchor1_reconstruct_planner.sh": {
+      "type": "file"
+    },
+    "scripts/isaac_sim/anchor1_reconstruct_teleop.sh": {
+      "type": "file"
+    },
+    "scripts/isaac_sim/anchor1_reference_offline.sh": {
+      "type": "file"
+    },
+    "scripts/isaac_sim/anchor1_reference_planner.sh": {
+      "type": "file"
+    },
+    "scripts/isaac_sim/anchor1_reference_teleop.sh": {
+      "type": "file"
+    },
+    "scripts/isaac_sim/anchor_1_release_v0_reconstruct_offline.sh": {
+      "type": "file"
+    },
+    "scripts/isaac_sim/anchor_1_release_v0_reconstruct_planner.sh": {
+      "type": "file"
+    },
+    "scripts/isaac_sim/anchor_1_release_v0_reconstruct_pnl.sh": {
+      "type": "file"
+    },
+    "scripts/isaac_sim/anchor_1_release_v0_reconstruct_teleop.sh": {
+      "type": "file"
+    },
+    "scripts/isaac_sim/anchor_1_release_v0_reference_offline.sh": {
+      "type": "file"
+    },
+    "scripts/isaac_sim/anchor_1_release_v0_reference_planner.sh": {
+      "type": "file"
+    },
+    "scripts/isaac_sim/anchor_1_release_v0_reference_pnl.sh": {
+      "type": "file"
+    },
+    "scripts/isaac_sim/anchor_1_release_v0_reference_teleop.sh": {
+      "type": "file"
+    },
+    "scripts/isaac_sim/super-anchor1_reconstruct_offline.sh": {
+      "type": "file"
+    },
+    "scripts/isaac_sim/super-anchor1_reconstruct_planner.sh": {
+      "type": "file"
+    },
+    "scripts/isaac_sim/super-anchor1_reconstruct_teleop.sh": {
+      "type": "file"
+    },
+    "scripts/isaac_sim/super-anchor1_reference_offline.sh": {
+      "type": "file"
+    },
+    "scripts/isaac_sim/super-anchor1_reference_planner.sh": {
+      "type": "file"
+    },
+    "scripts/isaac_sim/super-anchor1_reference_teleop.sh": {
+      "type": "file"
+    },
+    "scripts/isaac_sim_live.py": {
+      "type": "file"
+    },
+    "scripts/isaac_sim_worker.py": {
+      "type": "file"
+    },
+    "scripts/launch.sh": {
+      "type": "file"
+    },
+    "scripts/mujoco": {
+      "type": "directory"
+    },
+    "scripts/mujoco/anchor0_offline.sh": {
+      "type": "file"
+    },
+    "scripts/mujoco/anchor0_planner.sh": {
+      "type": "file"
+    },
+    "scripts/mujoco/anchor0_teleop.sh": {
+      "type": "file"
+    },
+    "scripts/mujoco/anchor1_planner_ref.sh": {
+      "type": "file"
+    },
+    "scripts/mujoco/anchor1_reconstruct_offline.sh": {
+      "type": "file"
+    },
+    "scripts/mujoco/anchor1_reconstruct_planner.sh": {
+      "type": "file"
+    },
+    "scripts/mujoco/anchor1_reconstruct_teleop.sh": {
+      "type": "file"
+    },
+    "scripts/mujoco/anchor1_reference_offline.sh": {
+      "type": "file"
+    },
+    "scripts/mujoco/anchor1_reference_planner.sh": {
+      "type": "file"
+    },
+    "scripts/mujoco/anchor1_reference_teleop.sh": {
+      "type": "file"
+    },
+    "scripts/mujoco/anchor_1_release_v0_reconstruct_offline.sh": {
+      "type": "file"
+    },
+    "scripts/mujoco/anchor_1_release_v0_reconstruct_planner.sh": {
+      "type": "file"
+    },
+    "scripts/mujoco/anchor_1_release_v0_reconstruct_pnl.sh": {
+      "type": "file"
+    },
+    "scripts/mujoco/anchor_1_release_v0_reconstruct_teleop.sh": {
+      "type": "file"
+    },
+    "scripts/mujoco/anchor_1_release_v0_reference_offline.sh": {
+      "type": "file"
+    },
+    "scripts/mujoco/anchor_1_release_v0_reference_planner.sh": {
+      "type": "file"
+    },
+    "scripts/mujoco/anchor_1_release_v0_reference_pnl.sh": {
+      "type": "file"
+    },
+    "scripts/mujoco/anchor_1_release_v0_reference_teleop.sh": {
+      "type": "file"
+    },
+    "scripts/mujoco/super-anchor1_reconstruct_offline.sh": {
+      "type": "file"
+    },
+    "scripts/mujoco/super-anchor1_reconstruct_planner.sh": {
+      "type": "file"
+    },
+    "scripts/mujoco/super-anchor1_reconstruct_teleop.sh": {
+      "type": "file"
+    },
+    "scripts/mujoco/super-anchor1_reference_offline.sh": {
+      "type": "file"
+    },
+    "scripts/mujoco/super-anchor1_reference_planner.sh": {
+      "type": "file"
+    },
+    "scripts/mujoco/super-anchor1_reference_teleop.sh": {
+      "type": "file"
+    },
+    "scripts/offline_library.py": {
+      "type": "file"
+    },
+    "scripts/package_release.py": {
+      "type": "file"
+    },
+    "scripts/prepare_pico.py": {
+      "type": "file"
+    },
+    "scripts/real": {
+      "type": "directory"
+    },
+    "scripts/real/anchor0_offline.sh": {
+      "type": "file"
+    },
+    "scripts/real/anchor0_planner.sh": {
+      "type": "file"
+    },
+    "scripts/real/anchor0_teleop.sh": {
+      "type": "file"
+    },
+    "scripts/real/anchor1_planner_ref.sh": {
+      "type": "file"
+    },
+    "scripts/real/anchor1_reconstruct_offline.sh": {
+      "type": "file"
+    },
+    "scripts/real/anchor1_reconstruct_planner.sh": {
+      "type": "file"
+    },
+    "scripts/real/anchor1_reconstruct_teleop.sh": {
+      "type": "file"
+    },
+    "scripts/real/anchor1_reference_offline.sh": {
+      "type": "file"
+    },
+    "scripts/real/anchor1_reference_planner.sh": {
+      "type": "file"
+    },
+    "scripts/real/anchor1_reference_teleop.sh": {
+      "type": "file"
+    },
+    "scripts/real/anchor_1_release_v0_reconstruct_offline.sh": {
+      "type": "file"
+    },
+    "scripts/real/anchor_1_release_v0_reconstruct_planner.sh": {
+      "type": "file"
+    },
+    "scripts/real/anchor_1_release_v0_reconstruct_pnl.sh": {
+      "type": "file"
+    },
+    "scripts/real/anchor_1_release_v0_reconstruct_teleop.sh": {
+      "type": "file"
+    },
+    "scripts/real/anchor_1_release_v0_reference_offline.sh": {
+      "type": "file"
+    },
+    "scripts/real/anchor_1_release_v0_reference_planner.sh": {
+      "type": "file"
+    },
+    "scripts/real/anchor_1_release_v0_reference_pnl.sh": {
+      "type": "file"
+    },
+    "scripts/real/anchor_1_release_v0_reference_teleop.sh": {
+      "type": "file"
+    },
+    "scripts/real/super-anchor1_reconstruct_offline.sh": {
+      "type": "file"
+    },
+    "scripts/real/super-anchor1_reconstruct_planner.sh": {
+      "type": "file"
+    },
+    "scripts/real/super-anchor1_reconstruct_teleop.sh": {
+      "type": "file"
+    },
+    "scripts/real/super-anchor1_reference_offline.sh": {
+      "type": "file"
+    },
+    "scripts/real/super-anchor1_reference_planner.sh": {
+      "type": "file"
+    },
+    "scripts/real/super-anchor1_reference_teleop.sh": {
+      "type": "file"
+    },
+    "scripts/record_pico.py": {
+      "type": "file"
+    },
+    "scripts/render_replay.py": {
+      "type": "file"
+    },
+    "scripts/replay_deploy_capture.py": {
+      "type": "file"
+    },
+    "scripts/replay_motion.py": {
+      "type": "file"
+    },
+    "scripts/setup.sh": {
+      "type": "file"
+    },
+    "scripts/setup_collection.sh": {
+      "type": "file"
+    },
+    "scripts/setup_robot.sh": {
+      "type": "file"
+    },
+    "scripts/sim2sim.py": {
+      "type": "file"
+    },
+    "scripts/sim2sim_isaac.sh": {
+      "type": "file"
+    },
+    "scripts/teleop.py": {
+      "type": "file"
+    },
+    "scripts/unitree_remote.py": {
+      "type": "file"
+    },
+    "scripts/verify_collection.py": {
+      "type": "file"
+    },
+    "scripts/verify_environment.py": {
+      "type": "file"
+    },
+    "scripts/verify_lifecycle.py": {
+      "type": "file"
+    },
+    "scripts/verify_native_cpu.py": {
+      "type": "file"
+    },
+    "scripts/verify_planner_sim.py": {
+      "type": "file"
+    },
+    "scripts/view_sim.py": {
+      "type": "file"
+    },
+    "tests": {
+      "type": "directory"
+    },
+    "tests/test_clean_install.py": {
+      "type": "file"
+    },
+    "tests/test_collection_cli.py": {
+      "type": "file"
+    },
+    "tests/test_collection_verifier.py": {
+      "type": "file"
+    },
+    "tests/test_compare_deploy_inference.py": {
+      "type": "file"
+    },
+    "tests/test_control_client.py": {
+      "type": "file"
+    },
+    "tests/test_deploy_launcher.py": {
+      "type": "file"
+    },
+    "tests/test_deploy_policy.py": {
+      "type": "file"
+    },
+    "tests/test_docs_site.py": {
+      "type": "file"
+    },
+    "tests/test_download_resources.py": {
+      "type": "file"
+    },
+    "tests/test_feedback_recipe_v6.py": {
+      "type": "file"
+    },
+    "tests/test_feedback_recipe_v7.py": {
+      "type": "file"
+    },
+    "tests/test_fetch_resources.py": {
+      "type": "file"
+    },
+    "tests/test_isaac_bridge.py": {
+      "type": "file"
+    },
+    "tests/test_isaac_live.py": {
+      "type": "file"
+    },
+    "tests/test_model_runtime_defaults.py": {
+      "type": "file"
+    },
+    "tests/test_motion_replay.py": {
+      "type": "file"
+    },
+    "tests/test_offline_library.py": {
+      "type": "file"
+    },
+    "tests/test_optional_noitom.py": {
+      "type": "file"
+    },
+    "tests/test_pico_buttons.py": {
+      "type": "file"
+    },
+    "tests/test_pico_collection.py": {
+      "type": "file"
+    },
+    "tests/test_planner_preparation.py": {
+      "type": "file"
+    },
+    "tests/test_policy_lifecycle.py": {
+      "type": "file"
+    },
+    "tests/test_public_package.py": {
+      "type": "file"
+    },
+    "tests/test_release_launchers.py": {
+      "type": "file"
+    },
+    "tests/test_release_tools.py": {
+      "type": "file"
+    },
+    "tests/test_remote_sim_view.py": {
+      "type": "file"
+    },
+    "tests/test_replay_deploy_capture.py": {
+      "type": "file"
+    },
+    "tests/test_require_cuda_graph.py": {
+      "type": "file"
+    },
+    "tests/test_robot_setup.py": {
+      "type": "file"
+    },
+    "tests/test_root_scale.py": {
+      "type": "file"
+    },
+    "tests/test_sim2sim.py": {
+      "type": "file"
+    },
+    "tests/test_sim_dataset.py": {
+      "type": "file"
+    },
+    "tests/test_sim_timing.py": {
+      "type": "file"
+    },
+    "tests/test_teleop.py": {
+      "type": "file"
+    },
+    "tests/test_xml_metadata.py": {
+      "type": "file"
+    }
+  }
+}

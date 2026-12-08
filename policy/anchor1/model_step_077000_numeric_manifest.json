@@ -1,0 +1,316 @@
+{
+  "schema": "anchor_feedback_numeric_fixture_v1",
+  "passed": true,
+  "checkpoint_sha256": "37b97fb23220335fa45792c7edeb67a62076169d675600c9087f2b488a049453",
+  "global_step": 77000,
+  "contract_sha256": "92fb66212ed2e3cb5e77987053efe5ab1724c854fc758a234412936c8a7e597a",
+  "models": {
+    "encoder": {
+      "sha256": "2bd83da8d1effd3e22406572cf76bdaa14ae49218c36b3450b0b89f616e4357e"
+    },
+    "decoder": {
+      "sha256": "732f255433c1f623c9b17c95e328407711b5db0dd51ce916e72d27c6fd65105f"
+    }
+  },
+  "fixture": {
+    "path": "numeric_fixture.npz",
+    "sha256": "4cae59b8ee4a9629605b88af97b39124ffa01fff8836ffbf20677b1c9f8f5780",
+    "arrays": {
+      "encoder_input": {
+        "dtype": "float32",
+        "shape": [
+          16,
+          327
+        ],
+        "raw_sha256": "9dff41597ba45e692a449dc6a799863180abb175d0ee612c87bbd54437d9df4a"
+      },
+      "native_token": {
+        "dtype": "float32",
+        "shape": [
+          16,
+          64
+        ],
+        "raw_sha256": "32856e2e679583d55abd4ffe30b945967d701f2629c3b5bf80a08d5e934e243b"
+      },
+      "reference_native_feedback_reconstructed_near": {
+        "dtype": "float32",
+        "shape": [
+          16,
+          180
+        ],
+        "raw_sha256": "f4e15a2cbfb76df6fd4e89853225713ed02f7a423b9a7befbcdfcc6c87776e61"
+      },
+      "reference_native_feedback_selected_near": {
+        "dtype": "float32",
+        "shape": [
+          16,
+          180
+        ],
+        "raw_sha256": "606097a1471e8332bad06b984c21ed1ca2668479af19581d300b236ed9406a64"
+      },
+      "reference_native_feedback_error": {
+        "dtype": "float32",
+        "shape": [
+          16,
+          144
+        ],
+        "raw_sha256": "a258f18e9132f881f96b03264a591d1cef3175dc3222cd2ac82bb0d2256374eb"
+      },
+      "reference_native_action": {
+        "dtype": "float32",
+        "shape": [
+          16,
+          29
+        ],
+        "raw_sha256": "3332c32dbbd4646ba00ce3c60db8616164461e34cae530fd1d61ac72c9100d63"
+      },
+      "decoder_reference_input": {
+        "dtype": "float32",
+        "shape": [
+          16,
+          1319
+        ],
+        "raw_sha256": "b84c8d56f1f9405ae86974e78485b9727c52cd0e1d0b1aed7e13188687dedcd4"
+      },
+      "reconstructed_native_feedback_reconstructed_near": {
+        "dtype": "float32",
+        "shape": [
+          16,
+          180
+        ],
+        "raw_sha256": "f4e15a2cbfb76df6fd4e89853225713ed02f7a423b9a7befbcdfcc6c87776e61"
+      },
+      "reconstructed_native_feedback_selected_near": {
+        "dtype": "float32",
+        "shape": [
+          16,
+          180
+        ],
+        "raw_sha256": "f4e15a2cbfb76df6fd4e89853225713ed02f7a423b9a7befbcdfcc6c87776e61"
+      },
+      "reconstructed_native_feedback_error": {
+        "dtype": "float32",
+        "shape": [
+          16,
+          144
+        ],
+        "raw_sha256": "a7e3ae50aaccb3414480eff1f4dd9b14f082907ab3cb3d15324fa00fa5b2cab8"
+      },
+      "reconstructed_native_action": {
+        "dtype": "float32",
+        "shape": [
+          16,
+          29
+        ],
+        "raw_sha256": "ff4273775e2253bdcdae1a077d46820d2679aae13d9a22eb4439bf4457119cb0"
+      },
+      "decoder_reconstructed_input": {
+        "dtype": "float32",
+        "shape": [
+          16,
+          1319
+        ],
+        "raw_sha256": "d31c50fecaf76905d4ec25e21f92c56448f5daa8c1c65b71c55a53a0dd34bc5c"
+      }
+    }
+  },
+  "requirements": {
+    "encoder_input_dim": 327,
+    "decoder_input_dim": 1319,
+    "token_dim": 64,
+    "action_dim": 29,
+    "samples": 16
+  },
+  "gates": {
+    "token_bit_exact": true,
+    "action_atol": 0.0001,
+    "action_rtol": 0.0
+  },
+  "runtime_assets": {
+    "normalization_sha256": "eaf2713d270098628d971c8bf557449e3a13e28416f2b47a3727c7300f301973",
+    "proprio_fk_sha256": "82fd6a8a536ef18b07e02f5dc8acc6b7bba0456c6732f2ff2c697495d0780e4b"
+  },
+  "native_oracle": {
+    "kind": "public_native_methods_v1",
+    "encoder": "UniversalTokenModule.encode('sparse')",
+    "reconstructed": "UniversalTokenModule.decode('g1_dyn')",
+    "reference": "UniversalTokenModule.decode('g1_dyn', explicit teacher near/mask)",
+    "state_before_sha256": "807d73bf8273b72f6c159481aa91bce4e6c3c1a066a5609e7fc8910f9cc84d33",
+    "state_entry_count": 46,
+    "state_scope": "state_dict tensors and extra_state; module training flags and curriculum flag",
+    "sources": {
+      "actor": {
+        "path": "universal_token_modules.py",
+        "sha256": "5b9ad0211cf1520d43b4fd642a99303c9090efd5c3e98f9a8bd17586def82214"
+      },
+      "fk": {
+        "path": "s0_v2_proprio_fk.py",
+        "sha256": "288d5c8e121d5e10add71ab6d74fba62f92ca41bc3069f86e038cb24d7e71b71"
+      },
+      "sparse_math": {
+        "path": "s0_v2_auxiliary.py",
+        "sha256": "5adad2e209adc38e732136da6ab0d88c3805ad7961869f56c8b11e73c9d0070a"
+      },
+      "quantizer": {
+        "path": "finite_scalar_quantization.py",
+        "sha256": "76c30a4c826fc6a07dcf413432527b61ab898d87be398a6020898bc2bef09aab"
+      },
+      "objective": {
+        "path": "s0_v2_auxiliary.py",
+        "sha256": "5adad2e209adc38e732136da6ab0d88c3805ad7961869f56c8b11e73c9d0070a"
+      }
+    },
+    "no_export_wrapper_used": true,
+    "diagnostics": {
+      "schema": "anchor_feedback_diagnostics_v1",
+      "reconstructed_near": "original trajectory head + original objective.decode_content",
+      "selected_near": "original teacher selection semantics (complete near block)",
+      "error": "original _s0_v2_reconstructed_error; original lift for curriculum-off reference",
+      "no_export_wrapper_used": true
+    },
+    "state_after_sha256": "807d73bf8273b72f6c159481aa91bce4e6c3c1a066a5609e7fc8910f9cc84d33",
+    "state_unchanged": true,
+    "execution_flags_unchanged": true
+  },
+  "cpu_acceptance": {
+    "passed": true,
+    "CPU_only": true,
+    "samples": 16,
+    "inference_batch_size": 1,
+    "encoder_token_bit_exact": true,
+    "encoder_mismatched_elements": 0,
+    "modes": {
+      "reference": {
+        "all_finite": true,
+        "fixed_token_action_max_abs_difference": 1.1622905731201172e-06,
+        "end_to_end_action_max_abs_difference": 1.1622905731201172e-06,
+        "diagnostics": {
+          "feedback_reconstructed_near": {
+            "all_finite": true,
+            "fixed_token_max_abs_difference": 2.8870999813079834e-07,
+            "end_to_end_max_abs_difference": 2.8870999813079834e-07
+          },
+          "feedback_selected_near": {
+            "all_finite": true,
+            "fixed_token_max_abs_difference": 2.384185791015625e-07,
+            "end_to_end_max_abs_difference": 2.384185791015625e-07
+          },
+          "feedback_error": {
+            "all_finite": true,
+            "fixed_token_max_abs_difference": 2.384185791015625e-07,
+            "end_to_end_max_abs_difference": 2.384185791015625e-07
+          }
+        }
+      },
+      "reconstructed": {
+        "all_finite": true,
+        "fixed_token_action_max_abs_difference": 2.7418136596679688e-06,
+        "end_to_end_action_max_abs_difference": 2.7418136596679688e-06,
+        "diagnostics": {
+          "feedback_reconstructed_near": {
+            "all_finite": true,
+            "fixed_token_max_abs_difference": 2.8870999813079834e-07,
+            "end_to_end_max_abs_difference": 2.8870999813079834e-07
+          },
+          "feedback_selected_near": {
+            "all_finite": true,
+            "fixed_token_max_abs_difference": 2.8870999813079834e-07,
+            "end_to_end_max_abs_difference": 2.8870999813079834e-07
+          },
+          "feedback_error": {
+            "all_finite": true,
+            "fixed_token_max_abs_difference": 2.980232238769531e-07,
+            "end_to_end_max_abs_difference": 2.980232238769531e-07
+          }
+        }
+      }
+    },
+    "action_atol": 0.0001,
+    "action_rtol": 0.0,
+    "onnxruntime_version": "1.23.2",
+    "feedback_diagnostics": {
+      "schema": "anchor_feedback_diagnostics_v1",
+      "outputs": {
+        "feedback_reconstructed_near": 180,
+        "feedback_selected_near": 180,
+        "feedback_error": 144
+      },
+      "array_names": {
+        "reference": {
+          "feedback_reconstructed_near": "reference_native_feedback_reconstructed_near",
+          "feedback_selected_near": "reference_native_feedback_selected_near",
+          "feedback_error": "reference_native_feedback_error"
+        },
+        "reconstructed": {
+          "feedback_reconstructed_near": "reconstructed_native_feedback_reconstructed_near",
+          "feedback_selected_near": "reconstructed_native_feedback_selected_near",
+          "feedback_error": "reconstructed_native_feedback_error"
+        }
+      },
+      "atol": 0.0001,
+      "rtol": 0.0
+    }
+  },
+  "sample_generation": {
+    "kind": "pure_synthetic_FK_consistent_term_major_history",
+    "seed": 20261017,
+    "real_human_or_robot_data": false,
+    "gravity": "unit_down",
+    "history_length": 10,
+    "history_dt_s": 0.02
+  },
+  "runtime": {
+    "python": "3.11.15",
+    "torch": "2.7.0+cu128",
+    "numpy": "1.26.4",
+    "torch_CUDA_initialized": false
+  },
+  "target_engine_acceptance": "required on each target device and exact compiled/cache-hit engine; CPU pass is insufficient",
+  "feedback_diagnostics": {
+    "schema": "anchor_feedback_diagnostics_v1",
+    "outputs": {
+      "feedback_reconstructed_near": 180,
+      "feedback_selected_near": 180,
+      "feedback_error": 144
+    },
+    "array_names": {
+      "reference": {
+        "feedback_reconstructed_near": "reference_native_feedback_reconstructed_near",
+        "feedback_selected_near": "reference_native_feedback_selected_near",
+        "feedback_error": "reference_native_feedback_error"
+      },
+      "reconstructed": {
+        "feedback_reconstructed_near": "reconstructed_native_feedback_reconstructed_near",
+        "feedback_selected_near": "reconstructed_native_feedback_selected_near",
+        "feedback_error": "reconstructed_native_feedback_error"
+      }
+    },
+    "atol": 0.0001,
+    "rtol": 0.0
+  },
+  "public_metadata_schema": "anchor_model_metadata_v1",
+  "provenance": {
+    "original_file_sha256": "a48ade712230ef64ca3a3253a17fa1bbad594b3f1e2258b9867deed1cd6a1bdc",
+    "transformation": "public_interface_rename",
+    "inference_artifacts_unchanged": false,
+    "native_oracle_schema_mapping": {
+      "kind": "original_training_module_native_methods -> public_native_methods_v1",
+      "execution_flags_unchanged": "training_flags_unchanged; source state_scope also covers curriculum flag"
+    },
+    "computation_graph_unchanged": true,
+    "numeric_fixture_unchanged": true,
+    "models_before_sha256": {
+      "encoder": "f0864fb4848a9b3c35f2f7eb12203bf65788ccf2a7410b63549a6a823922d741",
+      "decoder": "28d4f020868559306d8d62374c2d3d7c7d14f54e8cd23e03882753737a1db2a6"
+    },
+    "models_after_sha256": {
+      "encoder": "2bd83da8d1effd3e22406572cf76bdaa14ae49218c36b3450b0b89f616e4357e",
+      "decoder": "732f255433c1f623c9b17c95e328407711b5db0dd51ce916e72d27c6fd65105f"
+    },
+    "computation_graph_sha256": {
+      "encoder": "d29ca92ebb1f4a339803f629f2fdf66361c5954f572cb1266f2bf9defb9fcf0b",
+      "decoder": "c07c5691a82633c1e827470371164bb26f0135f2751faa64ad24ca2de6b58647"
+    },
+    "previous_public_file_sha256": "e52a0ce4de38babce0db1ccafaf77afe0c238af4095de8bc1664dbacaa99d37d"
+  }
+}

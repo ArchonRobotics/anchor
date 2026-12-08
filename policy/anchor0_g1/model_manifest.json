@@ -1,0 +1,64 @@
+{
+  "schema": "anchor_release_model_v1",
+  "release_version": "v0",
+  "release_stage": "internal-preview",
+  "model": "anchor0_g1",
+  "step": 59000,
+  "model_observation_version": "v5",
+  "architecture": "legacy",
+  "checkpoint_prefix": "model_step_059000",
+  "files": {
+    "model_step_059000_encoder.onnx": {
+      "sha256": "b29d37fdea9aa5dbd8c95870d1c1b6f11e5d311de54563b3b5cb7ee7e194e1e5",
+      "bytes": 14785304
+    },
+    "model_step_059000_decoder.onnx": {
+      "sha256": "c083d165ab12bab5a99254fb9db592f1c4bc9109e67a0204573b54aad41246b7",
+      "bytes": 40925554
+    },
+    "observation_config.yaml": {
+      "sha256": "4de08f43f947467744eb18909c907e991865830394857467b235f60489d003ff",
+      "bytes": 1335
+    }
+  },
+  "encoder": {
+    "input_dim": 327,
+    "output_dim": 64
+  },
+  "decoder": {
+    "input_dim": 994,
+    "output_dim": 29
+  },
+  "supported_reference_frames": [
+    "global",
+    "relocate"
+  ],
+  "default_reference_frame": {
+    "simulator": "global",
+    "real": "relocate"
+  },
+  "input_sources": [
+    "planner",
+    "offline",
+    "teleop"
+  ],
+  "control_hz": 50,
+  "physics_hz": 200,
+  "license": {
+    "archon_contributions": "Apache-2.0",
+    "notice_file": "LICENSE",
+    "third_party_rights": "Retained under their applicable terms; independent training provenance is not established by this deployment manifest."
+  },
+  "feedback_source_switch": false,
+  "source": "Confirmed legacy latest deployment export; file identity is authoritative.",
+  "provenance": {
+    "inference_artifacts_unchanged": true,
+    "original_training_fixture_available": false,
+    "config_change": "Use repository-relative FK asset path for portable deployment."
+  },
+  "metadata_revision": {
+    "revision": 1,
+    "previous_model_manifest_sha256": "cf49aaa99d32eb99286c041a7461276e5edefe08a12d63547d6ee5a9cb3f284c",
+    "scope": "License metadata only: Archon-owned contributions use Apache-2.0. Model files and runtime identities are unchanged."
+  }
+}
