@@ -2,6 +2,8 @@
 
 [English](integration.md) · [中文](integration.zh.md) · [Documentation](index.md)
 
+For runnable H′ input and token reconstruction routes, see [Teleoperation collection and replay](teleop_replay.md). The H′ example records independent target trajectories; `replay_lerobot.py --mode token` uses complete reconstructed-feedback recordings and skips the Encoder for numerical Decoder replay.
+
 The collection tools save numeric state, motion tokens and policy diagnostics in LeRobot v2.1 datasets. For recording commands and the complete stream schema, see [Data collection](data_collection.md). Model tensors and lifecycle requests are described in [Model inputs and outputs](deploy_models.md) and [Control states and protocol](control_flow.md).
 
 ## Start here: users and coding agents

@@ -1259,6 +1259,12 @@
     "docs/site-maintenance.zh.md": {
       "type": "file"
     },
+    "docs/teleop_replay.md": {
+      "type": "file"
+    },
+    "docs/teleop_replay.zh.md": {
+      "type": "file"
+    },
     "docs/troubleshooting.md": {
       "type": "file"
     },
@@ -1280,7 +1286,13 @@
     "examples/lerobot_body_example.py": {
       "type": "file"
     },
+    "examples/lerobot_hprime.py": {
+      "type": "file"
+    },
     "examples/offline_inference.py": {
+      "type": "file"
+    },
+    "examples/replay_hprime.py": {
       "type": "file"
     },
     "examples/replay_lerobot.py": {
@@ -1928,6 +1940,9 @@
     "tests/test_fetch_resources.py": {
       "type": "file"
     },
+    "tests/test_hprime_dataset.py": {
+      "type": "file"
+    },
     "tests/test_isaac_bridge.py": {
       "type": "file"
     },
@@ -1992,6 +2007,9 @@
       "type": "file"
     },
     "tests/test_teleop.py": {
+      "type": "file"
+    },
+    "tests/test_token_replay.py": {
       "type": "file"
     },
     "tests/test_xml_metadata.py": {

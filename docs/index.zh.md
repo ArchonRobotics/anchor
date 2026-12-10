@@ -53,6 +53,7 @@ Pico 遥操作 <pico.zh>
 准备真机会话 <hardware.zh>
 Isaac Sim 环境与回放 <isaac_sim2sim.zh>
 数据采集 <data_collection.zh>
+遥操数采与回放 <teleop_replay.zh>
 ```
 
 ```{toctree}

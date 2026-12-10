@@ -76,6 +76,8 @@ canonical 可选编译还需要完整 CUDA 12 编译器及 cuBLASLt headers；�
 ./run_collection.sh scripts/verify_collection.py
 ./run_collection.sh -m unittest discover -s tests -p test_collection_cli.py -v
 ./run_collection.sh -m unittest discover -s tests -p test_sim_dataset.py -v
+./run_collection.sh -m unittest discover -s tests -p test_hprime_dataset.py -v
+./run.sh -m unittest discover -s tests -p test_token_replay.py -v
 ```
 
 MuJoCo 命令显式使用 `reference` 反馈和 `relocate` 坐标。需要测试 token 重建反馈时，改为 `--error-source reconstructed`，并使用新的输出目录。每次运行使用不同输出目录。
