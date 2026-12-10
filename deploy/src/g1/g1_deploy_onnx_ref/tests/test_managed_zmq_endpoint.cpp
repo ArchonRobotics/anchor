@@ -224,6 +224,9 @@ static void TestHybridEndpoint(const std::filesystem::path& folder) {
     f.endpoint->PushStdinChar(','); f.Tick(); f.Pump(30);
     REQUIRE(f.Movement().movement_direction[0]>.99);
     REQUIRE(f.Movement().facing_direction[1]>0.);
+    f.endpoint->PushStdinChar('q'); f.Tick();
+    REQUIRE(f.Movement().locomotion_mode==0);
+    REQUIRE((f.Movement().movement_direction==std::array<double,3>{}));
     f.Pump(510);
     REQUIRE(f.Movement().locomotion_mode==0);
     // Pause/resume releases keyboard ownership before the Pico-input checks.
@@ -233,8 +236,17 @@ static void TestHybridEndpoint(const std::filesystem::path& folder) {
     REQUIRE(f.Command("planner_input",nullptr,Json::array({0.,0.,0.,1,1}))["accepted"]==true);
     REQUIRE(f.Command("planner_input",nullptr,Json::array({0.,0.,0.,1,1}))["reason"]=="stale_input_clock");
     REQUIRE(f.Command("planner_input",nullptr,Json::array({0.,2.,0.,1,2}))["reason"]=="invalid_axes");
-    REQUIRE(f.Command("planner_input",nullptr,Json::array({0.,1.,0.,1,3}))["accepted"]==true);
-    f.Pump(340); // Stationary device packet clock cannot keep locomotion alive.
+    // The turn dead zone matches Unitree's .05, not the translation .1.
+    REQUIRE(f.Command("planner_input",nullptr,Json::array({0.,0.,.06,1,3}))["accepted"]==true);
+    f.Pump(80);
+    REQUIRE(f.Movement().locomotion_mode==0);
+    REQUIRE(f.Movement().facing_direction[1]<0.);
+    REQUIRE(f.Command("planner_input",nullptr,Json::array({0.,1.,0.,1,4}))["accepted"]==true);
+    f.Pump(240);
+    REQUIRE(f.Movement().locomotion_mode==1);
+    REQUIRE(f.Movement().movement_speed>0. && f.Movement().movement_speed<=.3);
+    f.Pump(120); // Stationary device packet clock cannot keep locomotion alive.
+    REQUIRE(f.Movement().locomotion_mode==0);
     REQUIRE(f.Status()["requested_run"]==false);
     REQUIRE(f.Command("toggle_pause")["accepted"]==true);
     f.op.policy_tick+=50; f.Tick(); f.PlannerReady(); f.Tick();

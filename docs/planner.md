@@ -83,7 +83,7 @@ Stop the current session before relaunching with a different feedback source.
 | `W` / `S` | Forward / backward |
 | `A` / `D` | Left / right strafe |
 | `,` / `.` | Turn left / right while moving forward |
-| `Q` / `E` | Hold for in-place turning; limit 0.4 rad/s, acceleration 0.5 rad/s² |
+| `Q` / `E` | Hold to turn in place and immediately clear prior translation; same turn mapping as the Unitree right stick |
 | `9` / `0` | Decrease / increase slow-walk speed through 0.3/0.4/0.5 m/s; walk uses 0.5 m/s |
 | `R` / Space / backtick | Return to Planner IDLE and wait for steps to settle |
 | `O` | Pause Planner and return to canonical policy standing |
@@ -103,3 +103,5 @@ The shared control terminal is also available:
 ./run.sh scripts/teleop.py status
 ./run.sh scripts/teleop.py stop
 ```
+
+Keyboard Q/E act like full deflection of the Unitree right stick; comma/period use the same turn mapping while moving forward. Pico/keyboard use the 0.05 turn dead zone and Unitree 100 Hz 0.7/0.3 filtering. Full input advances the requested heading at 2 rad/s; the planner turn reference remains capped by MotionBricks configuration (0.8 rad/s in v52). Translation presets of 0.3/0.4/0.5 m/s do not change this mapping. Legacy `command_yaw_*` tuning fields no longer control these managed inputs; keyboard repeat timeout, pause and STOP still cancel turning.

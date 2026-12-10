@@ -61,7 +61,7 @@ if(ANCHOR_BUILD_PRODUCTION)
 endif()
 
 find_package(Eigen3 REQUIRED)
-foreach(planner_case reference_cycle translation_cycle turn_reference progress_retiming tuning keys)
+foreach(planner_case reference_cycle translation_cycle translation_input turn_reference turn_input progress_retiming tuning keys)
   add_executable(anchor_planner_${planner_case}_test ${ANCHOR_CORE}/tests/test_planner_${planner_case}.cpp)
   target_include_directories(anchor_planner_${planner_case}_test PRIVATE ${ANCHOR_CORE}/include ${ANCHOR_GLOG_INCLUDE_DIR})
   target_link_libraries(anchor_planner_${planner_case}_test PRIVATE Eigen3::Eigen ${ANCHOR_GLOG_LIBRARY} ${ANCHOR_GFLAGS_LIBRARY} Threads::Threads)

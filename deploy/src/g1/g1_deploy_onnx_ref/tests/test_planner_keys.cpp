@@ -1,59 +1,113 @@
 #include "input_interface/planner_keys.hpp"
+#include "planner_turn_reference.hpp"
 #include <cassert>
 #include <cmath>
 #include <iostream>
+
+static double Delta(double a, double b) { return std::remainder(a-b,2*M_PI); }
+static void Near(double a,double b) { assert(std::abs(a-b)<1e-9); }
+
 int main() {
- PlannerTuning t;t.command_inplace_yaw_rate_rad_s=.4;PlannerKeys k;k.Configure(t);
- assert(k.Movement().locomotion_mode==0);
- k.Feed("w",1.);assert(k.Movement().locomotion_mode==1 && k.speed==.3);
- k.Feed("00",1.1);assert(k.speed==.5);k.Feed("0",1.2);assert(k.speed==.5);
- k.Feed("999",1.3);assert(k.speed==.3);k.Feed("2w",1.4);assert(k.speed==.5);
- k.Feed("",2.);assert(k.Movement().locomotion_mode==0);
- k.Configure(t);k.Feed("q",0.);double prev=0.;
- for(int i=1;i<=100;i++){k.Feed("q",i*.02);assert(std::abs(k.yaw-prev)<=.4*.02+1e-12);prev=k.yaw;assert(k.Movement().locomotion_mode==0);}
- assert(k.yaw>.5 && k.yaw<.81);k.Feed("r",2.02);
- for(int i=102;i<160;i++)k.Feed("",i*.02);
- double stopped=k.yaw;k.Feed("",4.);assert(std::abs(k.yaw-stopped)<1e-12);
- // Lateral motion must keep its heading and work in both letter cases.
- for(char key : std::string("aAdD")) {
-   k.Configure(t);
-   const double side=(key=='a'||key=='A')?1.:-1.;
-   for(int i=0;i<=50;i++) {
-     k.Feed(std::string(1,key),i*.02);
-     assert(k.Movement().locomotion_mode==1 && k.yaw==0.);
-     assert(k.direction[0]==0. && k.direction[1]==side);
-   }
-   k.Feed("",1.51);assert(k.Movement().locomotion_mode==0);
- }
- // Comma/period turn while moving along the current facing direction.
- for(char key : std::string(",.")) {
-   k.Configure(t);prev=0.;
-   const double sign=key==','?1.:-1.;
-   for(int i=0;i<=100;i++) {
-     k.Feed(std::string(1,key),i*.02);
-     assert(sign*(k.yaw-prev)>=-1e-12 && std::abs(k.yaw-prev)<=.25*.02+1e-12);
-     prev=k.yaw;
-     assert(k.Movement().locomotion_mode==1);
-     assert(std::abs(k.direction[0]-std::cos(k.yaw))<1e-12);
-     assert(std::abs(k.direction[1]-std::sin(k.yaw))<1e-12);
-   }
-   assert(sign*k.yaw>.4);
-   // Switching to strafe cancels the held turn after its deceleration.
-   for(int i=101;i<=150;i++) k.Feed("a",i*.02);
-   stopped=k.yaw;k.Feed("A",3.02);assert(std::abs(k.yaw-stopped)<1e-12);
-   assert(std::abs(k.direction[0]+std::sin(k.yaw))<1e-12);
-   assert(std::abs(k.direction[1]-std::cos(k.yaw))<1e-12);
-   k.Feed("r,.",3.04);assert(k.Movement().locomotion_mode==0);
- }
- k.Reset();assert(k.yaw==0. && k.Movement().locomotion_mode==0);
- k.FeedAxes(0.,1.,0.,0,0.);assert(k.Movement().locomotion_mode==0);
- k.FeedAxes(0.,1.,0.,1,.02);assert(k.Movement().locomotion_mode==1 && k.speed==.3);
- assert(k.direction[0]==1. && k.direction[1]==0.);
- k.FeedAxes(1.,0.,0.,2,.04);assert(k.Movement().locomotion_mode==2 && k.speed==.5);
- assert(k.direction[0]==0. && k.direction[1]==-1.);
- k.Reset();k.FeedAxes(0.,0.,1.,1,0.);prev=0.;
- for(int i=1;i<=100;i++){k.FeedAxes(0.,0.,1.,1,i*.02);assert(k.yaw<=prev && std::abs(k.yaw-prev)<=.4*.02+1e-12);prev=k.yaw;}
- for(int i=101;i<=150;i++)k.FeedAxes(0.,0.,0.,1,i*.02);
- stopped=k.yaw;k.FeedAxes(0.,0.,0.,1,3.02);assert(std::abs(k.yaw-stopped)<1e-12);
- std::cout<<"PASS WASD strafing, comma/period moving turns, speed presets, watchdog, stop and reset\n";
+  PlannerTuning t; t.command_inplace_yaw_rate_rad_s=.4;
+  PlannerKeys k; k.Configure(t);
+  assert(k.Movement().locomotion_mode==0);
+  // Pico shaping is integrated without changing keyboard or Unitree mapping.
+  k.Reset();
+  for(int tick=0;tick<=100;++tick) k.FeedAxes(0.,1.,0.,2,tick*.01,true);
+  Near(k.Movement().movement_speed,.5);
+  k.FeedAxes(0.,-1.,0.,2,1.01,true);
+  assert(k.Movement().movement_direction[0]>=0.);
+  bool zero=false,reverse=false;
+  for(int tick=102;tick<=300;++tick) {
+    k.FeedAxes(0.,-1.,0.,2,tick*.01,true);
+    if(k.Movement().locomotion_mode==0) zero=true;
+    if(k.Movement().movement_direction[0]<0.) {assert(zero);reverse=true;}
+  }
+  assert(reverse);Near(k.Movement().movement_speed,.5);
+  k.FeedAxes(0.,-1.,0.,0,3.01,true);
+  assert(k.Movement().locomotion_mode==0); // Explicit IDLE cancels immediately.
+  k.Reset();k.FeedAxes(0.,0.,0.,2,3.02,true);
+  assert(k.Movement().locomotion_mode==0); // No resumed braking tail.
+  k.Reset();
+  k.Feed("w",1.); assert(k.Movement().locomotion_mode==1 && k.speed==.3);
+  k.Feed("00",1.1); assert(k.speed==.5);
+  k.Feed("0",1.2); assert(k.speed==.5);
+  k.Feed("999",1.3); assert(k.speed==.3);
+  k.Feed("2w",1.4); assert(k.speed==.5);
+  k.Feed("",2.); assert(k.Movement().locomotion_mode==0);
+
+  // Compare real input classes with the unchanged standalone Unitree formula.
+  // Cover both signs, both gait speeds, moving/inplace and the planner limiter.
+  for(double sign : {-1.,1.}) for(int gait : {1,2}) for(bool moving : {false,true}) {
+    PlannerKeys keyboard, pico;
+    keyboard.Configure(t); pico.Configure(t);
+    const char key=moving ? (sign>0?',':'.') : (sign>0?'q':'e');
+    keyboard.Feed(std::string(1,char('0'+gait))+key,0.);
+    pico.FeedAxes(0.,moving?1.:0.,-sign,gait,0.);
+    double unitree_axis=0.,unitree_yaw=0.;
+    anchor::PlannerTurnCommand measured;
+    measured.Update(0.,.1,.8);
+    for(int tick=1;tick<=400;++tick) {
+      unitree_axis=.7*unitree_axis+.3*sign;
+      if(std::abs(unitree_axis)>.05) unitree_yaw+=.02*unitree_axis;
+      keyboard.Feed(std::string(1,key),tick*.01);
+      pico.FeedAxes(0.,moving?1.:0.,-sign,gait,tick*.01);
+      Near(Delta(keyboard.yaw,unitree_yaw),0.);
+      Near(Delta(pico.yaw,unitree_yaw),0.);
+      Near(Delta(pico.yaw,keyboard.yaw),0.);
+      assert(keyboard.Movement().locomotion_mode==(moving?gait:0));
+      if(moving) {
+        Near(keyboard.direction[0],std::cos(keyboard.yaw));
+        Near(keyboard.direction[1],std::sin(keyboard.yaw));
+      }
+      if(tick%10==0) measured.Update(pico.yaw,.1,.8);
+    }
+    Near(measured.Rate(),sign*.8);
+  }
+
+  // Q/E are pure rotation immediately after any translation, including a
+  // combined terminal batch; no 500ms carry-over from the old direction.
+  for(char move : std::string("wWasSdD,.")) for(char turn : std::string("qQeE")) {
+    k.Configure(t); k.Feed(std::string("100")+move,0.);
+    k.Feed(std::string(1,turn),.01);
+    assert(k.Movement().locomotion_mode==0);
+    assert((k.direction==std::array<double,3>{}));
+    k.Configure(t); k.Feed(std::string(1,move)+turn,0.);
+    assert(k.Movement().locomotion_mode==0);
+    // A later explicit translation is allowed and cancels keyboard turning.
+    const double heading=k.yaw;
+    k.Feed("W",.01); Near(k.yaw,heading);
+    assert(k.Movement().locomotion_mode==1);
+  }
+
+  for(char key : std::string("aAdD")) {
+    k.Configure(t);
+    const double side=(key=='a'||key=='A')?1.:-1.;
+    for(int tick=0;tick<=50;++tick) {
+      k.Feed(std::string(1,key),tick*.02);
+      Near(k.yaw,0.); Near(k.direction[0],0.); Near(k.direction[1],side);
+    }
+    k.Feed("",1.51); assert(k.Movement().locomotion_mode==0);
+  }
+  // Timeout/IDLE/STOP/reset cancel turn intent and cannot leave a filter tail.
+  for(const std::string stop : {"r", "R", "`", " ", "r,.", "rQW"}) {
+    k.Reset(); k.Feed("q",0.);
+    for(int tick=1;tick<=20;++tick) k.Feed("q",tick*.01);
+    const double heading=k.yaw;
+    k.Feed(stop,.21); Near(k.yaw,heading);
+    assert(k.Movement().locomotion_mode==0);
+    k.Feed("",.22); Near(k.yaw,heading);
+  }
+  k.Reset(); k.Feed("q",0.); k.Feed("q",.01);
+  double heading=k.yaw;
+  k.Feed("",.52); Near(k.yaw,heading);
+  k.Feed("",.53); Near(k.yaw,heading);
+  k.Reset(); Near(k.yaw,0.); assert(k.Movement().locomotion_mode==0);
+  k.FeedAxes(0.,1.,1.,0,0.); assert(k.Movement().locomotion_mode==0);
+  k.FeedAxes(0.,1.,0.,1,.01); Near(k.direction[0],1.); Near(k.direction[1],0.);
+  k.FeedAxes(1.,0.,0.,2,.02); Near(k.direction[0],0.); Near(k.direction[1],-1.);
+  k.FeedAxes(0.,0.,1.,2,.03); heading=k.yaw;
+  k.FeedAxes(0.,0.,1.,0,.04); Near(k.yaw,heading);
+  assert(k.Movement().locomotion_mode==0);
+  std::cout<<"PASS Unitree/Pico/keyboard turn parity, planner 0.8 limit, immediate Q/E, speed presets, watchdog, stop and reset\n";
 }

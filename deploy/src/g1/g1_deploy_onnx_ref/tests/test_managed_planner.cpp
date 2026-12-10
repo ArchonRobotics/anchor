@@ -56,8 +56,15 @@ int main() {
     assert(movement.GetDataWithTime().data->movement_direction[0] == 0);
     assert(movement.GetDataWithTime().data->movement_direction[1] == -1);
     tick(",");
+    std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    tick(); // A held key advances the same 100 Hz stick filter as the remote.
     assert(movement.GetDataWithTime().data->movement_direction[0] > .99);
     assert(movement.GetDataWithTime().data->facing_direction[1] > 0);
+    tick("q"); // Pure rotation must clear the previous comma's translation now.
+    assert(movement.GetDataWithTime().data->locomotion_mode == 0);
+    assert((movement.GetDataWithTime().data->movement_direction == std::array<double,3>{}));
+    tick("We");
+    assert(movement.GetDataWithTime().data->locomotion_mode == 0);
     tick("rW");
     assert(movement.GetDataWithTime().data->locomotion_mode == 0);
     tick("w");

@@ -524,6 +524,12 @@
     "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/planner_keys.hpp": {
       "type": "file"
     },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/planner_translation_input.hpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/planner_turn_input.hpp": {
+      "type": "file"
+    },
     "deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/ros2_input_handler.hpp": {
       "type": "file"
     },
@@ -698,7 +704,13 @@
     "deploy/src/g1/g1_deploy_onnx_ref/tests/test_planner_translation_cycle.cpp": {
       "type": "file"
     },
+    "deploy/src/g1/g1_deploy_onnx_ref/tests/test_planner_translation_input.cpp": {
+      "type": "file"
+    },
     "deploy/src/g1/g1_deploy_onnx_ref/tests/test_planner_tuning.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/tests/test_planner_turn_input.cpp": {
       "type": "file"
     },
     "deploy/src/g1/g1_deploy_onnx_ref/tests/test_planner_turn_reference.cpp": {

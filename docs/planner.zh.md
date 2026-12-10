@@ -83,7 +83,7 @@ bash scripts/real/anchor_1_release_v0_reconstruct_planner.sh ROBOT_IFACE
 | `W` / `S` | 前进 / 后退 |
 | `A` / `D` | 左移 / 右移 |
 | `,` / `.` | 左转 / 右转并前进 |
-| `Q` / `E` | 按住原地转向；速率上限 0.4 rad/s，加速度 0.5 rad/s² |
+| `Q` / `E` | 按住原地转向，立即清除旧平移；转向映射与宇树右摇杆一致 |
 | `9` / `0` | 降低 / 提高慢走速度，在 0.3/0.4/0.5 m/s 三档切换；行走速度固定为 0.5 m/s |
 | `R` / 空格 / 反引号 | 回到 planner IDLE，等待收步 |
 | `O` | 暂停 planner，回到 canonical 策略站立 |
@@ -103,3 +103,5 @@ bash scripts/real/anchor_1_release_v0_reconstruct_planner.sh ROBOT_IFACE
 ./run.sh scripts/teleop.py status
 ./run.sh scripts/teleop.py stop
 ```
+
+键盘 Q/E 相当于宇树右摇杆满杆，`,`/`.` 使用相同转向映射并保持前进。Pico/键盘采用 0.05 转向死区及宇树 100 Hz 的 0.7/0.3 滤波；满输入的朝向目标增量为 2 rad/s，实际 Planner 转向参考仍受 MotionBricks 配置限幅（当前 v52 为 0.8 rad/s）。平移的 0.3/0.4/0.5 m/s 档位不改变转向映射。旧 `command_yaw_*` 调速字段不再控制这些托管输入；键盘重复输入超时、暂停和 STOP 仍会清除转向。

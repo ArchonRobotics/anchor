@@ -198,7 +198,7 @@ public:
                 for(int i=0;i<3;++i) {
                     float v; std::memcpy(&v,data+offsets[i],sizeof(v));
                     if(!std::isfinite(v) || std::abs(v)>1.f) { hybrid_remote_valid_=false; break; }
-                    hybrid_remote_axes_[i]=std::abs(v)<.1f?0.:v;
+                    hybrid_remote_axes_[i]=std::abs(v)<(i==2?.05f:.1f)?0.:v;
                 }
             }
             if(!hybrid_remote_valid_) hybrid_remote_axes_={};
@@ -978,6 +978,7 @@ private:
     std::int64_t hybrid_pico_stamp_ = 0;
     std::array<double, 3> hybrid_axes_{};
     int hybrid_gait_ = 0;
+    double hybrid_input_log_at_ = -1.;
 
     anchor::ControlResult ReceivePlannerInput(const nlohmann::json& v, double now) {
         if (!v.is_array() || v.size() != 5) return {false, "invalid_planner_input"};
@@ -989,7 +990,7 @@ private:
         const auto stamp=v[4].get<std::int64_t>();
         if(stamp<=hybrid_pico_stamp_) return {false, "stale_input_clock"};
         hybrid_pico_stamp_=stamp; hybrid_pico_at_=now;
-        for(int i=0;i<3;++i) hybrid_axes_[i]=std::abs(v[i].get<double>())<.1?0.:v[i].get<double>();
+        for(int i=0;i<3;++i) hybrid_axes_[i]=std::abs(v[i].get<double>())<(i==2?.05:.1)?0.:v[i].get<double>();
         hybrid_gait_=v[3].get<int>();
         if(hybrid_axes_==std::array<double,3>{}) hybrid_pico_neutral_=true;
         return {true, "planner_input_received"};
@@ -1002,9 +1003,11 @@ private:
         bool enable=control.PlannerSelected() && control.StreamEnabled();
         if(enable && ((hybrid_owner_==2 && now-hybrid_pico_at_>.3) ||
                       (hybrid_owner_==3 && !hybrid_remote_valid_))) {
+            std::cout << "[Hybrid planner] input_lost owner=" << hybrid_owner_ << " t_ms=" << static_cast<std::int64_t>(now*1000.) << std::endl;
             control.Cancel("planner_input_lost"); enable=false;
         }
         if(enable!=hybrid_planner_active_) {
+            std::cout << "[Hybrid planner] enabled=" << enable << " t_ms=" << static_cast<std::int64_t>(now*1000.) << std::endl;
             hybrid_command_.Reset(); hybrid_axes_={}; hybrid_gait_=0;
             hybrid_pico_neutral_=false;
             hybrid_remote_neutral_=false; hybrid_owner_=0;
@@ -1030,8 +1033,20 @@ private:
         }
         if(hybrid_owner_==3) { hybrid_axes_=hybrid_remote_axes_; hybrid_gait_=1; }
         if(hybrid_owner_==2 || hybrid_owner_==3) {
-            hybrid_command_.FeedAxes(hybrid_axes_[0],hybrid_axes_[1],hybrid_axes_[2],hybrid_gait_,now);
+            hybrid_command_.FeedAxes(hybrid_axes_[0],hybrid_axes_[1],hybrid_axes_[2],hybrid_gait_,now,
+                                    hybrid_owner_==2);
         } else hybrid_command_.Feed(hybrid_keys_,now);
+        if(hybrid_owner_==2 && now-hybrid_input_log_at_>=.20) {
+            const auto cmd=hybrid_command_.Movement();
+            std::cout << "[Pico planner input] t_ms=" << static_cast<std::int64_t>(now*1000.)
+                      << " axes=" << hybrid_axes_[0] << "," << hybrid_axes_[1] << "," << hybrid_axes_[2]
+                      << " gait=" << hybrid_gait_ << " mode=" << cmd.locomotion_mode
+                      << " speed=" << cmd.movement_speed
+                      << " direction=" << cmd.movement_direction[0] << "," << cmd.movement_direction[1]
+                      << " facing=" << cmd.facing_direction[0] << "," << cmd.facing_direction[1]
+                      << " phase=" << hybrid_command_.TranslationPhase() << std::endl;
+            hybrid_input_log_at_=now;
+        }
         movement.SetData(hybrid_command_.Movement());
     }
 

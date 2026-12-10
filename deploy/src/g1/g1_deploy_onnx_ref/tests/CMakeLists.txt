@@ -12,6 +12,18 @@ target_compile_options(feedback_diagnostics_cpu PRIVATE -O3 -ffast-math -UNDEBUG
 enable_testing()
 add_test(NAME feedback_diagnostics_cpu COMMAND feedback_diagnostics_cpu)
 
+add_executable(planner_turn_input_cpu test_planner_turn_input.cpp)
+target_include_directories(planner_turn_input_cpu PRIVATE ../include)
+target_compile_features(planner_turn_input_cpu PRIVATE cxx_std_17)
+target_compile_options(planner_turn_input_cpu PRIVATE -UNDEBUG -Wall -Wextra -Werror -fno-fast-math)
+add_test(NAME planner_turn_input_cpu COMMAND planner_turn_input_cpu)
+
+add_executable(planner_translation_input_cpu test_planner_translation_input.cpp)
+target_include_directories(planner_translation_input_cpu PRIVATE ../include)
+target_compile_features(planner_translation_input_cpu PRIVATE cxx_std_17)
+target_compile_options(planner_translation_input_cpu PRIVATE -UNDEBUG -Wall -Wextra -Werror -fno-fast-math)
+add_test(NAME planner_translation_input_cpu COMMAND planner_translation_input_cpu)
+
 # Explicit opt-in: exercises the real msgpack/PUB path on localhost, no robot.
 option(ANCHOR_TEST_ZMQ_WIRE "Build and run the localhost policy-state publisher test" OFF)
 if(ANCHOR_TEST_ZMQ_WIRE)
