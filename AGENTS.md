@@ -55,7 +55,12 @@ contracts from an older S0 checkout.
   reader round trips. For the S0 schema, run `verify_collection.py`; independently
   check auxiliary fields against their source, because core source comparison does
   not replay extensions. For custom schemas, write a matching reader assertion.
-- Run `examples/replay_lerobot.py` only on full compatible recordings. Report its
+- For H-prime datasets, use `examples/lerobot_hprime.py record/export` and
+  `examples/replay_hprime.py`; preserve preparation provenance, five-point ordering
+  and episode boundaries. Prepared 50 Hz time is not original device time.
+- Run `examples/replay_lerobot.py` only on full compatible recordings.
+  `--mode token` requires reconstructed feedback and skips Encoder inference;
+  the default `--mode recorded` retains Encoder/Decoder consistency checks. Report its
   recorded-input inference result separately from a fresh physics rollout, real-time
   transport or hardware acceptance.
 - Review new shipped files in `config/public_files.json`. Keep local recordings,

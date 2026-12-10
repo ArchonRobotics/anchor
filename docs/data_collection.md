@@ -2,6 +2,8 @@
 
 [English](data_collection.md) · [中文](data_collection.zh.md) · [Documentation](index.md)
 
+For runnable H′ input and token reconstruction routes, see [Teleoperation collection and replay](teleop_replay.md). The H′ example records independent target trajectories; `replay_lerobot.py --mode token` uses complete reconstructed-feedback recordings and skips the Encoder for numerical Decoder replay.
+
 Data collection is optional. Install its environment only when saving LeRobot datasets; normal teleoperation and offline replay do not require it.
 
 To adapt your own numeric sensors, collection loop or storage, start with the

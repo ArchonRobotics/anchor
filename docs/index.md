@@ -49,6 +49,7 @@ Switching Modes <mode_switching>
 Prepare a Hardware Session <hardware>
 Isaac Sim Setup and Replay <isaac_sim2sim>
 Data Collection <data_collection>
+Teleoperation Collection and Replay <teleop_replay>
 ```
 
 ```{toctree}

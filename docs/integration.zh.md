@@ -2,6 +2,8 @@
 
 [English](integration.md) · [中文](integration.zh.md) · [文档首页](index.zh.md)
 
+可运行的 H′ 输入与 token 重建路线见[遥操数采与回放示例](teleop_replay.zh.md)。H′ 示例保存独立目标轨迹；`replay_lerobot.py --mode token` 使用完整的重建模式录制，跳过 Encoder，只做 Decoder 数值回放。
+
 采集工具以 LeRobot v2.1 数据集保存数值状态、motion token 和策略诊断。录制命令与完整数据流字段见[数据采集](data_collection.zh.md)，模型张量与生命周期请求分别见[模型输入输出](deploy_models.zh.md)和[控制状态与协议](control_flow.zh.md)。
 
 ## 给用户和 agent 的接入入口

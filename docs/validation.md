@@ -68,6 +68,8 @@ The numerical replay command reads prepared H′ recordings without live teleope
 ./run_collection.sh scripts/verify_collection.py
 ./run_collection.sh -m unittest discover -s tests -p test_collection_cli.py -v
 ./run_collection.sh -m unittest discover -s tests -p test_sim_dataset.py -v
+./run_collection.sh -m unittest discover -s tests -p test_hprime_dataset.py -v
+./run.sh -m unittest discover -s tests -p test_token_replay.py -v
 ```
 
 The MuJoCo command explicitly uses `reference` feedback and `relocate` coordinates. To test token-reconstructed feedback, use `--error-source reconstructed` and a new output directory. Keep output directories separate for each run.

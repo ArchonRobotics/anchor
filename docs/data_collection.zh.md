@@ -2,6 +2,8 @@
 
 [English](data_collection.md) · [中文](data_collection.zh.md) · [文档首页](index.zh.md)
 
+可运行的 H′ 输入与 token 重建路线见[遥操数采与回放示例](teleop_replay.zh.md)。H′ 示例保存独立目标轨迹；`replay_lerobot.py --mode token` 使用完整的重建模式录制，跳过 Encoder，只做 Decoder 数值回放。
+
 数据采集是可选功能。仅在需要保存 LeRobot 数据集时安装数采环境；普通遥操和离线回放不需要它。
 
 要接入自己的数值传感器、采集循环或存储系统，先看 [API 接入指南](integration.zh.md)和 [AGENTS.md 数采规则](../AGENTS.md)。指南包含可运行的 writer 回读与扩展工厂示例，以及用户需要实现的设备读取和时钟对齐边界。
