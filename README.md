@@ -1,13 +1,9 @@
 <div align="center">
 
-[English Docs](https://archonrobotics.github.io/anchor/) · [中文文档](https://archonrobotics.github.io/anchor/index.zh.html)
-
+# Anchor 1: Precise and Stable Humanoid Control for Whole-Body Manipulation
 <a href="https://www.archon.tech/research/anchor1">
   <img src="https://raw.githubusercontent.com/ArchonRobotics/archonrobotics.github.io/refs/heads/main/Anchor1/anchor1-banner-v2.png" alt="Anchor 1 banner with a robot and ANCHOR 1 lettering" width="800">
 </a>
-
-# Anchor 1: Precise and Stable Humanoid Control for Whole-Body Manipulation
-
 <blockquote>
   <p>“To understand is to experience the harmony between what we aim at and what is given, between the intention and the performance—and <strong>the body is our anchorage in a world</strong>.”</p>
   <p align="right">— Maurice Merleau-Ponty, <em>Phenomenology of Perception</em></p>
