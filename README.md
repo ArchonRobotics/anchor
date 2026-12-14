@@ -243,7 +243,7 @@ Follow [Installation](https://archonrobotics.github.io/anchor/installation.html)
 ## License
 
 - **Anchor 1 policy.** Archon Robotics licenses its contributions to the `anchor_1_release_v0` weights and model-specific deployment metadata under [CC BY-NC 4.0](policy/anchor_1_release_v0/LICENSE) for noncommercial use with attribution.
-- **Code and examples.** Archon's source code, documentation, software configuration and nine motion examples use [Apache-2.0](LICENSE) (also supplied as [LICENSE.txt](LICENSE.txt)).
+- **Code and examples.** Archon's source code, documentation, software configuration and nine motion examples use [Apache-2.0](LICENSE).
 - **Third-party components.** MotionBricks Planner weights and other third-party materials retain their own terms. See [NOTICE](NOTICE).
 
 ## Acknowledgements

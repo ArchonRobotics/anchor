@@ -36,7 +36,7 @@ Copyright (c) 2026 Archon Robotics, for original contributions and modifications
 These include Anchor launchers, feedback/control extensions, Pico and Noitom PN-Link integration,
 head control, Isaac Sim integration, collection tools, and regression tests.
 Archon's original source code, documentation and software configuration
-use Apache-2.0 as described in LICENSE (also supplied as LICENSE.txt).
+use Apache-2.0 as described in LICENSE.
 
 Archon's contributions to the anchor_1_release_v0 policy weights and
 model-specific deployment metadata use Creative Commons Attribution-

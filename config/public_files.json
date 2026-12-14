@@ -47,9 +47,6 @@
     "LICENSE": {
       "type": "file"
     },
-    "LICENSE.txt": {
-      "type": "file"
-    },
     "LICENSES": {
       "type": "directory"
     },
