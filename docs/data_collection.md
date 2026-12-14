@@ -24,7 +24,7 @@ This release records robot proprioception and the 64D token, decoder input, and 
 
 ## Install and record
 
-From the repository root, run the setup script with `uv` installed. On first use it downloads 17 files from a pinned [LeRobot revision](https://github.com/huggingface/lerobot/tree/a445d9c9da6bea99a8972daa4fe1fdd053d711d2) and checks each SHA-256 digest. For an offline installation, first follow the [local source instructions](../requirements-collection.md).
+From the repository root, run the setup script with `uv` installed. On first use it downloads 17 files from a pinned [LeRobot revision](https://github.com/huggingface/lerobot/tree/a445d9c9da6bea99a8972daa4fe1fdd053d711d2) and checks each SHA-256 digest. For an offline installation, first follow the [local source instructions](requirements-collection.md).
 
 ```bash
 bash scripts/setup_collection.sh
@@ -33,7 +33,7 @@ bash scripts/setup_collection.sh
 ./run_collection.sh scripts/verify_collection.py --report reports/collection_environment.json
 ```
 
-Deployment still uses `scripts/setup.sh` and `run.sh`. The collection environment writes datasets; it does not run robot inference. Its lock targets Linux x86_64 / CPython 3.10.19. See the [collection dependency lock](../requirements-collection.md) for pinned dependencies and official source provenance.
+Deployment still uses `scripts/setup.sh` and `run.sh`. The collection environment writes datasets; it does not run robot inference. Its lock targets Linux x86_64 / CPython 3.10.19. See the [collection dependency lock](requirements-collection.md) for pinned dependencies and official source provenance.
 
 Follow the [deployment instructions](installation.md) to start Pico input, the MuJoCo bridge, and the production controller. Use the current `anchor_1_release_v0` feedback model with `--publish-sparse-diagnostics` (passed by the managed launcher); other models need a matching diagnostic contract. After starting the policy and enabling input streaming, use another terminal:
 

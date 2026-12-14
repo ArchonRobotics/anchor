@@ -20,7 +20,7 @@
 
 ## 安装与运行
 
-安装 `uv` 后，在仓库根目录执行以下命令。首次安装时，脚本会从 [LeRobot 固定版本](https://github.com/huggingface/lerobot/tree/a445d9c9da6bea99a8972daa4fe1fdd053d711d2) 下载 17 个文件，逐一校验 SHA-256。若需离线安装，请先按[本地源码安装说明](../requirements-collection.md)准备依赖。
+安装 `uv` 后，在仓库根目录执行以下命令。首次安装时，脚本会从 [LeRobot 固定版本](https://github.com/huggingface/lerobot/tree/a445d9c9da6bea99a8972daa4fe1fdd053d711d2) 下载 17 个文件，逐一校验 SHA-256。若需离线安装，请先按[本地源码安装说明](requirements-collection.md)准备依赖。
 
 ```bash
 bash scripts/setup_collection.sh
@@ -29,7 +29,7 @@ bash scripts/setup_collection.sh
 ./run_collection.sh scripts/verify_collection.py --report reports/collection_environment.json
 ```
 
-部署环境仍使用 `scripts/setup.sh` 和 `run.sh`。采集环境负责数据写入，不在其中安装或运行机器人推理。数采锁面向 Linux x86_64 / CPython 3.10.19；固定依赖与官方源码来源见[数采依赖锁](../requirements-collection.md)。
+部署环境仍使用 `scripts/setup.sh` 和 `run.sh`。采集环境负责数据写入，不在其中安装或运行机器人推理。数采锁面向 Linux x86_64 / CPython 3.10.19；固定依赖与官方源码来源见[数采依赖锁](requirements-collection.md)。
 
 先按[部署说明](installation.zh.md)启动 Pico 输入、MuJoCo bridge 与生产控制器。控制器使用当前 `anchor_1_release_v0` feedback 模型和 `--publish-sparse-diagnostics`（统一启动器自动传入）；其他模型需提供匹配的诊断合同。在控制器中启动策略并启用输入 streaming 后，另开终端：
 

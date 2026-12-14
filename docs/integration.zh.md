@@ -218,4 +218,4 @@ episode规则、task与新输出目录：按本项目要求填写。
 优先复用核心合同；先交付无硬件回读检查，再报告设备适配和验证缺口。
 ```
 
-字段维度、单位或顺序发生变化时创建新数据集。新增数采依赖放在 `requirements-collection.in`，按照[依赖锁说明](../requirements-collection.md)更新采集环境。
+字段维度、单位或顺序发生变化时创建新数据集。新增数采依赖放在 `requirements-collection.in`，按照[依赖锁说明](requirements-collection.md)更新采集环境。

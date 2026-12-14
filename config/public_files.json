@@ -35,9 +35,6 @@
     ".gitignore": {
       "type": "file"
     },
-    "CHANGELOG.md": {
-      "type": "file"
-    },
     "CITATION.cff": {
       "type": "file"
     },
@@ -72,9 +69,6 @@
       "type": "file"
     },
     "NOTICE": {
-      "type": "file"
-    },
-    "README.en.md": {
       "type": "file"
     },
     "README.md": {
@@ -1334,6 +1328,9 @@
     "docs/references.zh.md": {
       "type": "file"
     },
+    "docs/requirements-collection.md": {
+      "type": "file"
+    },
     "docs/requirements.txt": {
       "type": "file"
     },
@@ -1545,9 +1542,6 @@
       "type": "file"
     },
     "requirements-collection.lock": {
-      "type": "file"
-    },
-    "requirements-collection.md": {
       "type": "file"
     },
     "requirements-onboard-sim.lock": {

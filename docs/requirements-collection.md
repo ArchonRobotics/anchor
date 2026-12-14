@@ -1,4 +1,10 @@
+---
+orphan: true
+---
+
 # Collection dependency lock / 数采依赖锁
+
+[Documentation home](index.md) · [中文文档首页](index.zh.md)
 
 The collector uses a separate `.venv_collect`: **CPython 3.10.19, Linux x86_64**.
 `requirements-collection.lock` pins all 52 installed distributions and their download hashes.
@@ -17,11 +23,11 @@ bash scripts/setup_collection.sh
 ```
 
 Run these commands from the repository root. Use a new output directory for the
-synthetic example with `observation.state[29]` and `action[64]`. See [collection](docs/data_collection.md)
-and [numeric integration](docs/integration.md) for recording and reading workflows.
+synthetic example with `observation.state[29]` and `action[64]`. See [collection](data_collection.md)
+and [numeric integration](integration.md) for recording and reading workflows.
 
 从仓库根目录执行以上命令。示例使用合成数据展示 29 维本体状态与 64 维 token 的格式，
-输出目录必须不存在。实际操作见[数采说明](docs/data_collection.zh.md)和[数值接入说明](docs/integration.zh.md)。
+输出目录必须不存在。实际操作见[数采说明](data_collection.zh.md)和[数值接入说明](integration.zh.md)。
 
 The installer requires `uv`. It checks wheel hashes, runs `uv pip check`, then writes and
 reads a test dataset with the official API. CPU PyTorch wheels come from

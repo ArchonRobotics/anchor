@@ -278,4 +278,4 @@ Reuse the core contract where applicable. Deliver a hardware-free round-trip che
 then state device adaptation work and verification still outstanding.
 ```
 
-Changes to feature dimensions, units or ordering require a new dataset. Additional collection dependencies belong in `requirements-collection.in`; follow the [lockfile instructions](../requirements-collection.md) to update the collection environment.
+Changes to feature dimensions, units or ordering require a new dataset. Additional collection dependencies belong in `requirements-collection.in`; follow the [lockfile instructions](requirements-collection.md) to update the collection environment.
