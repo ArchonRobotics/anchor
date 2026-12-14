@@ -138,6 +138,51 @@ html[data-theme="light"] .bd-sidebar-primary .anchor-arxiv { color: var(--badge)
 .anchor-language [aria-current="true"] { font-weight: 700; text-decoration: underline; text-underline-offset: .25rem; }
 .bd-docs-nav .caption { font-size: .875rem; }
 
+.bd-article .anchor-citation {
+  padding: 1rem 1.25rem;
+  background: var(--pst-color-surface);
+  border-inline-start: 3px solid var(--pst-color-primary);
+}
+.anchor-citation > p { margin-bottom: .5rem; line-height: 1.5; }
+.anchor-citation > p + p, .anchor-projects li p:first-child {
+  color: var(--pst-color-text-muted);
+  font-size: .92rem;
+}
+:is(.anchor-citation, .anchor-credits) summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--pst-color-primary);
+  padding: .2rem .35rem;
+  margin-left: -.35rem;
+}
+:is(.anchor-citation, .anchor-credits) summary:is(:hover, :focus-visible) {
+  background: var(--anchor-hover-bg);
+}
+.anchor-projects { container-type: inline-size; }
+.anchor-projects > ul { list-style: none; padding: 0; }
+.anchor-projects li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .25rem 1rem;
+  margin: 0;
+  padding: .7rem 0;
+  border-bottom: 1px solid var(--pst-color-border);
+}
+.anchor-projects li p { margin: 0; line-height: 1.5; }
+.anchor-projects li strong { color: var(--pst-color-text-base); font-size: 1rem; }
+
+@container (min-width: 38rem) {
+  .anchor-projects li p:first-child {
+    display: grid;
+    grid-template-columns: 14rem auto;
+    align-items: baseline;
+  }
+  .anchor-projects br { display: none; }
+}
+.anchor-credits { margin-bottom: 1.5rem; }
+
 /* Mermaid embeds fixed colors in its SVG. Override semantic elements so the
  * diagrams follow the site's theme immediately, including after a toggle. */
 html[data-theme="light"] {

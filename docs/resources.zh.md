@@ -45,7 +45,7 @@ python3 scripts/download_resources.py --verify-only
 
 此模式不安装缺失资源，但可能下载用于校验的压缩包。
 
-安装器保留代码仓库中的模型许可和清单。单独分发权重时，请随附这些文件及适用的上游声明。重新打包 Planner 或 Assets 前，请核对[动作样例、骨架和网格的再分发条款](references.zh.md#再分发须知)。
+安装器会保留本仓库中的[模型许可](../policy/anchor_1_release_v0/LICENSE)和[模型清单](../policy/anchor_1_release_v0/model_manifest.json)。资源来源与署名见[参考与引用](references.zh.md)。
 
 ## 资源包布局
 

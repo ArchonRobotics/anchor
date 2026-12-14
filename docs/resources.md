@@ -45,7 +45,7 @@ python3 scripts/download_resources.py --verify-only
 
 This mode does not install missing resources, but may download archives needed for verification.
 
-The installer preserves the code checkout's model license and manifest. When redistributing weights, include those files and the applicable upstream notices. Before repackaging Planner or Assets, check the [redistribution terms for motions, skeleton data and meshes](references.md#redistribution).
+The installer keeps the [model license](../policy/anchor_1_release_v0/LICENSE) and [manifest](../policy/anchor_1_release_v0/model_manifest.json) from this checkout. See [References and Citation](references.md) for sources and credits.
 
 ## Asset package layout
 
