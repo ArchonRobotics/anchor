@@ -1,0 +1,48 @@
+# Target runtime validates this package before controller startup.
+deployment_package: anchor_feedback_portable_v1
+feedback_encoder_backend: tensorrt
+# Opt-in reconstructed-feedback architecture; legacy policy configs are unchanged.
+# The encoder and decoder consume the SAME pre-action sparse324 cache.
+# Export bundle: encoder.onnx (327 -> 64), decoder.onnx (1319 -> 29).
+# The simulator launcher resolves this manifest relative to the export bundle.
+deployment_contract: anchor_feedback_v1
+deployment_manifest: feedback_contract.json
+# Resolved to checkpoint-derived private geometry by the config generator.
+reference_fk_model: g1_29dof_validated_v1.xml
+reference_fk_model_sha256: 13b94775f97639f1e3056b70b44bb934077e7dec0c58164a8871cd8dee5a23c1
+# Target runtime ABI; configure/hash through --cublaslt-library, never host-specific defaults.
+feedback_encoder_cublaslt_library: auto
+feedback_encoder_cublaslt_sha256: auto
+feedback_encoder_cublaslt_version: "12.8.3"
+error_source: reference
+observations:
+  - name: token_state
+    enabled: true
+  - name: anchor_feedback_sparse_v1
+    enabled: true
+  - name: his_base_angular_velocity_10frame_step1
+    enabled: true
+  - name: his_body_joint_positions_10frame_step1
+    enabled: true
+  - name: his_body_joint_velocities_10frame_step1
+    enabled: true
+  - name: his_last_actions_10frame_step1
+    enabled: true
+  - name: his_gravity_dir_10frame_step1
+    enabled: true
+  - name: anchor_feedback_error_source
+    enabled: true
+encoder:
+  dimension: 64
+  use_fp16: false
+  encoder_observations:
+    - name: encoder_mode
+      enabled: true
+    - name: anchor_feedback_sparse_v1
+      enabled: true
+  encoder_modes:
+    - name: sparse
+      mode_id: 0
+      required_observations:
+        - encoder_mode
+        - anchor_feedback_sparse_v1

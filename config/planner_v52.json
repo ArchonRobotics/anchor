@@ -1,0 +1,12 @@
+{
+  "schema": "anchor_planner_profile_v1",
+  "profile": "20261125_v52_compact_inplace_turn",
+  "files": {
+    "mmm_v6_g1_fp32_trt103.onnx": "9fa863534fb3d84bec8ac67f9e016d6d71cbbff9398a8d48f7d82c1bc98c9204",
+    "mmm_v6_g1_fp32_trt103.onnx.locomotion.json": "faf386cfda47cee73f7c27dcc48010db8ec025350d9a93ba3b2798f3ce6d480d",
+    "mmm_v6_g1_fp32_trt103.onnx.targets.npy": "ea9820cbe27d04f5280af6799d2d5d976b748a347f9d02041244f52059ba43ff",
+    "mmm_v6_g1_fp32_trt103.onnx.tuning.json": "91959523e076817aa58a68a3ac7cc3896a895270d8f366c508ac03374a414614",
+    "NVIDIA-Open-Model-Agreement.txt": "1d0062401a5cd1ac04c05a23d8347eb10f06d196bcc129eeef3c84b92c6fdcc3",
+    "NOTICE.txt": "fda7efc3887663b1a0db713a90926ce2148310a36ebfa01d9f7886f5c046d1bb"
+  }
+}

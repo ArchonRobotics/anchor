@@ -1,0 +1,47 @@
+{
+  "schema": "anchor_resource_downloads_v1",
+  "default_group": "model",
+  "groups": {
+    "model": {
+      "status": "available",
+      "model": "anchor_1_release_v0",
+      "model_manifest": "policy/anchor_1_release_v0/model_manifest.json",
+      "download_files": [
+        "encoder.onnx",
+        "decoder.onnx",
+        "numeric_fixture.npz"
+      ],
+      "huggingface": null,
+      "source_layout": "The selected source directory contains the three download_files directly. Source-owned configuration and metadata are never overwritten."
+    },
+    "assets": {
+      "status": "pending_publication",
+      "huggingface": null,
+      "description": "Legacy individual-file group; use scripts/download_resources.py and the release catalog for archive installation. SDK/platform dependencies are supplied separately."
+    }
+  },
+  "release": {
+    "status": "available",
+    "repo_id": "ArchonRobotics/anchor",
+    "revision": "b63cbc26d96be4726896afafa8b116852252eca0",
+    "checksums_file": "SHA256SUMS",
+    "checksums_sha256": "a0caebccc183f524c7aa3872d4be1a9996078a150fd2e08b84daa0981843035f",
+    "archives": {
+      "anchor_1_release_v0_policy.tar.gz": {
+        "group": "policy",
+        "bytes": 55877813,
+        "sha256": "c748503517cc7835870d6bcd411ddd3ba2cf09ebf7b3d9dee41a12242376498a"
+      },
+      "anchor_planner.tar.gz": {
+        "group": "planner",
+        "bytes": 683625325,
+        "sha256": "8f806a2925adb222bb15d52aa1e9cdb937a66d4e13448049dd4b4d171f5cee0e"
+      },
+      "anchor_assets.tar.gz": {
+        "group": "assets",
+        "bytes": 71492542,
+        "sha256": "89b492db05500bc1a0620734c137f986255aee8e6459a52adbc214139250b65b"
+      }
+    }
+  }
+}

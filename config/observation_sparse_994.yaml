@@ -1,0 +1,39 @@
+# Legacy 994D sparse encoder deployment interface.
+# Decoder input: 994D. Encoder input: [runtime selector, two training-index
+# padding values, sparse observation] = 3 + 324 = 327D. Token: 64D.
+
+# Release binds the same validated FK for offline and live C++ inference.
+reference_fk_model: ../_assets/feedback_fk/g1_29dof_validated_v1.xml
+reference_fk_model_sha256: 13b94775f97639f1e3056b70b44bb934077e7dec0c58164a8871cd8dee5a23c1
+
+observations:
+  - name: "token_state"
+    enabled: true
+  - name: "his_base_angular_velocity_10frame_step1"
+    enabled: true
+  - name: "his_body_joint_positions_10frame_step1"
+    enabled: true
+  - name: "his_body_joint_velocities_10frame_step1"
+    enabled: true
+  - name: "his_last_actions_10frame_step1"
+    enabled: true
+  - name: "his_gravity_dir_10frame_step1"
+    enabled: true
+
+encoder:
+  dimension: 64
+  use_fp16: false
+  encoder_observations:
+    # Generic sparse export uses [mode, episode_encoder_index_0,
+    # episode_encoder_index_1]. Sparse is the only runtime encoder, so mode=0;
+    # the two training-index padding values are also zero.
+    - name: "encoder_mode"
+      enabled: true
+    - name: "sparse_observation_v1"
+      enabled: true
+  encoder_modes:
+    - name: "sparse"
+      mode_id: 0
+      required_observations:
+        - encoder_mode
+        - sparse_observation_v1

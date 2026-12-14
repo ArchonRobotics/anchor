@@ -1,0 +1,185 @@
+/* Anchor brand palette adapted from Anchor1-Blog css/style.css (770fd3e).
+ * Preserve upstream authorship and the repository LICENSE/NOTICE. */
+:root {
+  --pst-font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --pst-font-family-monospace: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+html[data-theme="light"] {
+  --pst-color-primary: #0b5fff;
+  --pst-color-background: #ffffff;
+  --pst-color-surface: #f6f7f9;
+  --pst-color-text-base: #1a1d21;
+}
+html[data-theme="dark"] {
+  --pst-color-primary: #6ea8ff;
+  --pst-color-background: #101216;
+  --pst-color-surface: #171a1f;
+  --pst-color-text-base: #e8eaed;
+}
+.bd-article-container { max-width: 58rem; }
+.bd-content p, .bd-content li { line-height: 1.75; }
+.bd-content h1 { letter-spacing: -0.035em; }
+.bd-content pre { border-radius: 10px; }
+/* Long API names and paths should wrap without widening narrow pages. */
+.bd-article code.literal .pre { white-space: normal; overflow-wrap: anywhere; }
+.bd-sidebar-primary .anchor-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .7rem;
+  max-width: 100%;
+  margin: 0;
+  padding: 1rem 1rem .75rem;
+  color: var(--pst-color-text-base);
+  white-space: normal;
+  text-decoration: none;
+}
+.anchor-brand-lockup { display: flex; align-items: center; gap: .65rem; }
+.anchor-brand-emoji {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 2rem;
+  line-height: 1;
+}
+.anchor-brand-name { font-size: 1.5rem; font-weight: 750; letter-spacing: -.04em; }
+.anchor-brand-subtitle { font-size: .85rem; font-weight: 400; line-height: 1.45; }
+.anchor-brand:focus-visible { outline: 2px solid var(--pst-color-primary); outline-offset: -2px; border-radius: 8px; }
+.anchor-lead { font-size: 1.2rem; color: var(--pst-color-text-muted); }
+
+.anchor-language { display: flex; gap: .65rem; padding: .6rem 1rem; margin-bottom: .5rem; font-size: 1rem; }
+.anchor-language [aria-current="true"] { font-weight: 700; text-decoration: underline; text-underline-offset: .25rem; }
+.bd-docs-nav .caption { font-size: .875rem; }
+
+/* Mermaid embeds fixed colors in its SVG. Override semantic elements so the
+ * diagrams follow the site's theme immediately, including after a toggle. */
+html[data-theme="light"] {
+  --anchor-diagram-node: #eaf2ff;
+  --anchor-diagram-border: #5474a5;
+  --anchor-diagram-line: #465b78;
+}
+html[data-theme="dark"] {
+  --anchor-diagram-node: #24364d;
+  --anchor-diagram-border: #8bb8f0;
+  --anchor-diagram-line: #b6c9e2;
+}
+.mermaid {
+  padding: 1.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--pst-color-border);
+  border-radius: 12px;
+  background: var(--pst-color-surface);
+  text-align: center;
+}
+.mermaid svg { display: block; margin-inline: auto; }
+@media (max-width: 600px) {
+  .mermaid svg { min-width: 38rem; }
+}
+.mermaid svg .node rect { rx: 8px; ry: 8px; }
+.mermaid svg .node rect,
+.mermaid svg .node circle,
+.mermaid svg .node polygon,
+.mermaid svg .statediagram-state rect {
+  fill: var(--anchor-diagram-node) !important;
+  stroke: var(--anchor-diagram-border) !important;
+  stroke-width: 1.5px !important;
+}
+.mermaid svg .cluster rect {
+  fill: var(--pst-color-background) !important;
+  stroke: var(--anchor-diagram-border) !important;
+}
+.mermaid svg text,
+.mermaid svg .nodeLabel,
+.mermaid svg .edgeLabel,
+.mermaid svg .cluster-label {
+  fill: var(--pst-color-text-base) !important;
+  color: var(--pst-color-text-base) !important;
+}
+.mermaid svg .edgeLabel rect,
+.mermaid svg .labelBkg {
+  fill: var(--pst-color-surface) !important;
+  opacity: 1 !important;
+}
+.mermaid svg .edgeLabel,
+.mermaid svg .edgeLabel p {
+  background-color: var(--pst-color-surface) !important;
+}
+.mermaid svg .flowchart-link,
+.mermaid svg .edgePath .path,
+.mermaid svg .transition {
+  stroke: var(--anchor-diagram-line) !important;
+  stroke-width: 2px !important;
+}
+.mermaid svg marker path,
+.mermaid svg .state-start,
+.mermaid svg .state-end {
+  fill: var(--anchor-diagram-line) !important;
+  stroke: var(--anchor-diagram-line) !important;
+}
+
+/* Give tutorial image tables equal columns and aligned, uncropped images. */
+.bd-article table:has(img:is([src*="/pn-link-"], [src*="/pico-"])) {
+  width: 100%;
+  table-layout: fixed;
+}
+.bd-article table:has(img:is([src*="/pn-link-"], [src*="/pico-"])) th,
+.bd-article table:has(img:is([src*="/pn-link-"], [src*="/pico-"])) td {
+  vertical-align: middle;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.bd-article table:has(img:is([src*="/pn-link-"], [src*="/pico-"])) td p {
+  margin: 0;
+}
+.bd-article img:is([src*="/pn-link-"], [src*="/pico-"]) {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 28rem;
+  object-fit: contain;
+  margin-inline: auto;
+}
+.bd-article table img:is([src*="/pn-link-"], [src*="/pico-"]) {
+  height: clamp(12rem, 28vw, 22rem);
+  object-position: center;
+}
+
+/* Shared hover palette for all pages; keep text/code highlight colors intact. */
+html[data-theme] {
+  --anchor-hover-bg: rgb(155 183 201 / 50%);
+  --anchor-hover-ink: #4e7188;
+  --pst-color-table-row-hover-bg: var(--anchor-hover-bg);
+  --pst-color-link-hover: var(--anchor-hover-ink);
+  --pst-color-accent: var(--anchor-hover-bg);
+}
+html[data-theme="dark"] {
+  --anchor-hover-ink: #b6cfdf;
+}
+
+/* Icon controls share the same palette as table/image hover states. */
+html :is(.pst-navbar-icon, .bd-header-article .btn,
+         .bd-header-article .dropdown-item, .sidebar-toggle,
+         .search-button-field, .copybtn, #pst-back-to-top) {
+  --pst-color-secondary: var(--anchor-hover-bg);
+  --pst-color-accent: var(--anchor-hover-bg);
+}
+html :is(.pst-navbar-icon, .bd-header-article .btn,
+         .bd-header-article .dropdown-item, .sidebar-toggle,
+         .search-button-field, .copybtn, #pst-back-to-top):is(:hover, :focus-visible) {
+  background-color: var(--anchor-hover-bg);
+  color: var(--pst-color-text-base);
+}
+html .pst-navbar-icon:hover::before {
+  border-bottom-color: var(--anchor-hover-bg);
+}
+html .search-button-field:hover {
+  box-shadow: 0 0 0 .1875rem var(--anchor-hover-bg);
+}
+/* The theme forces this button's hover background to be transparent. */
+html .bd-header-article .theme-switch-button:is(:hover, :focus-visible) {
+  background-color: var(--anchor-hover-bg) !important;
+}

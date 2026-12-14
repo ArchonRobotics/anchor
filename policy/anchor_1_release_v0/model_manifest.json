@@ -1,0 +1,113 @@
+{
+  "schema": "anchor_release_model_v1",
+  "release_version": "v0",
+  "model": "anchor_1_release_v0",
+  "step": 0,
+  "global_step": 0,
+  "step_unit": "release_revision",
+  "checkpoint_directory": ".",
+  "model_observation_version": "v6",
+  "architecture": "feedback",
+  "checkpoint_sha256": "4a7c229dd43d80c8c3633cbe21bdebbac949cc15052e589b9176d7082207d533",
+  "deployment_contract": "anchor_feedback_v1",
+  "default_error_source": "reference",
+  "error_source": {
+    "reconstructed": 0,
+    "reference": 1
+  },
+  "encoder": {
+    "input_dim": 327,
+    "output_dim": 64
+  },
+  "decoder": {
+    "input_dim": 1319,
+    "output_dim": 29
+  },
+  "feedback_diagnostics": {
+    "schema": "anchor_feedback_diagnostics_v1",
+    "dtype": "float32",
+    "outputs": {
+      "feedback_reconstructed_near": 180,
+      "feedback_selected_near": 180,
+      "feedback_error": 144
+    },
+    "near_shape": [
+      4,
+      45
+    ],
+    "near_order": "frame_major",
+    "coordinate_frame": "full_pelvis_body",
+    "rotation": "first_two_rows",
+    "error_shape": [
+      4,
+      36
+    ],
+    "error_fields": [
+      {
+        "name": "position_error",
+        "width": 12
+      },
+      {
+        "name": "orientation_error",
+        "width": 24
+      }
+    ],
+    "same_inference": true
+  },
+  "decoder_recipe": "feedback_copy178_batch1_opt1_r1",
+  "supported_reference_frames": [
+    "global",
+    "relocate"
+  ],
+  "default_reference_frame": {
+    "simulator": "global",
+    "real": "relocate"
+  },
+  "input_sources": [
+    "planner",
+    "offline",
+    "teleop"
+  ],
+  "control_hz": 50,
+  "physics_hz": 200,
+  "validation": {
+    "fixture": "numeric_fixture.npz",
+    "checks": "numeric_manifest.json",
+    "target": "Run numerical acceptance on each target device."
+  },
+  "license": {
+    "archon_contributions": "CC-BY-NC-4.0",
+    "notice_file": "LICENSE",
+    "third_party_rights": "Retained under their applicable terms; independent training provenance is not established by this deployment manifest."
+  },
+  "files": {
+    "decoder.onnx": {
+      "sha256": "d3ef05af1cbb99e804fe14ef94cc8e8bc74809a5f83489eae41b7933fd079fec",
+      "bytes": 45666709
+    },
+    "encoder.onnx": {
+      "sha256": "3b105f401e1674d60ebfde2a2cdcb3fad35f85afe3cfe3d69e1fb3ba87915852",
+      "bytes": 14357121
+    },
+    "feedback_contract.json": {
+      "sha256": "3c3b525a829f3ba3d399f2a3e140f30e8525aab9ba60c2f7ff9367ee53002157",
+      "bytes": 8668
+    },
+    "g1_29dof_validated_v1.xml": {
+      "sha256": "13b94775f97639f1e3056b70b44bb934077e7dec0c58164a8871cd8dee5a23c1",
+      "bytes": 7053
+    },
+    "numeric_fixture.npz": {
+      "sha256": "95412d8f9507a456a549e7f499eb9406de82c828ab9a3b09874593da678ec114",
+      "bytes": 191030
+    },
+    "numeric_manifest.json": {
+      "sha256": "9141f5aaf3483920a8628b257d738a16a21cc5f5498f444ae525cece4bad3b7a",
+      "bytes": 11271
+    },
+    "observation_config.yaml": {
+      "sha256": "4c6ea220cd12f7875149d324f2074a569aa738e77ce73c78ea4640bce678b229",
+      "bytes": 1788
+    }
+  }
+}

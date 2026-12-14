@@ -1,0 +1,8 @@
+# Source CI only: no simulator, GPU, hardware SDK or model weights.
+numpy==1.26.4
+scipy==1.15.3
+PyYAML==6.0.3
+pyzmq==27.1.0
+msgpack==1.1.2
+onnx==1.19.1
+onnxruntime==1.23.2

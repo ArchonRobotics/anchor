@@ -1,0 +1,20 @@
+<nav class="bd-links bd-docs-nav" aria-label="{{ anchor_home_title }}">
+  <div class="anchor-language">
+    <a href="{{ pathto(anchor_english) }}" lang="en"{% if anchor_language == 'en' %} aria-current="true"{% endif %}>English</a>
+    <span aria-hidden="true">·</span>
+    <a href="{{ pathto(anchor_chinese) }}" lang="zh"{% if anchor_language == 'zh' %} aria-current="true"{% endif %}>中文</a>
+  </div>
+  <div class="bd-toc-item navbar-nav active">
+    <ul class="nav bd-sidenav">
+      <li{% if pagename == anchor_home %} class="current active"{% endif %}><a href="{{ pathto(anchor_home) }}">{{ anchor_home_title }}</a></li>
+    </ul>
+    {% for group in anchor_navigation %}
+    <p class="caption" role="heading" aria-level="2"><span class="caption-text">{{ group.title }}</span></p>
+    <ul class="nav bd-sidenav">
+      {% for page in group.pages %}
+      <li{% if pagename == page.name %} class="current active"{% endif %}><a href="{{ pathto(page.name) }}"{% if pagename == page.name %} aria-current="page"{% endif %}>{{ page.title }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+  </div>
+</nav>

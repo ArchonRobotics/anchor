@@ -1,0 +1,70 @@
+Anchor — source and model attribution
+
+Anchor integrates and modifies NVIDIA GEAR-SONIC.
+Upstream repository at https://github.com/NVlabs/GR00T-WholeBodyControl
+Reference revision: 1e1ec4f5f27e6c3e03048f693bd7c60cce04afda
+Reviewed: 2026-11-11
+
+The reference revision identifies the source used for this attribution audit;
+it is not a claim that Anchor is an unmodified copy of that revision. Headers
+on inherited files identify their original upstream paths. The current deploy/
+tree combines gear_sonic_deploy/ C++ deployment code and gear_sonic/ Python
+runtime code. geometry.py and interpolation.py retain deployment helpers
+extracted from gear_sonic/trl/utils/kornia_transform.py and math.py respectively;
+geometry.py retains the upstream Kornia/Ceres-derived helper attribution.
+
+Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES.
+Upstream source: Apache License 2.0, except separately licensed third-party code.
+The original GEAR-SONIC license and third-party notices are retained in LICENSES/.
+Their component and asset lists describe upstream, not the contents of Anchor.
+The upstream model-weight notice does not assign a license to separately
+distributed Archon models or assets.
+
+picosha2.h: Copyright (C) 2017 okdshin, MIT.
+cnpy.h and cnpy.cpp: Copyright (C) 2011 Carl Rogers, MIT.
+xml.h: Copyright (c) 2024-2025 Vlad Krupinskii, MIT.
+picosha2.h and xml.h retain full license notices in their source files.
+The full cnpy MIT license is in LICENSES/cnpy-MIT.txt.
+Kornia/Ceres-derived quaternion helpers in deploy/utils/geometry.py retain
+Apache-2.0 and BSD-3-Clause terms; see LICENSES/Kornia.txt and
+LICENSES/Ceres-Solver.txt. These notices describe the upstream components,
+not a claim that their entire libraries are bundled.
+Other vendor files in external_dependencies/ and deploy/thirdparty/ retain their
+own licenses and source records; they are not claimed as Archon original code.
+
+Copyright (c) 2026 Archon Robotics, for original contributions and modifications.
+These include Anchor launchers, feedback/control extensions, Pico and Noitom PN-Link integration,
+head control, Isaac Sim integration, collection tools, and regression tests.
+Archon's original source code, documentation and software configuration
+use Apache-2.0 as described in LICENSE (also supplied as LICENSE.txt).
+
+Archon's contributions to the anchor_1_release_v0 policy weights and
+model-specific deployment metadata use Creative Commons Attribution-
+NonCommercial 4.0 International (CC BY-NC 4.0). See
+policy/anchor_1_release_v0/LICENSE. Third-party terms and earlier license
+grants remain in effect. Deployment checks do not establish independent
+training provenance or replace applicable upstream model terms.
+
+The nine motion examples in data/offline/anchor_1_release_v0 are Archon-owned
+and provided under Apache-2.0. The maintainer confirmed their ownership and
+permission to publish on 2026-12-08; see that directory's manifest.json.
+
+Noitom MocapApi is an optional, separately supplied dependency. No vendor SDK,
+Python wrapper, header, or native library is included in the versioned source tree
+or release package. See docs/noitom_sdk.md for the dependency boundary.
+
+The Planner integration uses the model interface and endpoint processing from
+https://github.com/NVlabs/motionbricks (Apache-2.0 source). MotionBricks
+model weights are supplied separately under the NVIDIA Open Model Agreement.
+The NVIDIA Sample Data Evaluation License applies to covered NVIDIA sample
+motions and their derivatives. Each component retains its own terms.
+The source package excludes model weights and personal calibration.
+
+Documentation source references
+-------------------------------
+Dependency review consulted upstream gear_sonic/pyproject.toml,
+gear_sonic_deploy/scripts/install_deps.sh, gear_sonic_deploy/scripts/setup_env.sh,
+docs/source/getting_started/installation_deploy.md, and
+docs/source/references/feedback 1319D/README.md.
+See docs/_static/ASSET_CREDITS.txt for the documentation illustrations,
+benchmark figure and font attribution.
