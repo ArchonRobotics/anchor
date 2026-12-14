@@ -6,6 +6,9 @@ orphan: true
 
 [English](index.md) · [中文](index.zh.md)
 
+```{include} _templates/anchor-links.html
+```
+
 ## 首次使用
 
 先阅读[安装说明](installation.zh.md)和[资源下载](resources.zh.md)，再按[快速开始](quickstart.zh.md)运行第一个仿真动作。
@@ -27,7 +30,7 @@ orphan: true
 
 从**开始使用**按顺序读到快速开始；在**使用指南**中选择输入类型，各输入页都按准备工作、仿真部署、真机部署的顺序说明；**技术参考**用于查接口、坐标和配置。每页顶部可切换中英文，左侧可搜索和跳转。
 
-[项目介绍](overview.zh.md) · [研究项目页](https://www.archon.tech/research/anchor1) · [模型资源](https://huggingface.co/ArchonRobotics/anchor)
+[项目介绍](overview.zh.md)
 
 ```{toctree}
 :hidden:

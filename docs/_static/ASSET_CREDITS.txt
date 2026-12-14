@@ -30,6 +30,15 @@ in `Gloriabhsfer/Anchor1-Blog` at `770fd3ea49bbddb775db1506a66b54599d639d0f`.
 
 See LICENSE and NOTICE in the repository root for project and third-party terms.
 
+## Project links
+
+The blog and GitHub icons use Font Awesome Free supplied by the Sphinx theme.
+https://fontawesome.com/license/free
+
+The Hugging Face mark comes from Gil Barbara's logos collection and the
+arXiv mark from Simple Icons (CC0-1.0). See icons-credits.json for versions
+and sources. Product names and logos are trademarks of their owners.
+
 ## Embedded font license
 
 Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)

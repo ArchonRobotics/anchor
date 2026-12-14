@@ -27,7 +27,7 @@ exclude_patterns = [
     "troubleshooting*.md", "validation*.md", "contributing*.md",
 ]
 templates_path = ["_templates"]
-html_sidebars = {"**": ["anchor-brand.html", "icon-links.html",
+html_sidebars = {"**": ["anchor-brand.html", "anchor-links.html",
                          "search-button-field.html", "anchor-sidebar.html"]}
 html_theme = "sphinx_book_theme"
 html_title = f"{paper_title} · Documentation"

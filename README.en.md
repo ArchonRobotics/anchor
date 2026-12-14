@@ -5,6 +5,7 @@ The English project introduction is now maintained in **[README.md](README.md)**
 - [Project overview, demonstrations, and results](README.md#highlights)
 - [Quick start](docs/quickstart.md)
 - [Documentation](README.md#documentation)
+- [Dependencies and environments](README.md#dependencies-and-environments)
 - [Operating guide](docs/quickstart.md)
 
 ## Start from a fresh checkout

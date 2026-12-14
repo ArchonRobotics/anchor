@@ -18,24 +18,7 @@ If you use Anchor 1 in your research, please cite the [Anchor 1 paper](https://a
 - **PICO.** [Pico teleoperation](pico.md) uses XRoboToolkit. See Zhigen Zhao et al., [XRoboToolkit: A Cross-Platform Framework for Robot Teleoperation](https://arxiv.org/abs/2508.00097) (2025). Anchor includes the [Python binding](https://github.com/XR-Robotics/XRoboToolkit-PC-Service-Pybind) under [MIT](../external_dependencies/XRoboToolkit-PC-Service-Pybind_X86_and_ARM64/LICENSE). Install the [PC Service](https://github.com/XR-Robotics/XRoboToolkit-PC-Service) separately (Apache-2.0 with [third-party notices](https://github.com/XR-Robotics/XRoboToolkit-PC-Service/blob/main/THIRD_PARTY_NOTICE.txt)). Check the native SDK terms before sharing a wheel containing `libPXREARobotSDK.so`.
 - **Noitom PN-Link.** [PN-Link teleoperation](pnl.md) uses [Axis Studio](https://noitom.com/serviceinfo.html?id=1) and [MocapApi](https://github.com/pnmocap/MocapApi). Obtain both from Noitom under its terms. Anchor does not ship the SDK, Python wrapper, headers or native libraries. See [Noitom SDK](noitom_sdk.md).
 
-## Libraries and tools
-
-| Use | Source and license information |
-| --- | --- |
-| Human motion scaling | Anchor includes the `HumanToRobotScaler` subset of [NVIDIA SOMA Retargeter](https://github.com/NVIDIA/soma-retargeter). See the [source revision](../external_dependencies/soma_scaler/SOURCE.json) and [Apache-2.0 license](../external_dependencies/soma_scaler/LICENSE). |
-| Geometry and file I/O | Quaternion helpers retain [Kornia](../LICENSES/Kornia.txt) (Apache-2.0) and [Ceres Solver](../LICENSES/Ceres-Solver.txt) (BSD-3-Clause) notices. [cnpy](../LICENSES/cnpy-MIT.txt), [PicoSHA2](../deploy/src/TRTInference/picosha2.h) and [xml.h](../deploy/src/g1/g1_deploy_onnx_ref/include/xml.h) use MIT. |
-| Robot communication | The installer fetches SDK files listed in the [SDK records](../external_dependencies/SDK_SOURCES.json). Unitree SDK2 [C++](../deploy/thirdparty/unitree_sdk2/LICENSE) and [Python](../external_dependencies/unitree_sdk2_python/LICENSE) use BSD-3-Clause. [Cyclone DDS](../external_dependencies/cyclonedds_python/LICENSE) offers EPL-2.0 or EDL-1.0. [RapidJSON](../deploy/thirdparty/unitree_sdk2/licenses/Tencent/rapidjson/LICENSE) and [iceoryx](../deploy/thirdparty/unitree_sdk2/licenses/eclipse-iceoryx/iceoryx/LICENSE) retain their own terms. |
-| Collection and replay | The [collection installer](../scripts/prepare_lerobot.py) fetches the dataset subset of [Hugging Face LeRobot](https://github.com/huggingface/lerobot/tree/a445d9c9da6bea99a8972daa4fe1fdd053d711d2) with its Apache-2.0 license. See [collection dependencies](../requirements-collection.lock). |
-| Inference and simulation | [Deployment dependencies](../requirements.in) include PyTorch, NumPy, SciPy, MuJoCo, Pinocchio, dex-retargeting, ONNX, ONNX Runtime, OpenCV and PyZMQ. Keep ONNX Runtime’s [MIT license](../deploy/thirdparty/onnxruntime-linux-x64-1.16.3/LICENSE) and matching `ThirdPartyNotices.txt` with its native binaries. See also [gflags](../deploy/thirdparty/native/licenses/gflags/COPYING.txt) and [glog](../deploy/thirdparty/native/licenses/glog/COPYING). |
-| Documentation | [Sphinx, MyST and the theme](requirements.txt) build this site. [Asset credits](_static/ASSET_CREDITS.txt) cover the PICO and Noitom illustrations, benchmark chart and embedded Outfit font (SIL OFL 1.1). |
-
-## Sharing an environment
-
-[Dependencies](dependencies.md) lists versions by platform. Before distributing wheels or a container image, check the libraries included in the actual build, keep their notices and meet any applicable source distribution requirements.
-
-- The [collection lockfile](../requirements-collection.lock) pins [pyyaml-include 1.4.1](https://pypi.org/project/pyyaml-include/1.4.1/) (GPL-3.0-or-later) through `draccus`.
-- The [PC lockfile](../requirements.lock) pins [EasyDict 1.13](https://pypi.org/project/easydict/1.13/) (LGPL-3.0). Check the compiled library license shipped with [NLopt](https://pypi.org/project/nlopt/2.11.0/) and the `opencv-python` wheel’s `LICENSE-3RD-PARTY.txt` for FFmpeg and Qt.
-- Check NVIDIA’s terms for the specific CUDA, cuDNN, TensorRT and Isaac Sim components you distribute.
+For other library licenses and guidance on distributing wheels or containers, see [Dependencies and environments](../README.md#dependencies-and-environments) in the GitHub README.
 
 ## Redistribution
 

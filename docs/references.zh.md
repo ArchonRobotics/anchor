@@ -18,24 +18,7 @@
 - **PICO**。[Pico 遥操作](pico.zh.md)使用 XRoboToolkit。参见 Zhigen Zhao 等人的 [XRoboToolkit: A Cross-Platform Framework for Robot Teleoperation](https://arxiv.org/abs/2508.00097)（2025）。仓库随附的 [Python 绑定](https://github.com/XR-Robotics/XRoboToolkit-PC-Service-Pybind)采用 [MIT 许可](../external_dependencies/XRoboToolkit-PC-Service-Pybind_X86_and_ARM64/LICENSE)。[接收服务](https://github.com/XR-Robotics/XRoboToolkit-PC-Service)需独立安装，采用 Apache-2.0 并附有[第三方声明](https://github.com/XR-Robotics/XRoboToolkit-PC-Service/blob/main/THIRD_PARTY_NOTICE.txt)。分发包含 `libPXREARobotSDK.so` 的 wheel 前，请核对原生 SDK 条款。
 - **诺亦腾 PN-Link**。[PN-Link 遥操作](pnl.zh.md)使用 [Axis Studio](https://noitom.com/serviceinfo.html?id=1) 和 [MocapApi](https://github.com/pnmocap/MocapApi)，两者均需向诺亦腾获取并遵循其条款。Anchor 不随附该 SDK、Python 封装、头文件或原生库。安装步骤见[诺亦腾 SDK](noitom_sdk.zh.md)。
 
-## 其他依赖与工具
-
-| 用途 | 来源与许可 |
-| --- | --- |
-| 人体动作缩放 | 仓库随附 [NVIDIA SOMA Retargeter](https://github.com/NVIDIA/soma-retargeter) 的 `HumanToRobotScaler` 子集，见[源码版本](../external_dependencies/soma_scaler/SOURCE.json)和 [Apache-2.0 许可](../external_dependencies/soma_scaler/LICENSE)。 |
-| 几何计算与文件读写 | 四元数工具保留 [Kornia](../LICENSES/Kornia.txt)（Apache-2.0）和 [Ceres Solver](../LICENSES/Ceres-Solver.txt)（BSD-3-Clause）的声明。[cnpy](../LICENSES/cnpy-MIT.txt)、[PicoSHA2](../deploy/src/TRTInference/picosha2.h) 和 [xml.h](../deploy/src/g1/g1_deploy_onnx_ref/include/xml.h) 采用 MIT 许可。 |
-| 机器人通信 | 安装器按 [SDK 来源记录](../external_dependencies/SDK_SOURCES.json)补齐文件。Unitree SDK2 的 [C++](../deploy/thirdparty/unitree_sdk2/LICENSE) 和 [Python](../external_dependencies/unitree_sdk2_python/LICENSE) 版本采用 BSD-3-Clause。[Cyclone DDS](../external_dependencies/cyclonedds_python/LICENSE) 可选 EPL-2.0 或 EDL-1.0。[RapidJSON](../deploy/thirdparty/unitree_sdk2/licenses/Tencent/rapidjson/LICENSE) 和 [iceoryx](../deploy/thirdparty/unitree_sdk2/licenses/eclipse-iceoryx/iceoryx/LICENSE) 保留各自条款。 |
-| 数采与回放 | [数采安装脚本](../scripts/prepare_lerobot.py)下载 [Hugging Face LeRobot](https://github.com/huggingface/lerobot/tree/a445d9c9da6bea99a8972daa4fe1fdd053d711d2) 的数据集模块及其 Apache-2.0 许可。另见[数采依赖清单](../requirements-collection.lock)。 |
-| 推理与仿真 | [部署依赖](../requirements.in)包括 PyTorch、NumPy、SciPy、MuJoCo、Pinocchio、dex-retargeting、ONNX、ONNX Runtime、OpenCV 和 PyZMQ。分发 ONNX Runtime 原生库时，请随附 [MIT 许可](../deploy/thirdparty/onnxruntime-linux-x64-1.16.3/LICENSE)和对应版本的 `ThirdPartyNotices.txt`。另见 [gflags](../deploy/thirdparty/native/licenses/gflags/COPYING.txt) 和 [glog](../deploy/thirdparty/native/licenses/glog/COPYING) 声明。 |
-| 文档 | 本站使用 [Sphinx、MyST 和主题工具](requirements.txt)构建。[素材署名](_static/ASSET_CREDITS.txt)列出 PICO 与诺亦腾教程配图、基准图表及其内嵌的 Outfit 字体（SIL OFL 1.1）。 |
-
-## 打包运行环境
-
-各平台版本见[依赖版本](dependencies.zh.md)。分发 wheel 或容器镜像前，请检查构建产物实际包含的库，保留相应声明，并按适用条款提供源码。
-
-- [数采环境](../requirements-collection.lock)通过 `draccus` 引入 [pyyaml-include 1.4.1](https://pypi.org/project/pyyaml-include/1.4.1/)（GPL-3.0-or-later）。
-- [电脑端部署环境](../requirements.lock)使用 [EasyDict 1.13](https://pypi.org/project/easydict/1.13/)（LGPL-3.0）。还需核对 [NLopt](https://pypi.org/project/nlopt/2.11.0/) 随包提供的编译库许可，以及 `opencv-python` 的 `LICENSE-3RD-PARTY.txt` 中适用于 FFmpeg 和 Qt 的条款。
-- 如果包含 CUDA、cuDNN、TensorRT 或 Isaac Sim，请核对 NVIDIA 对相应组件和版本的分发条款。
+其他第三方库的来源、许可和环境打包说明，见 GitHub README 的[依赖与运行环境](../README.md#dependencies-and-environments)。
 
 ## 再分发须知
 

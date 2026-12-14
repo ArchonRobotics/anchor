@@ -1055,6 +1055,15 @@
     "docs/_static/anchor1_release_benchmark.svg": {
       "type": "file"
     },
+    "docs/_static/arxiv.svg": {
+      "type": "file"
+    },
+    "docs/_static/hugging-face.svg": {
+      "type": "file"
+    },
+    "docs/_static/icons-credits.json": {
+      "type": "file"
+    },
     "docs/_static/teleoperation": {
       "type": "directory"
     },
@@ -1170,6 +1179,9 @@
       "type": "directory"
     },
     "docs/_templates/anchor-brand.html": {
+      "type": "file"
+    },
+    "docs/_templates/anchor-links.html": {
       "type": "file"
     },
     "docs/_templates/anchor-sidebar.html": {

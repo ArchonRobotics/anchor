@@ -2,6 +2,9 @@
 
 [English](index.md) · [中文](index.zh.md)
 
+```{include} _templates/anchor-links.html
+```
+
 ## First-time setup
 
 Read [Installation](installation.md) and [Download Resources](resources.md), then follow [Quick Start](quickstart.md) to run your first simulated motion.
@@ -23,7 +26,7 @@ Read [Installation](installation.md) and [Download Resources](resources.md), the
 
 Read **Getting Started** in order. Pick an input under **User Guide**; each input guide covers preparation, simulation deployment and hardware deployment in that order. Use **Reference** for interfaces, coordinates and configuration. Switch languages at the top of each page and use sidebar search to find a command or topic.
 
-[Repository introduction](overview.md) · [Research project](https://www.archon.tech/research/anchor1) · [Models and assets](https://huggingface.co/ArchonRobotics/anchor)
+[Repository introduction](overview.md)
 
 ```{toctree}
 :hidden:

@@ -30,6 +30,7 @@
 - [News](#news)
 - [Demos](#demos)
 - [Documentation](#documentation)
+- [Dependencies and environments](#dependencies-and-environments)
 - [Citation](#citation)
 - [License](#license)
 - [Acknowledgements](#acknowledgements)
@@ -188,6 +189,47 @@ Follow [Installation](https://archonrobotics.github.io/anchor/installation.html)
 | Prepare hardware or record data | [Hardware](https://archonrobotics.github.io/anchor/hardware.html) · [Collection](https://archonrobotics.github.io/anchor/data_collection.html) |
 | Replay recorded H′ motions or verify Decoder outputs from recorded tokens | [Teleoperation replay](https://archonrobotics.github.io/anchor/teleop_replay.html) |
 | Inspect interfaces and configuration | [Model I/O](https://archonrobotics.github.io/anchor/deploy_models.html) · [Coordinates](https://archonrobotics.github.io/anchor/coordinates.html) · [Configuration](https://archonrobotics.github.io/anchor/configuration.html) |
+
+## Dependencies and environments
+
+| Use | Source and license information |
+| --- | --- |
+| Human motion scaling | Anchor includes the `HumanToRobotScaler` subset of [NVIDIA SOMA Retargeter](https://github.com/NVIDIA/soma-retargeter). See the [source revision](external_dependencies/soma_scaler/SOURCE.json) and [Apache-2.0 license](external_dependencies/soma_scaler/LICENSE). |
+| Geometry and file I/O | Quaternion helpers retain [Kornia](LICENSES/Kornia.txt) (Apache-2.0) and [Ceres Solver](LICENSES/Ceres-Solver.txt) (BSD-3-Clause) notices. [cnpy](LICENSES/cnpy-MIT.txt), [PicoSHA2](deploy/src/TRTInference/picosha2.h) and [xml.h](deploy/src/g1/g1_deploy_onnx_ref/include/xml.h) use MIT. |
+| Robot communication | The installer fetches SDK files listed in the [SDK records](external_dependencies/SDK_SOURCES.json). Unitree SDK2 [C++](deploy/thirdparty/unitree_sdk2/LICENSE) and [Python](external_dependencies/unitree_sdk2_python/LICENSE) use BSD-3-Clause. [Cyclone DDS](external_dependencies/cyclonedds_python/LICENSE) offers EPL-2.0 or EDL-1.0. [RapidJSON](deploy/thirdparty/unitree_sdk2/licenses/Tencent/rapidjson/LICENSE) and [iceoryx](deploy/thirdparty/unitree_sdk2/licenses/eclipse-iceoryx/iceoryx/LICENSE) retain their own terms. |
+| Collection and replay | The [collection installer](scripts/prepare_lerobot.py) fetches the dataset subset of [Hugging Face LeRobot](https://github.com/huggingface/lerobot/tree/a445d9c9da6bea99a8972daa4fe1fdd053d711d2) with its Apache-2.0 license. See [collection dependencies](requirements-collection.lock). |
+| Inference and simulation | [Deployment dependencies](requirements.in) include PyTorch, NumPy, SciPy, MuJoCo, Pinocchio, dex-retargeting, ONNX, ONNX Runtime, OpenCV and PyZMQ. Keep ONNX Runtime’s [MIT license](deploy/thirdparty/onnxruntime-linux-x64-1.16.3/LICENSE) and matching `ThirdPartyNotices.txt` with its native binaries. See also [gflags](deploy/thirdparty/native/licenses/gflags/COPYING.txt) and [glog](deploy/thirdparty/native/licenses/glog/COPYING). |
+| Documentation | [Sphinx, MyST and the theme](docs/requirements.txt) build the documentation site. [Asset credits](docs/_static/ASSET_CREDITS.txt) cover the PICO and Noitom illustrations, benchmark chart and embedded Outfit font (SIL OFL 1.1). |
+
+### Sharing an environment
+
+[Dependencies](docs/dependencies.md) lists versions by platform. Before distributing wheels or a container image, check the libraries included in the actual build, keep their notices and meet any applicable source distribution requirements.
+
+- The [collection lockfile](requirements-collection.lock) pins [pyyaml-include 1.4.1](https://pypi.org/project/pyyaml-include/1.4.1/) (GPL-3.0-or-later) through `draccus`.
+- The [PC lockfile](requirements.lock) pins [EasyDict 1.13](https://pypi.org/project/easydict/1.13/) (LGPL-3.0). Check the compiled library license shipped with [NLopt](https://pypi.org/project/nlopt/2.11.0/) and the `opencv-python` wheel’s `LICENSE-3RD-PARTY.txt` for FFmpeg and Qt.
+- Check NVIDIA’s terms for the specific CUDA, cuDNN, TensorRT and Isaac Sim components you distribute.
+
+<details>
+<summary>中文 · 依赖与运行环境</summary>
+
+| 用途 | 来源与许可 |
+| --- | --- |
+| 人体动作缩放 | 仓库随附 [NVIDIA SOMA Retargeter](https://github.com/NVIDIA/soma-retargeter) 的 `HumanToRobotScaler` 子集，见[源码版本](external_dependencies/soma_scaler/SOURCE.json)和 [Apache-2.0 许可](external_dependencies/soma_scaler/LICENSE)。 |
+| 几何计算与文件读写 | 四元数工具保留 [Kornia](LICENSES/Kornia.txt)（Apache-2.0）和 [Ceres Solver](LICENSES/Ceres-Solver.txt)（BSD-3-Clause）的声明。[cnpy](LICENSES/cnpy-MIT.txt)、[PicoSHA2](deploy/src/TRTInference/picosha2.h) 和 [xml.h](deploy/src/g1/g1_deploy_onnx_ref/include/xml.h) 采用 MIT 许可。 |
+| 机器人通信 | 安装器按 [SDK 来源记录](external_dependencies/SDK_SOURCES.json)补齐文件。Unitree SDK2 的 [C++](deploy/thirdparty/unitree_sdk2/LICENSE) 和 [Python](external_dependencies/unitree_sdk2_python/LICENSE) 版本采用 BSD-3-Clause。[Cyclone DDS](external_dependencies/cyclonedds_python/LICENSE) 可选 EPL-2.0 或 EDL-1.0。[RapidJSON](deploy/thirdparty/unitree_sdk2/licenses/Tencent/rapidjson/LICENSE) 和 [iceoryx](deploy/thirdparty/unitree_sdk2/licenses/eclipse-iceoryx/iceoryx/LICENSE) 保留各自条款。 |
+| 数采与回放 | [数采安装脚本](scripts/prepare_lerobot.py)下载 [Hugging Face LeRobot](https://github.com/huggingface/lerobot/tree/a445d9c9da6bea99a8972daa4fe1fdd053d711d2) 的数据集模块及其 Apache-2.0 许可。另见[数采依赖清单](requirements-collection.lock)。 |
+| 推理与仿真 | [部署依赖](requirements.in)包括 PyTorch、NumPy、SciPy、MuJoCo、Pinocchio、dex-retargeting、ONNX、ONNX Runtime、OpenCV 和 PyZMQ。分发 ONNX Runtime 原生库时，请随附 [MIT 许可](deploy/thirdparty/onnxruntime-linux-x64-1.16.3/LICENSE)和对应版本的 `ThirdPartyNotices.txt`。另见 [gflags](deploy/thirdparty/native/licenses/gflags/COPYING.txt) 和 [glog](deploy/thirdparty/native/licenses/glog/COPYING) 声明。 |
+| 文档 | 本站使用 [Sphinx、MyST 和主题工具](docs/requirements.txt)构建。[素材署名](docs/_static/ASSET_CREDITS.txt)列出 PICO 与诺亦腾教程配图、基准图表及其内嵌的 Outfit 字体（SIL OFL 1.1）。 |
+
+### 打包运行环境
+
+各平台版本见[依赖版本](docs/dependencies.zh.md)。分发 wheel 或容器镜像前，请检查构建产物实际包含的库，保留相应声明，并按适用条款提供源码。
+
+- [数采环境](requirements-collection.lock)通过 `draccus` 引入 [pyyaml-include 1.4.1](https://pypi.org/project/pyyaml-include/1.4.1/)（GPL-3.0-or-later）。
+- [电脑端部署环境](requirements.lock)使用 [EasyDict 1.13](https://pypi.org/project/easydict/1.13/)（LGPL-3.0）。还需核对 [NLopt](https://pypi.org/project/nlopt/2.11.0/) 随包提供的编译库许可，以及 `opencv-python` 的 `LICENSE-3RD-PARTY.txt` 中适用于 FFmpeg 和 Qt 的条款。
+- 如果包含 CUDA、cuDNN、TensorRT 或 Isaac Sim，请核对 NVIDIA 对相应组件和版本的分发条款。
+
+</details>
 
 ## Citation
 
