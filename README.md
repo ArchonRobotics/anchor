@@ -1,6 +1,6 @@
 <div align="center">
 
-[English](README.md) · [中文文档](https://archonrobotics.github.io/anchor/index.zh.html)
+[English Docs](https://archonrobotics.github.io/anchor/) · [中文文档](https://archonrobotics.github.io/anchor/index.zh.html)
 
 <a href="https://www.archon.tech/research/anchor1">
   <img src="https://raw.githubusercontent.com/ArchonRobotics/archonrobotics.github.io/refs/heads/main/Anchor1/anchor1-banner-v2.png" alt="Anchor 1 banner with a robot and ANCHOR 1 lettering" width="800">
@@ -56,6 +56,7 @@ See the [paper](https://arxiv.org/abs/2611.00193) for the research and the [docu
 
 ## News
 
+- **[2026/12/14]** We’ve released the Anchor 1 deployment code and [model weights](https://huggingface.co/ArchonRobotics/anchor).
 - **[2026/10/30]** The [Anchor 1 paper](https://arxiv.org/abs/2611.00193) and [project page](https://www.archon.tech/research/anchor1) are available.
 
 ## Demos
