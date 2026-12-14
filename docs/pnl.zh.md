@@ -2,6 +2,14 @@
 
 [English](pnl.md) · [中文](pnl.zh.md) · [文档首页](index.zh.md)
 
+<figure id="single-take-teleoperation-demo" class="teleop-demo">
+  <video controls playsinline preload="none" width="400" height="226"
+         aria-label="诺亦腾 PN-Link 一镜到底遥操作演示"
+         poster="https://archonrobotics.github.io/Anchor1/teleop-pnl-input-preview.gif"
+         src="https://archonrobotics.github.io/Anchor1/teleop-pnl-input-full.mp4"></video>
+  <figcaption><a href="https://archonrobotics.github.io/Anchor1/teleop-pnl-input-full.mp4">诺亦腾 PN-Link 一镜到底遥操作演示（1:56）</a></figcaption>
+</figure>
+
 先完成[安装](installation.zh.md)和[下载资源](resources.zh.md)，再按仿真、真机的顺序部署。所有命令均从仓库根目录执行。
 
 先安装独立的 [Noitom SDK](noitom_sdk.zh.md)。PN-Link 可使用终端控制，无需 Pico 手柄。

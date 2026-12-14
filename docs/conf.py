@@ -7,6 +7,7 @@ from urllib.parse import quote, unquote, urlsplit
 
 DOCS = Path(__file__).resolve().parent
 ROOT = DOCS.parent
+SOURCE_REPOSITORY = "https://github.com/ArchonRobotics/anchor"
 project = "Anchor 1"
 paper_subtitle = "Precise and Stable Humanoid Control for Whole-Body Manipulation"
 paper_title = f"{project}: {paper_subtitle}"
@@ -36,6 +37,8 @@ html_context = {"anchor_paper_title": paper_title,
 html_static_path = ["_static"]
 html_css_files = ["anchor.css"]
 html_theme_options = {
+    "repository_url": SOURCE_REPOSITORY,
+    "use_repository_button": True,
     "show_toc_level": 2,
     "show_navbar_depth": 1,
     "show_prev_next": False,
@@ -60,7 +63,6 @@ def source_ref():
 
 
 SOURCE_REF = source_ref()
-SOURCE_REPOSITORY = "https://github.com/ArchonRobotics/anchor"
 
 
 def resolve_source_links(app, docname, source, link_from=None):

@@ -2,6 +2,14 @@
 
 [English](pico.md) · [中文](pico.zh.md) · [文档首页](index.zh.md)
 
+<figure id="single-take-teleoperation-demo" class="teleop-demo">
+  <video controls playsinline preload="none" width="400" height="226"
+         aria-label="Pico 一镜到底遥操作演示"
+         poster="https://archonrobotics.github.io/Anchor1/teleop-pico-input-preview.gif"
+         src="https://archonrobotics.github.io/Anchor1/teleop-pico-input-full.mp4"></video>
+  <figcaption><a href="https://archonrobotics.github.io/Anchor1/teleop-pico-input-full.mp4">Pico 一镜到底遥操作演示（0:55）</a></figcaption>
+</figure>
+
 先完成[安装](installation.zh.md)和[下载资源](resources.zh.md)，再按仿真、真机的顺序部署。所有命令均从仓库根目录执行。
 
 本节按键适用于本仓库的 `anchor_1_release_v0_reference_teleop.sh` 会话。使用其他 UI 时，先确认它调用的是同一入口；共享 Pico 接收服务不表示共享同一套控制按键。

@@ -2,6 +2,14 @@
 
 [English](pnl.md) · [中文](pnl.zh.md) · [Documentation](index.md)
 
+<figure id="single-take-teleoperation-demo" class="teleop-demo">
+  <video controls playsinline preload="none" width="400" height="226"
+         aria-label="Single-take Noitom PN-Link teleoperation demo"
+         poster="https://archonrobotics.github.io/Anchor1/teleop-pnl-input-preview.gif"
+         src="https://archonrobotics.github.io/Anchor1/teleop-pnl-input-full.mp4"></video>
+  <figcaption><a href="https://archonrobotics.github.io/Anchor1/teleop-pnl-input-full.mp4">Single-take Noitom PN-Link teleoperation demo (1:56)</a></figcaption>
+</figure>
+
 Complete [installation](installation.md) and [resource download](resources.md), then try simulation before hardware deployment. Run commands from the repository root.
 
 Install the separate [Noitom SDK](noitom_sdk.md). PN-Link uses terminal controls and does not require Pico controllers.

@@ -20,6 +20,14 @@ html[data-theme="dark"] {
 .bd-content p, .bd-content li { line-height: 1.75; }
 .bd-content h1 { letter-spacing: -0.035em; }
 .bd-content pre { border-radius: 10px; }
+.teleop-demo { margin: 1rem auto; text-align: center; }
+.teleop-demo video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto .5rem;
+  border-radius: 10px;
+}
 /* Long API names and paths should wrap without widening narrow pages. */
 .bd-article code.literal .pre { white-space: normal; overflow-wrap: anywhere; }
 .bd-sidebar-primary .anchor-brand {

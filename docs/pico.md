@@ -2,6 +2,14 @@
 
 [English](pico.md) · [中文](pico.zh.md) · [Documentation](index.md)
 
+<figure id="single-take-teleoperation-demo" class="teleop-demo">
+  <video controls playsinline preload="none" width="400" height="226"
+         aria-label="Single-take Pico teleoperation demo"
+         poster="https://archonrobotics.github.io/Anchor1/teleop-pico-input-preview.gif"
+         src="https://archonrobotics.github.io/Anchor1/teleop-pico-input-full.mp4"></video>
+  <figcaption><a href="https://archonrobotics.github.io/Anchor1/teleop-pico-input-full.mp4">Single-take Pico teleoperation demo (0:55)</a></figcaption>
+</figure>
+
 Complete [installation](installation.md) and [resource download](resources.md), then try simulation before hardware deployment. Run commands from the repository root.
 
 These controls apply to this repository's `anchor_1_release_v0_reference_teleop.sh` session. If using another UI, confirm that it invokes this entry point; sharing the headset receiver does not imply the same control bindings.
