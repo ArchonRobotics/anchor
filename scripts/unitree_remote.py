@@ -17,6 +17,7 @@ import time
 # https://github.com/legion1581/unitree_ui/blob/main/docs/remote-control.md
 NOTIFY_UUID = "0000ffe1-0000-1000-8000-00805f9b34fb"
 CCCD_UUID = "00002902-0000-1000-8000-00805f9b34fb"
+PACKET = struct.Struct("<4fH2B")
 
 
 def notification_handles(description):
@@ -32,14 +33,52 @@ def notification_handles(description):
 
 
 def decode_packet(data, *, ignore_right_stick=False):
-    if len(data) != 20:
-        raise ValueError(f"Expected 20-byte R3-1 input, got {len(data)}")
-    lx, rx, ry, ly, keys, battery, _ = struct.unpack("<4fH2B", data)
+    if len(data) != PACKET.size:
+        raise ValueError(f"Expected {PACKET.size}-byte R3-1 input, got {len(data)}")
+    lx, rx, ry, ly, keys, battery, _ = PACKET.unpack(data)
     if ignore_right_stick:
         rx = ry = 0.
     if not all(math.isfinite(v) and abs(v) <= 1. for v in (lx, rx, ry, ly)):
         raise ValueError(f"Invalid stick input lx/rx/ry/ly={(lx, rx, ry, ly)}; calibrate the remote before use")
     return dict(keys=keys, lx=lx, ly=ly, rx=rx, ry=ry), battery
+
+
+class SimInputGuard:
+    """Hold both simulated button layouts paused until the operator releases the remote."""
+
+    PAUSE = (1 << 1) | (1 << 8)  # L1 for Planner/offline, A for teleoperation.
+    STOP = 1 << 3  # Select
+    DEADZONE = .05  # ManagedPlannerInput
+    NEUTRAL_SECONDS = .5
+
+    def __init__(self):
+        self.recovering = False
+        self.neutral_since = None
+        self.last_neutral = None
+
+    def _pause(self, keys):
+        self.neutral_since = None
+        return dict(keys=self.PAUSE | (keys & self.STOP), lx=0., rx=0., ry=0., ly=0.)
+
+    def reject(self, data):
+        self.recovering = True
+        # Only a complete frame has a trustworthy button offset. Never forward
+        # a start button or an axis from a rejected packet.
+        keys = PACKET.unpack(data)[4] if len(data) == PACKET.size else 0
+        return self._pause(keys)
+
+    def recover(self, values, now):
+        if values["keys"] or any(abs(values[k]) >= self.DEADZONE for k in ("lx", "rx", "ry", "ly")):
+            return self._pause(values["keys"])
+
+        # A gap long enough to expire SimWirelessInput is not time at rest.
+        if self.neutral_since is None or now - self.last_neutral >= self.NEUTRAL_SECONDS:
+            self.neutral_since = now
+        self.last_neutral = now
+        if now - self.neutral_since >= self.NEUTRAL_SECONDS:
+            # Release PAUSE. WirelessControlEdges still needs a fresh start press.
+            self.recovering = False
+        return dict(keys=self.PAUSE if self.recovering else 0, lx=0., rx=0., ry=0., ly=0.)
 
 
 def main(argv=None):
@@ -70,6 +109,7 @@ def main(argv=None):
         print("Listening to R3-1; " + ("simulation DDS: lo" if publisher else "input monitor only"), flush=True)
         if args.ignore_right_stick:
             print("Right stick disabled: rx=ry=0; turning is not covered by this test", flush=True)
+        guard = SimInputGuard()
         pending, count, last_keys, last_print = b"", 0, None, 0.
         deadline = time.monotonic() + 15
         while True:
@@ -83,25 +123,35 @@ def main(argv=None):
             pending += chunk
             while b"\n" in pending:
                 line, pending = pending.split(b"\n", 1)
-                match = re.search(rb"Notification handle = (0x[0-9a-f]+) value: ([0-9a-f ]+)", line)
+                match = re.search(rb"Notification handle = (0x[0-9a-fA-F]+) value: *(.*)", line)
                 if match is None or int(match[1], 16) != notify:
                     continue
                 now = time.monotonic()
                 deadline = now + 1.
                 count += 1
-                data = bytes.fromhex(match[2].decode("ascii"))
+                was_recovering = guard.recovering
+                data = b""
                 try:
+                    data = bytes.fromhex(match[2].decode("ascii"))
                     values, battery = decode_packet(data, ignore_right_stick=args.ignore_right_stick)
                 except ValueError as error:
-                    if publisher:
-                        raise
-                    print(json.dumps(dict(packets=count, invalid_packet=data.hex(), error=str(error))), flush=True)
-                    continue
-                if publisher:
+                    if not was_recovering:
+                        print(json.dumps(dict(packets=count, invalid_packet=data.hex(), error=str(error))), flush=True)
+                    if publisher is None:
+                        continue
+                    values, battery = guard.reject(data), None
+                else:
+                    if was_recovering:
+                        values = guard.recover(values, now)
+                if publisher is not None:
                     message = unitree_go_msg_dds__WirelessController_()
                     for key, value in values.items():
                         setattr(message, key, value)
                     publisher.Write(message)
+                    if guard.recovering and not was_recovering:
+                        print("Pause requested. Center both sticks and release all buttons for 0.5 s.", flush=True)
+                    elif was_recovering and not guard.recovering:
+                        print("Remote ready. Press R2 again to resume Planner.", flush=True)
                 if values["keys"] != last_keys or now - last_print >= .5:
                     print(json.dumps(dict(packets=count, battery=battery, **values)), flush=True)
                     last_keys, last_print = values["keys"], now

@@ -23,7 +23,7 @@ def main():
         elif name.endswith(".sh"):
             subprocess.run(["bash", "-n", str(ROOT/name)], check=True)
     sys.path[:0] = [str(ROOT), str(ROOT/"tests"), str(ROOT/"deploy/scripts")]
-    names = ["test_prepare_dependencies", "test_prepare_lerobot",
+    names = ["test_prepare_dependencies", "test_prepare_lerobot", "test_unitree_remote",
              "test_docs_site", "test_fetch_resources", "test_download_resources", "test_release_launchers", "test_public_package", "test_clean_install", "test_optional_noitom",
              "test_deploy_launcher", "test_control_client", "test_compare_deploy_inference",
              "test_replay_deploy_capture", "test_robot_setup", "test_teleop", "test_offline_library",

@@ -1877,6 +1877,9 @@
     "tests/test_token_replay.py": {
       "type": "file"
     },
+    "tests/test_unitree_remote.py": {
+      "type": "file"
+    },
     "tests/test_xml_metadata.py": {
       "type": "file"
     }
