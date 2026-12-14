@@ -39,6 +39,6 @@ Each input guide covers preparation, simulation deployment and hardware deployme
 - [Data Formats and APIs](integration.md)
 - [Dependencies](dependencies.md)
 - [Noitom SDK](noitom_sdk.md)
-
+- [References and Citation](references.md)
 
 The [motion-library source README](../data/offline/anchor_1_release_v0/README.md) lists motion IDs, names and durations.

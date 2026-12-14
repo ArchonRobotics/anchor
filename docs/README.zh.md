@@ -38,7 +38,7 @@ orphan: true
 - [控制状态与协议](control_flow.zh.md)
 - [数据格式与 API](integration.zh.md)
 - [依赖版本](dependencies.zh.md)
-- [Noitom SDK](noitom_sdk.zh.md)
-
+- [诺亦腾 SDK](noitom_sdk.zh.md)
+- [参考与引用](references.zh.md)
 
 [动作库原始 README](../data/offline/anchor_1_release_v0/README.zh.md)包含动作编号、名称和时长。

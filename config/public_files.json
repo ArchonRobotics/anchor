@@ -1040,6 +1040,9 @@
     "docs/_static/ASSET_CREDITS.txt": {
       "type": "file"
     },
+    "docs/_static/UNITREE_MESH_NOTICES.txt": {
+      "type": "file"
+    },
     "docs/_static/anchor-emoji.svg": {
       "type": "file"
     },
@@ -1314,6 +1317,12 @@
       "type": "file"
     },
     "docs/quickstart.zh.md": {
+      "type": "file"
+    },
+    "docs/references.md": {
+      "type": "file"
+    },
+    "docs/references.zh.md": {
       "type": "file"
     },
     "docs/requirements.txt": {

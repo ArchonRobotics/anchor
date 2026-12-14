@@ -30,3 +30,5 @@ uv pip install --python .venv/bin/python --no-build-isolation --no-deps /path/to
 ## 继续 PN-Link 配置
 
 按照 [PN-Link 遥操作](pnl.zh.md)设置 Axis Studio、检查 Avatar 标定质量并采集操作者配置。BVH 广播使用 **ZXY 旋转、勾选位移、UDP**。接收程序的 `--facing-direction Maya` 是独立设置，标定和启动时保持相同值。
+
+有关 SDK、第三方库和配套资源的许可，请参阅[参考与引用](references.zh.md)。

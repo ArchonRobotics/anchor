@@ -65,6 +65,7 @@ Control States and Protocol <control_flow>
 Data Formats and APIs <integration>
 Dependencies <dependencies>
 Noitom SDK <noitom_sdk>
+References and Citation <references>
 ```
 
 ```{toctree}

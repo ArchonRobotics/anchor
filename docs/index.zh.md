@@ -69,4 +69,5 @@ Isaac Sim 环境与回放 <isaac_sim2sim.zh>
 数据格式与 API <integration.zh>
 依赖版本 <dependencies.zh>
 诺亦腾 SDK <noitom_sdk.zh>
+参考与引用 <references.zh>
 ```

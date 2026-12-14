@@ -30,3 +30,5 @@ If import fails, check that the SDK is installed in this checkout's `.venv`, its
 ## Continue with PN-Link
 
 Follow [PN-Link teleoperation](pnl.md) to configure Axis Studio, check Avatar calibration and capture the operator profile. BVH broadcast uses **ZXY rotation, displacement enabled and UDP**. The receiver's `--facing-direction Maya` is a separate setting; use the same value for calibration and startup.
+
+For SDK, library and asset licenses, see [References and Citation](references.md).
