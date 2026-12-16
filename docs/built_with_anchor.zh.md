@@ -1,7 +1,5 @@
 # 🌍 使用 Anchor 1 的项目
 
-[English](built_with_anchor.md) · [中文](built_with_anchor.zh.md) · [文档首页](index.zh.md)
-
 | 项目 | 在仿真中如何使用 Anchor 1 |
 | --- | --- |
 | 🤖 [ATLAS](https://atlas-humanoid.github.io/) | 在 Isaac Lab 中对比 Anchor 1 和另外五个跟踪器开柜门、拿苹果的表现。[查看表 6](https://arxiv.org/html/2611.39194v1#A3.T6) |

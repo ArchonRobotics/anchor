@@ -1,7 +1,5 @@
 # 🌍 Built with Anchor 1
 
-[English](built_with_anchor.md) · [中文](built_with_anchor.zh.md) · [Documentation](index.md)
-
 | Project | How it uses Anchor 1 in simulation |
 | --- | --- |
 | 🤖 [ATLAS](https://atlas-humanoid.github.io/) | Evaluates Anchor 1 alongside five other trackers on cabinet opening and apple picking in Isaac Lab. [Table 6](https://arxiv.org/html/2611.39194v1#A3.T6) |
