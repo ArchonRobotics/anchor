@@ -115,14 +115,19 @@ def language_navigation(app, pagename, templatename, context, doctree):
 
     chinese = pagename.endswith(".zh")
     home = "index.zh" if chinese else "index"
+    top_pages = []
     groups = []
     for tree in app.env.get_doctree(home).findall(addnodes.toctree):
         if not tree.get("caption"):
+            # Explicit labels identify top-level links. Skip the unlabeled language root.
+            top_pages.extend({"name": name, "title": title}
+                             for title, name in tree["entries"] if title)
             continue
         pages = []
         for title, name in tree["entries"]:
             pages.append({"name": name, "title": title or name})
         groups.append({"title": tree["caption"], "pages": pages})
+    context["anchor_top_pages"] = top_pages
     context["anchor_navigation"] = groups
     context["anchor_home"] = home
     context["anchor_home_title"] = "文档首页" if chinese else "Documentation home"

@@ -1181,6 +1181,12 @@
     "docs/conf.py": {
       "type": "file"
     },
+    "docs/built_with_anchor.md": {
+      "type": "file"
+    },
+    "docs/built_with_anchor.zh.md": {
+      "type": "file"
+    },
     "docs/configuration.md": {
       "type": "file"
     },
