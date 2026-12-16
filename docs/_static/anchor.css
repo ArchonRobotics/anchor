@@ -311,3 +311,10 @@ html .search-button-field:hover {
 html .bd-header-article .theme-switch-button:is(:hover, :focus-visible) {
   background-color: var(--anchor-hover-bg) !important;
 }
+
+/* Keep the Chinese project title balanced on small screens. */
+@media (max-width: 520px) {
+  .bd-article h1:has(+ p a[href="built_with_anchor.html"]) {
+    text-wrap: balance;
+  }
+}
