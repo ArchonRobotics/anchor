@@ -31,6 +31,13 @@ Read **Getting Started** in order. Pick an input under **User Guide**; each inpu
 ```{toctree}
 :hidden:
 :maxdepth: 1
+
+🌍 Built with Anchor 1 <built_with_anchor>
+```
+
+```{toctree}
+:hidden:
+:maxdepth: 1
 :caption: Getting Started
 
 Overview and Model <overview>

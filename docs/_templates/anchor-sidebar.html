@@ -7,6 +7,9 @@
   <div class="bd-toc-item navbar-nav active">
     <ul class="nav bd-sidenav">
       <li{% if pagename == anchor_home %} class="current active"{% endif %}><a href="{{ pathto(anchor_home) }}">{{ anchor_home_title }}</a></li>
+      {% for page in anchor_top_pages %}
+      <li{% if pagename == page.name %} class="current active"{% endif %}><a href="{{ pathto(page.name) }}"{% if pagename == page.name %} aria-current="page"{% endif %}>{{ page.title }}</a></li>
+      {% endfor %}
     </ul>
     {% for group in anchor_navigation %}
     <p class="caption" role="heading" aria-level="2"><span class="caption-text">{{ group.title }}</span></p>

@@ -35,6 +35,13 @@ orphan: true
 ```{toctree}
 :hidden:
 :maxdepth: 1
+
+🌍 使用 Anchor 1 的项目 <built_with_anchor.zh>
+```
+
+```{toctree}
+:hidden:
+:maxdepth: 1
 :caption: 开始使用
 
 概览与模型 <overview.zh>
