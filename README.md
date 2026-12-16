@@ -53,12 +53,12 @@ See the [paper](https://arxiv.org/abs/2611.00193) for the research and the [docu
 
 ## News
 
-- **[2026/12/16]** [Skydive-Humanoid](https://github.com/ShengqianChen/Skydive-Humanoid) uses Anchor 1 to control a simulated G1 through a browser. [Watch the robot pick up a can and put it in a drawer.](https://shengqianchen.github.io/Skydive-Humanoid/)
-- **[2026/12/15]** [Humanoid-Use Agent](https://github.com/QiuQiuCave/Humanoid-Use-Agent/blob/main/docs/anchor.md) now supports Anchor 1 as an optional whole-body controller for G1 kitchen tasks in MuJoCo.
-- **[2026/12/14]** [EMR](https://github.com/Beat-in-our-hearts/EMR/blob/main/docs/TELEOP.md) adds Anchor 1 support for real-time whole-body teleoperation in MuJoCo, with operator calibration and dexterous hand control.
-- **[2026/12/14]** We’ve released the Anchor 1 deployment code and [model weights](https://huggingface.co/ArchonRobotics/anchor).
-- **[2026/11/29]** [ATLAS](https://atlas-humanoid.github.io/) evaluated six whole-body trackers in Isaac Lab. With Anchor 1, ATLAS opened a cabinet door in 60 of 60 scored attempts and picked up an apple in 18 of 20. [Table 6](https://arxiv.org/html/2611.39194v1#A3.T6)
-- **[2026/10/30]** The [Anchor 1 paper](https://arxiv.org/abs/2611.00193) and [project page](https://www.archon.tech/research/anchor1) are available.
+- 🔥 **[2026/12/16]** [Skydive-Humanoid](https://github.com/ShengqianChen/Skydive-Humanoid) uses Anchor 1 to control a simulated G1 through a browser. [Watch the robot pick up a can and put it in a drawer.](https://shengqianchen.github.io/Skydive-Humanoid/)
+- 🔥 **[2026/12/15]** [Humanoid-Use Agent](https://github.com/QiuQiuCave/Humanoid-Use-Agent/blob/main/docs/anchor.md) now supports Anchor 1 as an optional whole-body controller for G1 kitchen tasks in MuJoCo.
+- 🔥 **[2026/12/14]** [EMR](https://github.com/Beat-in-our-hearts/EMR/blob/main/docs/TELEOP.md) adds Anchor 1 support for real-time whole-body teleoperation in MuJoCo, with operator calibration and dexterous hand control.
+- 🚀 **[2026/12/14]** We’ve released the Anchor 1 deployment code and [model weights](https://huggingface.co/ArchonRobotics/anchor).
+- 🏆 **[2026/11/29]** [ATLAS](https://atlas-humanoid.github.io/) evaluated six whole-body trackers in Isaac Lab. With Anchor 1, ATLAS opened a cabinet door in 60 of 60 scored attempts and picked up an apple in 18 of 20. [Table 6](https://arxiv.org/html/2611.39194v1#A3.T6)
+- 📄 **[2026/10/30]** The [Anchor 1 paper](https://arxiv.org/abs/2611.00193) and [project page](https://www.archon.tech/research/anchor1) are available.
 
 ## Demos
 
