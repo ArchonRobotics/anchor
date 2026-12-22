@@ -203,6 +203,18 @@
     "deploy/config/planner": {
       "type": "directory"
     },
+    "deploy/config/planner/current": {
+      "type": "directory"
+    },
+    "deploy/config/planner/current/README.md": {
+      "type": "file"
+    },
+    "deploy/config/planner/current/locomotion.json": {
+      "type": "file"
+    },
+    "deploy/config/planner/current/tuning.json": {
+      "type": "file"
+    },
     "deploy/config/planner/v52_compact_inplace_turn.json": {
       "type": "file"
     },
@@ -566,13 +578,13 @@
     "deploy/src/g1/g1_deploy_onnx_ref/include/planner_foot_separation.hpp": {
       "type": "file"
     },
+    "deploy/src/g1/g1_deploy_onnx_ref/include/planner_idle_hold.hpp": {
+      "type": "file"
+    },
     "deploy/src/g1/g1_deploy_onnx_ref/include/planner_progress_retiming.hpp": {
       "type": "file"
     },
     "deploy/src/g1/g1_deploy_onnx_ref/include/planner_reference_cycle.hpp": {
-      "type": "file"
-    },
-    "deploy/src/g1/g1_deploy_onnx_ref/include/planner_sonic_root_spring.hpp": {
       "type": "file"
     },
     "deploy/src/g1/g1_deploy_onnx_ref/include/planner_speed_scurve.hpp": {
@@ -672,6 +684,9 @@
       "type": "file"
     },
     "deploy/src/g1/g1_deploy_onnx_ref/tests/test_motor_command_safety.cpp": {
+      "type": "file"
+    },
+    "deploy/src/g1/g1_deploy_onnx_ref/tests/test_planner_idle_hold.cpp": {
       "type": "file"
     },
     "deploy/src/g1/g1_deploy_onnx_ref/tests/test_planner_keys.cpp": {
@@ -1178,13 +1193,13 @@
     "docs/_templates/anchor-sidebar.html": {
       "type": "file"
     },
-    "docs/conf.py": {
-      "type": "file"
-    },
     "docs/built_with_anchor.md": {
       "type": "file"
     },
     "docs/built_with_anchor.zh.md": {
+      "type": "file"
+    },
+    "docs/conf.py": {
       "type": "file"
     },
     "docs/configuration.md": {
@@ -1688,6 +1703,9 @@
     "scripts/prepare_pico.py": {
       "type": "file"
     },
+    "scripts/prepare_planner_profile.py": {
+      "type": "file"
+    },
     "scripts/real": {
       "type": "directory"
     },
@@ -1842,6 +1860,9 @@
       "type": "file"
     },
     "tests/test_prepare_lerobot.py": {
+      "type": "file"
+    },
+    "tests/test_prepare_planner_profile.py": {
       "type": "file"
     },
     "tests/test_public_package.py": {

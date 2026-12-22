@@ -68,3 +68,11 @@ foreach(planner_case reference_cycle translation_cycle translation_input turn_re
   target_compile_options(anchor_planner_${planner_case}_test PRIVATE -UNDEBUG -fno-fast-math)
   add_test(NAME anchor_planner_${planner_case} COMMAND anchor_planner_${planner_case}_test)
 endforeach()
+
+add_executable(anchor_planner_idle_hold_test ${ANCHOR_CORE}/tests/test_planner_idle_hold.cpp
+    ${ANCHOR_CORE}/src/fk.cpp ${ANCHOR_CORE}/src/sparse_observation.cpp)
+target_include_directories(anchor_planner_idle_hold_test PRIVATE ${ANCHOR_CORE}/include)
+target_link_libraries(anchor_planner_idle_hold_test PRIVATE Eigen3::Eigen)
+target_compile_options(anchor_planner_idle_hold_test PRIVATE -UNDEBUG -fno-fast-math)
+add_test(NAME anchor_planner_idle_hold_test COMMAND anchor_planner_idle_hold_test
+    "${PROJECT_SOURCE_DIR}/../policy/anchor_1_release_v0/g1_29dof_validated_v1.xml")

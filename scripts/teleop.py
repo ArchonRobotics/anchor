@@ -325,6 +325,12 @@ def validate_start(args):
     policy = resolve_policy(args.checkpoint, args.obs_config, args.obs_architecture, args.error_source, ROOT)
     args.checkpoint, args.obs_config = policy["checkpoint"], policy["config"]
     args.obs_architecture, args.error_source = policy["architecture"], policy["error_source"] or None
+    if args.controller_mode in {"planner", "hybrid"}:
+        tuning = json.loads(Path(str(args.planner_file) + ".tuning.json").read_text())
+        if (tuning.get("idle_stand_hold", False) or tuning.get("heading_lead_bleed", False)) and (
+                args.obs_architecture != "feedback" or args.error_source != "reference" or
+                args.sparse_reference_frame != "relocate"):
+            raise ValueError("Planner idle stand/heading bleed requires feedback reference + relocate")
     args.feedback_decoder_recipe = resolve_policy_recipe(policy, args.feedback_decoder_recipe)
     if not math.isfinite(args.episode_seconds) or args.episode_seconds < .02:
         raise ValueError("--episode-seconds must be finite and at least 0.02")

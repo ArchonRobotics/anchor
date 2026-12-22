@@ -6,6 +6,11 @@
 
 Planner generates reference motions from gait and direction commands, and `anchor_1_release_v0` tracks them. No headset or operator calibration is needed.
 
+An opt-in simulation candidate adds stable idle hold, compact in-place turns and
+spring-free reference processing. See the [current profile guide](../deploy/config/planner/current/README.md).
+It uses the public policy with `reference + relocate`; existing entry points keep
+the released profile unless another planner path is selected.
+
 ## Model preparation
 
 Complete [Installation](installation.md) and [Download resources](resources.md). Confirm that the following paths exist under the repository root:

@@ -13,6 +13,9 @@
 struct PlannerTuning {
   double replan_interval_s = 1.;
   int blend_frames = 8;
+  bool idle_stand_hold = false;
+  bool heading_lead_bleed = false;
+  bool command_yaw_limits = false; // Opt in to bounded input; legacy public profiles keep stick parity.
   int idle_blend_frames = 0; // 0 uses blend_frames; otherwise IDLE transitions only.
   int look_ahead_frames = 2;
   std::string blend_curve = "linear";
@@ -32,6 +35,8 @@ struct PlannerTuning {
       {"look_ahead_frames",look_ahead_frames},{"blend_curve",blend_curve},{"interpolation",interpolation},
       {"command_acceleration_mps2",command_acceleration_mps2},{"ramp_voluntary_stop",ramp_voluntary_stop},
       {"keyboard_latched",keyboard_latched},
+      {"idle_stand_hold",idle_stand_hold},{"heading_lead_bleed",heading_lead_bleed},
+      {"command_yaw_limits",command_yaw_limits},
       {"command_yaw_rate_rad_s",command_yaw_rate_rad_s},
       {"command_inplace_yaw_rate_rad_s",command_inplace_yaw_rate_rad_s},
       {"command_yaw_acceleration_rad_s2",command_yaw_acceleration_rad_s2},
@@ -59,6 +64,9 @@ struct PlannerTuning {
     result.command_acceleration_mps2=j.value("command_acceleration_mps2",result.command_acceleration_mps2);
     result.ramp_voluntary_stop=j.value("ramp_voluntary_stop",result.ramp_voluntary_stop);
     result.keyboard_latched=j.value("keyboard_latched",result.keyboard_latched);
+    result.idle_stand_hold=j.value("idle_stand_hold",result.idle_stand_hold);
+    result.heading_lead_bleed=j.value("heading_lead_bleed",result.heading_lead_bleed);
+    result.command_yaw_limits=j.value("command_yaw_limits",result.command_yaw_limits);
     result.command_yaw_rate_rad_s=j.value("command_yaw_rate_rad_s",result.command_yaw_rate_rad_s);
     result.command_inplace_yaw_rate_rad_s=j.value("command_inplace_yaw_rate_rad_s",result.command_inplace_yaw_rate_rad_s);
     result.command_yaw_acceleration_rad_s2=j.value("command_yaw_acceleration_rad_s2",result.command_yaw_acceleration_rad_s2);

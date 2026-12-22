@@ -7,9 +7,12 @@
 #include <thread>
 
 int main() {
+ for(bool bounded:{false,true}) {
   const auto address = "ipc:///tmp/anchor-planner-test-" + std::to_string(getpid());
   {
-    ManagedPlannerInput input(address);
+    PlannerTuning tuning; tuning.command_yaw_limits=bounded;
+    tuning.command_yaw_rate_rad_s=.2; tuning.command_inplace_yaw_rate_rad_s=.6;
+    ManagedPlannerInput input(address,tuning);
     MotionDataReader reader;
     auto standing = std::make_shared<MotionSequence>();
     standing->name = "stand";
@@ -124,4 +127,5 @@ int main() {
     assert(op.stop && !planner.enabled); // STOP is latched.
   }
   std::filesystem::remove(address.substr(6));
+ }
 }

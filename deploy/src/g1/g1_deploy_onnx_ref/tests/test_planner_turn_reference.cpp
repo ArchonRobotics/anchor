@@ -66,6 +66,11 @@ int main() {
   nlohmann::json arm_settings={{"turning_arm_reference",{
       {"blend_s",.6},{"joint_angles_rad",std::vector<float>(14,.35f)}}}};
   arms.Configure(arm_settings);
+  assert(arms.Applies(0,.2) && !arms.Applies(1,0.));
+  arm_settings["turning_arm_reference"]["during_locomotion"]=true;
+  arms.Configure(arm_settings);
+  for(int mode:{0,1,2})assert(arms.Applies(mode,0.));
+  assert(!arms.Applies(3,.2));
   for(double t:{0.,.1,.3,.6,1.}) {
     output=original;arms.Guide(output.data(),context.data(),t);
     for(int j=0;j<22;++j)assert(output[j]==original[j]);

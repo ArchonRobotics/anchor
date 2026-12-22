@@ -92,18 +92,11 @@ int main(){J clip;clip["nominal_speed_mps"]=.3;clip["qpos_xyzw"]=J::array();for(
  for(int j=0;j<36;++j){assert(std::abs(p0[j]-p2[j])<2e-6);assert(std::abs((p1[j]-p0[j])-(p3[j]-p2[j]))<2e-6);}
  fast_entry.Reset();fast_entry.Prepare({.5,0},0,offset.data(),{0,0},true);fast_entry.Condition(p0.data(),0);
  for(int j=0;j<36;++j)assert(std::abs(p0[j]-offset[j])<2e-6);
- // Critical spring: closed-form speed integral and continuity on retargeting.
- auto spring=fast_only;spring["lateral_reference_cycles"]["fast_speed_spring_damping"]=5*std::log(2.);
- // Remove oscillatory root offset to compare against the analytic integral.
- for(auto& pose:spring["lateral_reference_cycles"]["forward"]["qpos_xyzw"])pose[0]=0.;
- for(auto& pose:spring["lateral_reference_cycles"]["slow_forward"]["qpos_xyzw"])pose[0]=0.;
- anchor::PlannerTranslationCycle spring_entry;spring_entry.Configure(spring);
- spring_entry.Prepare({.5,0},0,ctx.data(),{0,0},true);
- const double y=2.5*std::log(2.);double previous=0;
- for(double t=.1;t<4;t+=.1){spring_entry.Condition(p0.data(),t);const double expected=.5*t-.5*(1-std::exp(-y*t))/y-.5*(1-(1+y*t)*std::exp(-y*t))/y;assert(std::abs(p0[0]-expected)<2e-6);assert(p0[0]>=previous);previous=p0[0];}
- spring_entry.Advance(.2);spring_entry.Condition(p0.data(),0);spring_entry.Condition(p1.data(),.0001);
- spring_entry.Prepare({.45,0},0,ctx.data(),{0,0},true);spring_entry.Condition(p2.data(),0);spring_entry.Condition(p3.data(),.0001);
- for(int j=0;j<36;++j){assert(std::abs(p0[j]-p2[j])<2e-6);assert(std::abs((p1[j]-p0[j])-(p3[j]-p2[j]))<2e-6);}
+ // Retired experimental filters must fail explicitly.
+ for(const char* key:{"fast_speed_spring_damping","command_spring_damping"}) {
+  auto retired=fast_only;retired["lateral_reference_cycles"][key]=12.;
+  threw=false;try{anchor::PlannerTranslationCycle test;test.Configure(retired);}catch(const std::runtime_error&){threw=true;}assert(threw);
+ }
  // A delayed planner callback advances by delivered policy ticks only.
  anchor::PlannerTranslationCycle tick_clock,direct_clock;tick_clock.Configure(full);direct_clock.Configure(full);
  tick_clock.Prepare({.3,0},0,ctx.data(),{0,0},true);direct_clock.Prepare({.3,0},0,ctx.data(),{0,0},true);
@@ -149,16 +142,6 @@ int main(){J clip;clip["nominal_speed_mps"]=.3;clip["qpos_xyzw"]=J::array();for(
    auto mid=smooth.Sample(t+1./60.),end=smooth.Sample(t+1./30.);
    for(int j:{0,7,8})assert(mid[j]>=std::min(m[j],end[j])-1e-6 && mid[j]<=std::max(m[j],end[j])+1e-6);
  }
- // The all-speed command spring retains acceleration when a command crosses
- // the old 0.4 m/s threshold. Unchanged commands/replans retain their curve.
- auto allspring=adaptive;allspring["lateral_reference_cycles"]["command_spring_damping"]=12.;
- anchor::PlannerTranslationCycle spring_all;spring_all.Configure(allspring);
- spring_all.Prepare({.3,0},0,ctx.data(),{0,0},true);spring_all.Advance(.2);
- spring_all.Condition(p0.data(),0);spring_all.Condition(p1.data(),.0001);
- spring_all.Prepare({.5,0},0,ctx.data(),{0,0},true);spring_all.Condition(p2.data(),0);spring_all.Condition(p3.data(),.0001);
- for(int j=0;j<36;++j){assert(std::abs(p0[j]-p2[j])<2e-6);assert(std::abs((p1[j]-p0[j])-(p3[j]-p2[j]))<2e-6);}
- spring_all.Condition(future.data(),.6);spring_all.Advance(.1);spring_all.Prepare({.5,0},0,bogus.data(),{0,0},true);spring_all.Condition(p0.data(),.5);
- for(int j=0;j<36;++j)assert(std::abs(future[j]-p0[j])<2e-6);
  // Finite-duration speed shaping: retarget v/a/j rather than restarting the
  // curve. Check derivatives independently with differences and integration.
  anchor::PlannerSpeedSCurve sc;
@@ -188,5 +171,5 @@ int main(){J clip;clip["nominal_speed_mps"]=.3;clip["qpos_xyzw"]=J::array();for(
  anchor::PlannerTranslationCycle lateral_old,lateral_new;lateral_old.Configure(adaptive);lateral_new.Configure(quintic);
  for(auto* c:{&lateral_old,&lateral_new})c->Prepare({0,.3},0,ctx.data(),{0,0},true);
  for(double t=0;t<2;t+=.01){lateral_old.Condition(p0.data(),t);lateral_new.Condition(p1.data(),t);for(int j=0;j<36;++j)assert(p0[j]==p1[j]);}
- std::cout<<"PASS context, phase/replan/speed continuity, persistent guidance, periodic cubic, S-curve, spring integral, delivered-tick clock, fallback and bounds\n";
+ std::cout<<"PASS context, phase/replan/speed continuity, persistent guidance, periodic cubic, S-curve, retired spring rejection, delivered-tick clock, fallback and bounds\n";
 }

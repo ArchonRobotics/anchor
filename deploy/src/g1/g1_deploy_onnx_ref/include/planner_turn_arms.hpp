@@ -13,9 +13,10 @@ namespace anchor {
 class PlannerTurnArms {
  public:
   void Configure(const nlohmann::json& settings) {
-    enabled_=false;
+    enabled_=false; locomotion_=false;
     if(!settings.contains("turning_arm_reference"))return;
     const auto& c=settings.at("turning_arm_reference");
+    locomotion_=c.value("during_locomotion",false);
     blend_s_=c.at("blend_s").get<double>();
     const auto& angles=c.at("joint_angles_rad");
     if(!std::isfinite(blend_s_) || blend_s_<.3 || blend_s_>2. ||
@@ -28,6 +29,9 @@ class PlannerTurnArms {
     }
     enabled_=true;
   }
+  bool Applies(int mode,double turn_rate) const {
+    return enabled_ && mode>=0 && mode<=2 && (locomotion_ || turn_rate!=0.);
+  }
   void Guide(float* output,const float* context,double future) const {
     if(!enabled_)return;
     const double u=std::clamp(future/blend_s_,0.,1.);
@@ -38,7 +42,7 @@ class PlannerTurnArms {
       output[22+j]=context[22+j]+w*(target_[j]-context[22+j]);
   }
  private:
-  bool enabled_=false;
+  bool enabled_=false,locomotion_=false;
   double blend_s_=.6;
   std::array<float,14> target_{};
 };

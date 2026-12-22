@@ -65,6 +65,33 @@ int main() {
     Near(measured.Rate(),sign*.8);
   }
 
+  // The current profile bounds both keyboard and axis input while keeping
+  // the public mapping. Compare to an independent acceleration integral.
+  PlannerTuning bounded;
+  bounded.command_yaw_limits=true;
+  bounded.command_yaw_rate_rad_s=.2;
+  bounded.command_inplace_yaw_rate_rad_s=.6;
+  for(double sign:{-1.,1.}) for(bool moving:{false,true}) {
+    PlannerKeys keys,axes; keys.Configure(bounded); axes.Configure(bounded);
+    const char key=moving?(sign>0?',':'.'):(sign>0?'q':'e');
+    keys.Feed(std::string(1,key),0.);axes.FeedAxes(0.,moving?1.:0.,-sign,1,0.);
+    double expected=0.,rate=0.;
+    for(int tick=1;tick<=200;++tick) {
+      const double next=std::min(moving?.2:.6,rate+.5*.01);
+      expected+=sign*(rate+next)*.005;rate=next;
+      keys.Feed(std::string(1,key),tick*.01);
+      axes.FeedAxes(0.,moving?1.:0.,-sign,1,tick*.01);
+      Near(Delta(keys.yaw,expected),0.);Near(Delta(axes.yaw,expected),0.);
+    }
+    const double yaw=keys.yaw;
+    keys.Feed("",2.51);Near(keys.yaw,yaw);
+    keys.Feed("r",2.52);Near(keys.yaw,yaw);
+    axes.FeedAxes(0.,0.,0.,0,2.01);Near(Delta(axes.yaw,expected),0.);
+    keys.Reset();keys.Feed("q",0.);keys.Feed("q",.01);
+    Near(keys.yaw,.000025);
+    keys.Feed("q",1.);Near(keys.yaw,.000025); // No stalled-clock catch-up.
+  }
+
   // Q/E are pure rotation immediately after any translation, including a
   // combined terminal batch; no 500ms carry-over from the old direction.
   for(char move : std::string("wWasSdD,.")) for(char turn : std::string("qQeE")) {

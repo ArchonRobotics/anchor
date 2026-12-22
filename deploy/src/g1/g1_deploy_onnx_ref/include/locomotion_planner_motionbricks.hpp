@@ -67,8 +67,6 @@ class LocomotionPlannerMotionBricks : public LocomotionPlannerBase {
     anchor::PlannerTurnArms turn_arms_;
     anchor::PlannerReferenceCycle turn_cycle_;
     anchor::PlannerTranslationCycle translation_cycle_;
-    bool sonic_root_spring_enabled_ = false;
-    double sonic_root_speed_scale_ = 2.;
 
     static void SymmetrizeStandingPose(float* q) {
       // Hardware joint order. Sagittal reflection reverses roll/yaw axes,
@@ -223,15 +221,8 @@ class LocomotionPlannerMotionBricks : public LocomotionPlannerBase {
         turn_cycle_.Configure(settings);
         turn_arms_.Configure(settings);
         translation_cycle_.Configure(settings);
-        if(settings.contains("sonic_root_spring")) {
-          const auto& spring=settings.at("sonic_root_spring");
-          sonic_root_spring_enabled_=spring.value("enabled",false);
-          sonic_root_speed_scale_=spring.value("speed_scale",2.);
-          if(!std::isfinite(sonic_root_speed_scale_) || sonic_root_speed_scale_<.5 || sonic_root_speed_scale_>2.5)
-            throw std::runtime_error("Invalid SONIC root spring speed scale");
-          std::cout << "[MotionBricks SONIC root spring] enabled=" << sonic_root_spring_enabled_
-                    << " speed_scale=" << sonic_root_speed_scale_ << " target_and_output=1 phase_from_root=1" << std::endl;
-        }
+        if(settings.contains("sonic_root_spring") && settings.at("sonic_root_spring").value("enabled",false))
+          throw std::runtime_error("SONIC root spring was removed; use the current planner profile");
         turning_reference_ = settings.value("turning_reference", false);
         turning_free_pose_ = settings.value("turning_free_pose", false);
         turning_inplace_ = settings.value("turning_inplace", true);
@@ -371,17 +362,7 @@ class LocomotionPlannerMotionBricks : public LocomotionPlannerBase {
         weights[0] = 0;
       }
       const bool cycle_active=turn_cycle_.Prepare(speed<1e-6f?turn_rate:0.f,last);
-      // Optional fore/aft/translation experiment. Existing dedicated turn
-      // cycles retain their own trajectories. STOP/PAUSE remain control actions.
-      const bool sonic_active=sonic_root_spring_enabled_ && turn_rate==0.f && !cycle_active;
-      anchor::PlannerSonicRootSpring sonic_path;
-      if(sonic_active) {
-        const double previous_yaw=anchor::PlannerSonicRootSpring::Yaw(ReadQuat(input_context_.data()+72).cast<double>());
-        const double yaw_rate=std::remainder(double(yaw)-previous_yaw,2*M_PI)*30.;
-        sonic_path.SetState(start.head<2>().cast<double>(),initial_velocity.head<2>().cast<double>(),
-                            yaw,yaw_rate,velocity.head<2>().cast<double>(),desired_yaw,sonic_root_speed_scale_);
-      }
-      const bool translation_active=translation_cycle_.Prepare(velocity.head<2>().cast<double>(),desired_yaw,last,initial_velocity.head<2>().cast<double>(),turn_rate==0.f,sonic_active?&sonic_path:nullptr);
+      const bool translation_active=translation_cycle_.Prepare(velocity.head<2>().cast<double>(),desired_yaw,last,initial_velocity.head<2>().cast<double>(),turn_rate==0.f);
       constexpr float horizon = 33.f / 30.f; // 10 tokens, remove 3 frames at each end.
       for (int f = 0; f < 4; ++f) {
         float* p = target_.data() + 36 * f;
@@ -424,7 +405,7 @@ class LocomotionPlannerMotionBricks : public LocomotionPlannerBase {
         }
         if(cycle_active) {turn_cycle_.TiltTarget(p,horizon+f/30.f);turn_cycle_.RootTarget(p,horizon+f/30.f);}
         if(translation_active)translation_cycle_.Condition(p,horizon+f/30.f);
-        if(sonic_active)sonic_path.Apply(p,horizon+f/30.f,false);
+        if(turn_arms_.Applies(mode_,turn_rate))turn_arms_.Guide(p,last,horizon+f/30.f);
       }
       if (turning_reference_) {
         std::cout << "[MotionBricks turning] rate=" << turn_rate
@@ -517,7 +498,7 @@ class LocomotionPlannerMotionBricks : public LocomotionPlannerBase {
         turn_cycle_.RootGuide(output_.data()+36*(f+3),f/30.);
       }
       if(translation_active)for(int f=0;f<valid_frames_;++f)translation_cycle_.Guide(output_.data()+36*(f+3),f/30.);
-      if(turn_rate!=0.f)for(int f=0;f<valid_frames_;++f)
+      if(turn_arms_.Applies(mode_,turn_rate))for(int f=0;f<valid_frames_;++f)
         turn_arms_.Guide(output_.data()+36*(f+3),context_last.data(),f/30.);
       if (retime_lateral && !translation_active) {
         const float initial_speed=initial_velocity.head<2>().dot(velocity.head<2>()/speed);
@@ -526,10 +507,6 @@ class LocomotionPlannerMotionBricks : public LocomotionPlannerBase {
         std::cout << "[MotionBricks progress] applied=" << applied
                   << " initial_speed=" << initial_speed << " command=" << speed << std::endl;
       }
-      // Apply AFTER endpoint correction and cycle guidance: both the model's
-      // target and the actually delivered planar root follow the same spring.
-      if(sonic_active)for(int f=0;f<valid_frames_;++f)
-        sonic_path.Apply(output_.data()+36*(f+3),f/30.,true);
       // The deploy base timestamps output at the FIRST context frame. Keep its
       // first three frames, then append the corrected motion starting at frame 3.
       std::copy_n(context_.data(), 108, output_.data());

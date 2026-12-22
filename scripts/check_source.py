@@ -27,7 +27,7 @@ def main():
              "test_docs_site", "test_fetch_resources", "test_download_resources", "test_release_launchers", "test_public_package", "test_clean_install", "test_optional_noitom",
              "test_deploy_launcher", "test_control_client", "test_compare_deploy_inference",
              "test_replay_deploy_capture", "test_robot_setup", "test_teleop", "test_offline_library",
-             "test_planner_preparation", "test_model_runtime_defaults", "test_feedback_recipe_v6", "test_feedback_recipe_v7", "test_require_cuda_graph",
+             "test_planner_preparation", "test_prepare_planner_profile", "test_model_runtime_defaults", "test_feedback_recipe_v6", "test_feedback_recipe_v7", "test_require_cuda_graph",
              "test_deploy_policy.SelectionTests.test_unsupported_contract_is_rejected_by_all_python_entrypoints",
              "test_deploy_policy.SelectionTests.test_default_feedback_and_architecture_mismatch"]
     # These installed-runtime cases live in the complete PC test group. Keep the

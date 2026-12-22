@@ -14,6 +14,7 @@ class ManagedPlannerInput : public InputInterface {
  public:
   explicit ManagedPlannerInput(std::string bind, const PlannerTuning& tuning = PlannerTuning{}) : bind_(std::move(bind)) {
     command_.Configure(tuning);
+    tuning_=tuning;
     flags_ = fcntl(STDIN_FILENO, F_GETFL);
     if (flags_ >= 0) fcntl(STDIN_FILENO, F_SETFL, flags_ | O_NONBLOCK);
     terminal_ = tcgetattr(STDIN_FILENO, &saved_) == 0;
@@ -87,6 +88,7 @@ class ManagedPlannerInput : public InputInterface {
         // The first START prepares standing, as in teleop; a later START runs the source.
         prepare_only_ = phase != anchor::ControlPhase::Policy;
         command_.Reset();
+        remote_yaw_.Reset(); remote_time_=now;
         yaw_ = 0.; speed_ = .3; mode_ = 1; direction_ = {0., 0., 0.};
         remote_mode_ = remote_edges_.start;
         remote_neutral_ = false;
@@ -121,6 +123,7 @@ class ManagedPlannerInput : public InputInterface {
         mode_ = command_.mode;
       } else {
         command_.Reset();
+        remote_yaw_.Reset(); remote_time_=now;
         direction_ = {0., 0., 0.};
       }
       if (enable && remote_mode_ && remote_valid_) {
@@ -130,7 +133,15 @@ class ManagedPlannerInput : public InputInterface {
         if (neutral) remote_neutral_ = true;
         direction_ = {0., 0., 0.};
         if (remote_neutral_) {
-          if (std::abs(axes_[1]) > .05 || std::abs(axes_[2]) > .05) yaw_ -= .02 * axes_[1];
+          if(tuning_.command_yaw_limits) {
+            const double dt=now-remote_time_;
+            const bool moving=raw_axes_[0]!=0. || raw_axes_[3]!=0.;
+            const double limit=!moving && tuning_.command_inplace_yaw_rate_rad_s>0.
+                ? tuning_.command_inplace_yaw_rate_rad_s : tuning_.command_yaw_rate_rad_s;
+            if(dt>0. && dt<=.05)
+              yaw_+=remote_yaw_.Step(keys_.find_first_of("rR` ")!=std::string::npos?0.:-raw_axes_[1],dt,limit,tuning_.command_yaw_acceleration_rad_s2);
+            else remote_yaw_.Reset();
+          } else if (std::abs(axes_[1]) > .05 || std::abs(axes_[2]) > .05) yaw_ -= .02 * axes_[1];
           if (raw_axes_[0] != 0. || raw_axes_[3] != 0.) {
             const double bin = M_PI / 4.;
             const double angle = std::round(std::atan2(axes_[3], axes_[0]) / bin) * bin - M_PI / 2. + yaw_;
@@ -139,6 +150,7 @@ class ManagedPlannerInput : public InputInterface {
         }
         if (keys_.find_first_of("rR` ") != std::string::npos) direction_ = {0., 0., 0.};
       }
+      remote_time_=now;
       const bool moving = direction_[0] != 0 || direction_[1] != 0;
       movement.SetData(MovementState(moving ? mode_ : 0, direction_,
           {std::cos(yaw_), std::sin(yaw_), 0.}, moving ? speed_ : -1., -1.));
@@ -152,6 +164,9 @@ class ManagedPlannerInput : public InputInterface {
   }
  private:
   PlannerKeys command_;
+  PlannerTuning tuning_;
+  PlannerYawCommand remote_yaw_;
+  double remote_time_=0.;
   std::string bind_, keys_;
   std::unique_ptr<anchor::ControlServer> server_;
   std::optional<bool> permitted_;

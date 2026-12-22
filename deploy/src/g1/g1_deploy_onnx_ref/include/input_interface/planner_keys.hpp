@@ -9,15 +9,15 @@
 
 class PlannerKeys {
  public:
-  void Configure(const PlannerTuning&) {
-    // Managed inputs use the field-tested Unitree stick mapping. Legacy
-    // command_yaw_* tuning no longer gives keyboards/Pico a different gain.
+  void Configure(const PlannerTuning& tuning) {
+    tuning_=tuning;
     Reset();
   }
   void Reset() {
     mode=1; speed=.3; yaw=0.; last_move=-1.; direction={0.,0.,0.};
     speed_index_=0; local_direction_={0.,0.}; last_turn_=-1.; turn_=0.; last_time_=-1.;
     yaw_command_.Reset();
+    bounded_yaw_.Reset();
     translation_command_.Reset();
   }
   void Feed(const std::string& keys, double now) {
@@ -44,7 +44,7 @@ class PlannerKeys {
     const double turn=now-last_turn_<=.5 && !stop ? turn_ : 0.;
     // Explicit cancel and the keyboard lease expire without a filtered tail.
     if(turn==0.) yaw_command_.Reset();
-    yaw=std::remainder(yaw+yaw_command_.Step(turn,dt),2*M_PI);
+    yaw=std::remainder(yaw+Turn(turn,dt,local_direction_[0]!=0. || local_direction_[1]!=0.),2*M_PI);
     const double c=std::cos(yaw),s=std::sin(yaw);
     direction={c*local_direction_[0]-s*local_direction_[1],s*local_direction_[0]+c*local_direction_[1],0.};
     speed=mode==1 ? kSpeeds[speed_index_] : .5;
@@ -58,7 +58,7 @@ class PlannerKeys {
     const bool moving=gait!=0 && norm>.1;
     const double desired_turn=gait? -turn:0.;
     if(gait==0) yaw_command_.Reset();
-    yaw=std::remainder(yaw+yaw_command_.Step(desired_turn,dt),2*M_PI);
+    yaw=std::remainder(yaw+Turn(desired_turn,dt,moving),2*M_PI);
     const double c=std::cos(yaw),s=std::sin(yaw);
     direction=moving?std::array<double,3>{(c*forward+s*lateral)/norm,(s*forward-c*lateral)/norm,0.}:std::array<double,3>{};
     if(pico_translation && gait!=0) {
@@ -76,6 +76,15 @@ class PlannerKeys {
   const char* TranslationPhase() const { return translation_command_.Phase(); }
   std::array<double,3> direction{0.,0.,0.};
  private:
+  double Turn(double intent,double dt,bool moving) {
+    if(!tuning_.command_yaw_limits) return yaw_command_.Step(intent,dt);
+    if(!std::isfinite(dt) || dt<=0. || dt>.05) { bounded_yaw_.Reset(); return 0.; }
+    const double limit=!moving && tuning_.command_inplace_yaw_rate_rad_s>0.
+        ? tuning_.command_inplace_yaw_rate_rad_s : tuning_.command_yaw_rate_rad_s;
+    return bounded_yaw_.Step(std::abs(intent)<.05?0.:intent,dt,limit,tuning_.command_yaw_acceleration_rad_s2);
+  }
+  PlannerTuning tuning_;
+  PlannerYawCommand bounded_yaw_;
   static constexpr double kSpeeds[3]={.3,.4,.5};
   int speed_index_=0;
   double last_time_=-1.,last_turn_=-1.,turn_=0.;

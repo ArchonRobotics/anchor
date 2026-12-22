@@ -160,7 +160,7 @@ class TeleopTests(unittest.TestCase):
 
     def test_planner_rollout_rejects_unsupported_speed_before_starting(self):
         from scripts import verify_planner_sim
-        for speed in ("nan", "inf", "0.1", "0.25", "0.9"):
+        for speed in ("nan", "inf", "0.1", "0.2", "0.25", "0.6", "0.9"):
             with self.subTest(speed=speed), patch.object(subprocess, "Popen") as spawn, redirect_stderr(io.StringIO()):
                 with self.assertRaises(SystemExit):
                     verify_planner_sim.main(["--simulator", "mujoco", "--planner-file", "unused.onnx",
@@ -448,7 +448,7 @@ with teleop.session_lock(".lock"):
         args.validate_only = True
         args.planner_file = self.directory / "planner.onnx"
         for suffix in ("", ".targets.npy", ".locomotion.json", ".tuning.json"):
-            Path(str(args.planner_file)+suffix).write_text("fixture")
+            Path(str(args.planner_file)+suffix).write_text("{}")
         mapper = Mock()
         mapper.HumanToHPrimeMapper.from_json.side_effect = FileNotFoundError("profile absent")
         with patch.dict("sys.modules", {"deploy.utils.teleop.sparse_human": mapper}):
@@ -719,7 +719,7 @@ with teleop.session_lock(".lock"):
         args.controller_mode = "planner"
         args.planner_file = self.directory / "planner.onnx"
         for suffix in ("", ".targets.npy", ".locomotion.json", ".tuning.json"):
-            Path(str(args.planner_file) + suffix).touch()
+            Path(str(args.planner_file) + suffix).write_text("{}")
         self.assertFalse(args.scaler_config.exists())
         teleop.validate_start(args)
         Path(str(args.planner_file) + ".targets.npy").unlink()
@@ -732,6 +732,21 @@ with teleop.session_lock(".lock"):
         args.interface = "robot-test-interface"
         with patch.object(teleop.socket, "if_nameindex", return_value=[(7, args.interface)]):
             teleop.validate_start(args)
+
+    def test_planner_hold_rejects_incompatible_frames_before_launch(self):
+        args = self.supervisor(mode="sim", error_source="reference").args
+        args.interface, args.controller_mode = None, "planner"
+        args.planner_file = self.directory / "planner.onnx"
+        for suffix in ("", ".targets.npy", ".locomotion.json", ".tuning.json"):
+            Path(str(args.planner_file) + suffix).write_text("{}")
+        Path(str(args.planner_file) + ".tuning.json").write_text('{"idle_stand_hold": true}')
+        for frame, feedback in (("global", "reference"), ("relocate", "reconstructed")):
+            args.sparse_reference_frame, args.error_source = frame, feedback
+            policy = dict(checkpoint=Path("model"), config=Path("obs.yaml"),
+                          architecture="feedback", error_source=feedback)
+            with patch.object(teleop, "resolve_policy", return_value=policy):
+                with self.assertRaisesRegex(ValueError, "reference \+ relocate"):
+                    teleop.validate_start(args)
 
     def test_offline_validates_motion_before_launch_and_needs_no_pico(self):
         import numpy as np

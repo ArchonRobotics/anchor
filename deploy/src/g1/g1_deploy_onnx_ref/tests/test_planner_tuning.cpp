@@ -63,7 +63,7 @@ int main() {
   const auto path=std::filesystem::temp_directory_path()/ ("anchor-tuning-"+std::to_string(getpid())+".json");
   for (const auto& j : {nlohmann::json{{"blend_frames",1.5}}, {{"replan_interval_s",.25}},
                        {{"look_ahead_frames",-1}}, {{"blend_curve","bad"}}, {{"typo",1}},
-                       {{"ramp_voluntary_stop",1}}, {{"keyboard_latched",1}}, {{"noncross_pairwise",1}}, {{"command_acceleration_mps2",.24}}, {{"idle_blend_frames",31}},
+                       {{"idle_stand_hold",1}}, {{"heading_lead_bleed",1}}, {{"command_yaw_limits",1}}, {{"ramp_voluntary_stop",1}}, {{"keyboard_latched",1}}, {{"noncross_pairwise",1}}, {{"command_acceleration_mps2",.24}}, {{"idle_blend_frames",31}},
                        {{"idle_blend_frames",1.5}}, {{"idle_foot_max_correction_m",.01}},
                        {{"idle_foot_max_correction_m",.16}}, {{"command_yaw_rate_rad_s",0.}},
                        {{"command_inplace_yaw_rate_rad_s",-.1}}, {{"command_inplace_yaw_rate_rad_s",.09}},
@@ -73,6 +73,7 @@ int main() {
     try { PlannerTuning::Load(path.string()); } catch (const std::exception&) {rejected=true;}
     assert(rejected);
   }
+  p.idle_stand_hold=true; p.heading_lead_bleed=true; p.command_yaw_limits=true;
   std::ofstream(path)<<p.Json().dump();
   assert(PlannerTuning::Load(path.string()).Json()==p.Json());
   for (double acceleration : {.25, .5, 1., 3.}) {

@@ -117,6 +117,7 @@
 #include "../include/math_utils.hpp"
 #include "../include/fk.hpp"
 #include "../include/sparse_observation.hpp"
+#include "../include/planner_idle_hold.hpp"
 
 // Observation configuration
 #include "../include/observation_config.hpp"
@@ -272,6 +273,11 @@ class G1Deploy {
     PlannerTuning planner_tuning_;
     SparseHumanWindow sparse_planner_window_;
     bool sparse_planner_active_ = false;
+    PlannerStandMeasurement planner_stand_measurement_;
+    PlannerIdleHold planner_idle_hold_;
+    PlannerHeadingLead planner_heading_lead_;
+    SparseHumanWindow planner_canonical_stand_;
+    std::array<double,3> planner_idle_previous_facing_ = {1.,0.,0.};
     std::shared_ptr<MotionSequence> planner_motion_;
     
     // Movement momentum system
@@ -2685,6 +2691,11 @@ class G1Deploy {
       // GatherObservations holds current_motion_mutex_: sample the same blended
       // trajectory and cursor used by the control loop, never the raw TRT output.
       if (!use_global_hold && use_sparse_planner != sparse_planner_active_) {
+        planner_stand_measurement_.Reset();
+        planner_idle_hold_.Reset();
+        planner_heading_lead_.Reset();
+        if (const auto command = movement_state_buffer_.GetDataWithTime().data)
+          planner_idle_previous_facing_ = command->facing_direction;
         const bool leaving_planner = sparse_planner_active_;
         sparse_planner_active_ = use_sparse_planner;
         ResetSparseGlobalSession();
@@ -2708,6 +2719,37 @@ class G1Deploy {
           return false;
         }
         sparse_window = &sparse_planner_window_;
+        if (planner_tuning_.heading_lead_bleed)
+          heading_alignment=planner_heading_lead_.Apply(heading_alignment,
+              sparse_planner_window_.orientations[5], history[0].base_quat, control_dt_);
+        if (planner_tuning_.idle_stand_hold) {
+          if (!planner_canonical_stand_.HasMinimumFrames()) {
+            std::array<double,29> standing{};
+            for (int i=0;i<29;++i) standing[i]=default_angles[mujoco_to_isaaclab[i]];
+            // Use the public policy's standing pose for the idle reference.
+            if (!BuildSparseRobotHoldWindow(*sparse_robot_fk_,{0.,0.,0.},{1.,0.,0.,0.},
+                    standing,sparse_robot_link_indices_,planner_canonical_stand_)) return false;
+          }
+          if (!planner_stand_measurement_.Update(*sparse_robot_fk_,sparse_robot_link_indices_,
+                  history[0].base_quat,actual_joint_positions,control_dt_)) return false;
+          bool idle=false;
+          if (const auto command=movement_state_buffer_.GetDataWithTime().data) {
+            idle=command->locomotion_mode==0 &&
+                std::hypot(command->movement_direction[0],command->movement_direction[1])<1e-6 &&
+                command->facing_direction==planner_idle_previous_facing_;
+            planner_idle_previous_facing_=command->facing_direction;
+          }
+          const std::string previous_phase=planner_idle_hold_.Name();
+          if (!planner_idle_hold_.Apply(sparse_planner_window_,heading_alignment,
+                  planner_stand_measurement_.window,planner_canonical_stand_,idle,
+                  planner_stand_measurement_.speed,planner_stand_measurement_.tilt)) return false;
+          // Apply() resolves the complete window into the relocate frame once.
+          heading_alignment={1.,0.,0.,0.};
+          if (previous_phase!=planner_idle_hold_.Name())
+            std::cout << "[Planner idle hold] " << planner_idle_hold_.Name()
+                      << " speed=" << planner_stand_measurement_.speed
+                      << " tilt_deg=" << planner_stand_measurement_.tilt*180./M_PI << std::endl;
+        }
         // Use the normal motion heading alignment captured by UpdateHeadingState;
         // do not re-align to the robot's changing yaw on every tick.
         if (sparse_reference_frame_ == SparseReferenceFrame::kGlobal &&
@@ -3980,6 +4022,10 @@ class G1Deploy {
           if (planner_backend != "motionbricks-tensorrt" && planner_backend != "motionbricks-onnxruntime")
             throw std::invalid_argument("Unsupported MotionBricks backend: " + planner_backend);
           planner_tuning_ = PlannerTuning::Load(planner_path + ".tuning.json");
+          if ((planner_tuning_.idle_stand_hold || planner_tuning_.heading_lead_bleed) &&
+              (!feedback_deployment_ || sparse_reference_frame_!=SparseReferenceFrame::kRelocate ||
+               feedback_error_source_!=anchor::feedback::ErrorSource::kReference))
+            throw std::invalid_argument("Planner idle stand/heading bleed requires feedback reference + relocate");
           if (planner_tuning_.interpolation != "linear")
             throw std::runtime_error("V52 planner requires linear resampling");
           planner_config.tuning = planner_tuning_;

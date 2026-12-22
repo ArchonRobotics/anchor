@@ -6,6 +6,10 @@
 
 Planner 根据步态和方向指令生成参考动作，由 `anchor_1_release_v0` 跟踪执行。无需头显或操作者标定。
 
+新的站姿保持、小步原地转向与无弹簧仿真候选见
+[current profile 使用说明](../deploy/config/planner/current/README.md)。它使用公开版 policy，
+需要 `reference + relocate`，通过单独的模型路径选择；原有入口继续使用发布配置。
+
 ## 模型准备
 
 先完成[安装](installation.zh.md)和[下载资源](resources.zh.md)，确认仓库根目录下有以下资源：
